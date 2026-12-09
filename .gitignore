@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Raw/large datasets (keep small manifests, README, and CLEANING logs committed)
+data/*
+!data/README.md
+!data/CLEANING.md
+!data/manifests/
+
+# Scratch / smoke-test runs (prefix with _). Real runs under runs/ are deliverables: commit them.
+runs/_*/
+
+# Large model checkpoints / weights
+checkpoints/
+*.ckpt
+*.pt
+*.bin
+*.safetensors
+
+# Secrets / API keys
+.env
+.env.*
+!.env.example
+
+# Temporary slide previews
+presentation/preview_slides/
+
+# OS
+.DS_Store
+Thumbs.db
