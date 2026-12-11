@@ -26,7 +26,7 @@ PAIRS = [
 
 
 def main() -> None:
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "unbabel-comet>=2.2.2"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "unbabel-comet>=2.2.2", "setuptools<81"], check=True)
     done = []
     for direction in ["tr-ka", "ka-tr"]:
         for a, b, name in PAIRS:
