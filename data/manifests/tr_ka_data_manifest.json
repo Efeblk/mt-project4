@@ -1,0 +1,54 @@
+{
+  "pair_id": "tr_ka",
+  "flores_dev_count_per_dir": 997,
+  "flores_test_count_per_dir": 1012,
+  "judge_test_sample_size": 200,
+  "human_dev_calibration_size": 20,
+  "human_test_calibration_size": 40,
+  "adapter_audit": {
+    "corpora": [
+      {
+        "name": "KDE4",
+        "license": "GPL / LGPL (KDE localization)",
+        "raw_pairs": 17472,
+        "kept_pairs": 13321
+      },
+      {
+        "name": "GNOME",
+        "license": "GPL / LGPL (GNOME localization)",
+        "raw_pairs": 8273,
+        "kept_pairs": 536
+      },
+      {
+        "name": "wikimedia",
+        "license": "CC BY-SA 4.0",
+        "raw_pairs": 978,
+        "kept_pairs": 630
+      },
+      {
+        "name": "Tatoeba",
+        "license": "CC BY 2.0 FR",
+        "raw_pairs": 469,
+        "kept_pairs": 454
+      }
+    ],
+    "totals": {
+      "raw_total": 27192,
+      "dropped_empty_len": 7739,
+      "dropped_placeholder": 259,
+      "dropped_identical": 660,
+      "dropped_dup": 3593,
+      "dropped_benchmark_overlap": 0,
+      "kept_unique_pairs": 14941,
+      "train_bidirectional_examples": 28290,
+      "dev_bidirectional_examples": 1192,
+      "zero_detected_overlap_with_benchmark": true
+    }
+  },
+  "overlap_audit": {
+    "train_test_overlap_count": 0,
+    "dev_test_overlap_count": 0,
+    "train_dev_overlap_count": 0,
+    "passed": true
+  }
+}

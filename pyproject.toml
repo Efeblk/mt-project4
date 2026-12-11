@@ -1,0 +1,63 @@
+[project]
+name = "mtbench"
+version = "0.1.0"
+description = "Reproducible evaluation, FARABI-style LoRA, and 3-round Judge Council harness for rare non-English MT (Project 4)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "sacrebleu>=2.4.3",
+    "sentencepiece>=0.2.0",
+    "numpy>=2.0.0",
+    "scipy>=1.13.0",
+    "scikit-learn>=1.5.0",
+    "pyyaml>=6.0.2",
+    "pydantic>=2.9.0",
+    "httpx>=0.27.0",
+    "tqdm>=4.66.0",
+    "regex>=2024.9.11",
+    "huggingface-hub>=0.26.0",
+]
+
+[project.optional-dependencies]
+# Neural MT & FARABI-style LoRA fine-tuning (local RTX 4070 SUPER or Colab Pro A100/L4)
+hf = [
+    "torch>=2.5.0",
+    "transformers>=4.46.0",
+    "accelerate>=1.0.0",
+    "peft>=0.13.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+    "datasets>=3.0.0",
+]
+# API Judges: TypeSafe AI Jev + Google Gemini
+judge = [
+    "typesafe-sdk>=0.1.0",
+    "google-genai>=1.0.0",
+]
+
+[project.scripts]
+mtbench = "mtbench.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mtbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: downloads models or datasets (deselect with -m 'not slow')"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32' or sys_platform == 'linux'" }]

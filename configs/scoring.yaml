@@ -1,0 +1,29 @@
+# Pinned automatic scoring, statistical inference, and Slide-18 output-language audit policy
+scoring:
+  unicode_normalization: "NFC"
+  strip_whitespace: true
+  bleu:
+    library: "sacrebleu"
+    tokenize: "flores200"
+    lowercase: false
+    smooth_method: "exp"
+  chrf:
+    library: "sacrebleu"
+    char_order: 6
+    word_order: 2
+    beta: 2
+    lowercase: false
+  comet:
+    enabled_on_gpu: true
+    model: "Unbabel/wmt22-comet-da"
+  bootstrap:
+    num_resamples: 10000
+    confidence_level: 0.95
+    seed: 20261209
+    cluster_key: "cluster_id"
+  output_language_audit:
+    min_target_script_ratio: 0.65
+    max_source_script_ratio: 0.25
+    source_copy_char_jaccard_threshold: 0.80
+    min_length_ratio: 0.25
+    max_length_ratio: 3.50

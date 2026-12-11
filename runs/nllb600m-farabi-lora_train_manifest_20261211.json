@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-11T02:35:10.210166+00:00",
+  "pair_id": "tr_ka",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "backbone_kind": "nllb",
+  "lora": {
+    "r": 16,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 2359296,
+    "total_params": 617433088,
+    "trainable_pct": 0.3821
+  },
+  "hyperparams": {
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "seed": 20261209
+  },
+  "n_train_examples": 28290,
+  "n_dev_examples": 1192,
+  "train_metrics": {
+    "train_runtime": 1353.8218,
+    "train_samples_per_second": 41.793,
+    "train_steps_per_second": 1.307,
+    "total_flos": 5436973584678912.0,
+    "train_loss": 2.1338627637442897,
+    "epoch": 2.0
+  },
+  "eval_metrics": {
+    "eval_loss": 1.8954392671585083,
+    "eval_runtime": 7.6805,
+    "eval_samples_per_second": 155.197,
+    "eval_steps_per_second": 9.765,
+    "epoch": 2.0
+  },
+  "adapter_dir": "checkpoints\\nllb600m_farabi_lora_tr_ka\\best_adapter"
+}

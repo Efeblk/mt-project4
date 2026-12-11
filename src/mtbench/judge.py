@@ -1,0 +1,694 @@
+from __future__ import annotations
+
+import json
+import os
+import re
+from collections import Counter
+from pathlib import Path
+from typing import Any, Literal, Protocol, Sequence
+
+import httpx
+import numpy as np
+from tqdm import tqdm
+
+from mtbench.config import JudgeCouncilConfig, JudgeSpec, LanguageSpec
+from mtbench.metrics import bootstrap_verdict_rates, compute_kappa_report, compute_position_bias
+from mtbench.schemas import (
+    CanonicalLabel,
+    CouncilVerdictRecord,
+    DisplayLabel,
+    HumanCalibrationRecord,
+    JudgeConsolidatedRecord,
+    JudgeRoundRecord,
+    PredictionRecord,
+    ReferenceStatus,
+    append_jsonl,
+    read_jsonl,
+    write_jsonl,
+)
+
+BLIND_RUBRIC_PROMPT = """You are an expert bilingual machine translation evaluator.
+Evaluate two anonymous translations (Candidate A and Candidate B) from {src_name} into {tgt_name}.
+System identities are hidden and no reference is shown.
+
+Step 1 — Read the original {src_name} source carefully. Briefly note the key participants (who), actions (did what to whom), tense/evidentiality/formality, and concrete details.
+Step 2 — Compare Candidate A and Candidate B strictly against the source for adequacy, target-language fluency ({tgt_name}), absence of source-language copying, and preservation of facts/roles/formality.
+Step 3 — Choose ONE ordering label:
+- "A": Candidate A is meaningfully better than Candidate B.
+- "B": Candidate B is meaningfully better than Candidate A.
+- "tie": Both candidates are of comparable quality (supported by evidence).
+- "review": Evidence is insufficient or you have low confidence; escalate to a bilingual human reviewer.
+
+Source ({src_name}):
+{source}
+
+Candidate A ({tgt_name}):
+{cand_a}
+
+Candidate B ({tgt_name}):
+{cand_b}
+
+Return STRICT JSON only with keys:
+{{"evidence": "<1-3 concise sentences>", "choice": "A" | "B" | "tie" | "review"}}"""
+
+REFERENCE_RUBRIC_PROMPT = """You are an expert bilingual machine translation evaluator performing Round 3 (reference verification).
+Read the original {src_name} source, the human {tgt_name} reference, and the two candidate translations (A and B).
+Your previous source-based decision is hidden on purpose.
+
+Check the human reference against the original source and both candidates, and classify the reference relationship:
+- "corroborates": The reference is consistent with the source and clearly supports one candidate (or confirms equivalence) without contradicting the source.
+- "acceptable_alternative": Both candidates and the reference reflect valid alternative translations of the source (e.g., acceptable synonymy or phrasing) with no factual conflict.
+- "material_conflict": The reference reveals a concrete factual error, omitted detail, role swap, wrong entity, or ambiguity conflict that warrants bilingual human review.
+
+Source ({src_name}):
+{source}
+
+Human Reference ({tgt_name}):
+{reference}
+
+Candidate A ({tgt_name}):
+{cand_a}
+
+Candidate B ({tgt_name}):
+{cand_b}
+
+Return STRICT JSON only with keys:
+{{"evidence": "<1-3 concise sentences>", "reference_status": "corroborates" | "acceptable_alternative" | "material_conflict"}}"""
+
+
+def balanced_display_map(item_id: str, seed: int) -> dict[Literal["A", "B"], Literal["direct", "pivot"]]:
+    """Deterministically balance whether direct or pivot appears as Candidate A in Round 1."""
+    h = sum(ord(ch) * (i + 1) for i, ch in enumerate(item_id)) + seed
+    if h % 2 == 0:
+        return {"A": "direct", "B": "pivot"}
+    return {"A": "pivot", "B": "direct"}
+
+
+def swap_display_map(
+    dmap: dict[Literal["A", "B"], Literal["direct", "pivot"]]
+) -> dict[Literal["A", "B"], Literal["direct", "pivot"]]:
+    return {"A": dmap["B"], "B": dmap["A"]}
+
+
+def display_to_canonical(
+    label: DisplayLabel | None,
+    display_map: dict[Literal["A", "B"], Literal["direct", "pivot"]],
+) -> CanonicalLabel | None:
+    if label is None:
+        return None
+    if label in ("A", "B"):
+        return display_map[label]
+    return label
+
+
+def normalize_display_label(raw: Any) -> DisplayLabel:
+    val = str(raw).strip()
+    low = val.lower()
+    if low in ("a", "candidate a", "translation a"):
+        return "A"
+    if low in ("b", "candidate b", "translation b"):
+        return "B"
+    if low == "tie":
+        return "tie"
+    if low == "review":
+        return "review"
+    raise ValueError(f"Invalid display choice: {raw!r}")
+
+
+def normalize_reference_status(raw: Any) -> ReferenceStatus:
+    low = str(raw).strip().lower().replace(" ", "_").replace("-", "_")
+    if low in ("corroborates", "acceptable_alternative", "material_conflict"):
+        return low  # type: ignore[return-value]
+    return "unknown"
+
+
+def parse_json_payload(raw_text: str) -> dict[str, Any]:
+    text = raw_text.strip()
+    # Strip markdown fences if present
+    fence_match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.DOTALL)
+    if fence_match:
+        text = fence_match.group(1)
+    else:
+        brace_match = re.search(r"\{.*\}", text, flags=re.DOTALL)
+        if brace_match:
+            text = brace_match.group(0)
+    return json.loads(text)
+
+
+class JudgeBackend(Protocol):
+    def judge_blind(
+        self,
+        src_name: str,
+        tgt_name: str,
+        source: str,
+        cand_a: str,
+        cand_b: str,
+    ) -> dict[str, Any]: ...
+
+    def judge_reference(
+        self,
+        src_name: str,
+        tgt_name: str,
+        source: str,
+        reference: str,
+        cand_a: str,
+        cand_b: str,
+    ) -> dict[str, Any]: ...
+
+
+class JevJudgeBackend:
+    """TypeSafe AI Jev System-One calibrated judge (English rubric + typed Choices)."""
+
+    def __init__(self, spec: JudgeSpec) -> None:
+        from typesafe import TypeSafe
+
+        api_key = os.environ.get("TYPESAFE_API_KEY")
+        if not api_key:
+            raise RuntimeError("TYPESAFE_API_KEY environment variable is required for JevJudgeBackend.")
+        self.spec = spec
+        self.client = TypeSafe(api_key=api_key)
+
+    def _extract_choice(self, resp: Any, key: str) -> tuple[str, dict[str, float], float]:
+        # Handle both object-attribute and dict response shapes from typesafe-sdk
+        data = resp.model_dump() if hasattr(resp, "model_dump") else (resp if isinstance(resp, dict) else vars(resp))
+        answers = data.get("answers") or data.get("results") or data
+        entry = answers[key]
+        if isinstance(entry, dict):
+            val = str(entry.get("value") or entry.get("choice") or entry.get("answer"))
+            probs = entry.get("probabilities") or entry.get("probs") or {}
+            conf = float(entry.get("confidence") or (probs.get(val, 0.0) if probs else 0.0))
+        else:
+            val = str(entry)
+            probs = {}
+            conf = 0.0
+        return val, {str(k): float(v) for k, v in probs.items()}, conf
+
+    def judge_blind(
+        self,
+        src_name: str,
+        tgt_name: str,
+        source: str,
+        cand_a: str,
+        cand_b: str,
+    ) -> dict[str, Any]:
+        state = (
+            f"Translation evaluation from {src_name} to {tgt_name}.\n"
+            f"Original {src_name} source: {source}\n"
+            f"Candidate A ({tgt_name}): {cand_a}\n"
+            f"Candidate B ({tgt_name}): {cand_b}\n"
+            "Evaluate adequacy (participants, actions, facts, formality), target-language fluency, "
+            "and absence of source-language copying."
+        )
+        resp = self.client.systemone.create(
+            model=self.spec.model,
+            state=state,
+            questions={
+                "ordering": {
+                    "type": "choice",
+                    "options": ["A", "B", "tie", "review"],
+                    "prompt": (
+                        "Which candidate is the better translation of the source? "
+                        "Choose A, B, tie (comparable quality), or review (low confidence / ambiguous)."
+                    ),
+                }
+            },
+        )
+        choice, probs, conf = self._extract_choice(resp, "ordering")
+        threshold = self.spec.confidence_abstention_threshold
+        final_choice = choice
+        if threshold is not None and choice in ("A", "B", "tie") and conf < threshold:
+            final_choice = "review"
+        return {
+            "choice": final_choice,
+            "raw_choice_before_threshold": choice,
+            "evidence": f"jev_probs={probs} conf={conf:.4f}",
+            "probabilities": probs,
+            "confidence": conf,
+            "raw_response": str(resp),
+        }
+
+    def judge_reference(
+        self,
+        src_name: str,
+        tgt_name: str,
+        source: str,
+        reference: str,
+        cand_a: str,
+        cand_b: str,
+    ) -> dict[str, Any]:
+        state = (
+            f"Round 3 reference check for {src_name} to {tgt_name}.\n"
+            f"Original {src_name} source: {source}\n"
+            f"Human {tgt_name} reference: {reference}\n"
+            f"Candidate A ({tgt_name}): {cand_a}\n"
+            f"Candidate B ({tgt_name}): {cand_b}\n"
+        )
+        resp = self.client.systemone.create(
+            model=self.spec.model,
+            state=state,
+            questions={
+                "reference_status": {
+                    "type": "choice",
+                    "options": ["corroborates", "acceptable_alternative", "material_conflict"],
+                    "prompt": (
+                        "Relative to the source and candidates, does the human reference corroborate the "
+                        "distinction, represent an acceptable alternative, or reveal a material factual conflict?"
+                    ),
+                }
+            },
+        )
+        status, probs, conf = self._extract_choice(resp, "reference_status")
+        return {
+            "reference_status": status,
+            "evidence": f"jev_ref_probs={probs} conf={conf:.4f}",
+            "probabilities": probs,
+            "confidence": conf,
+            "raw_response": str(resp),
+        }
+
+
+class GeminiJudgeBackend:
+    """Google Gemini API backend (fresh stateless request per round)."""
+
+    def __init__(self, spec: JudgeSpec) -> None:
+        from google import genai
+        from google.genai import types
+
+        api_key = os.environ.get("GEMINI_API_KEY")
+        if not api_key:
+            raise RuntimeError("GEMINI_API_KEY environment variable is required for GeminiJudgeBackend.")
+        self.spec = spec
+        self.client = genai.Client(api_key=api_key)
+        self.types = types
+
+    def _call(self, prompt: str) -> str:
+        resp = self.client.models.generate_content(
+            model=self.spec.model,
+            contents=prompt,
+            config=self.types.GenerateContentConfig(
+                temperature=self.spec.temperature,
+                response_mime_type="application/json",
+            ),
+        )
+        return resp.text or ""
+
+    def judge_blind(
+        self, src_name: str, tgt_name: str, source: str, cand_a: str, cand_b: str
+    ) -> dict[str, Any]:
+        prompt = BLIND_RUBRIC_PROMPT.format(
+            src_name=src_name, tgt_name=tgt_name, source=source, cand_a=cand_a, cand_b=cand_b
+        )
+        raw = self._call(prompt)
+        parsed = parse_json_payload(raw)
+        return {
+            "choice": parsed["choice"],
+            "evidence": str(parsed.get("evidence", "")),
+            "probabilities": None,
+            "confidence": None,
+            "raw_response": raw,
+        }
+
+    def judge_reference(
+        self, src_name: str, tgt_name: str, source: str, reference: str, cand_a: str, cand_b: str
+    ) -> dict[str, Any]:
+        prompt = REFERENCE_RUBRIC_PROMPT.format(
+            src_name=src_name,
+            tgt_name=tgt_name,
+            source=source,
+            reference=reference,
+            cand_a=cand_a,
+            cand_b=cand_b,
+        )
+        raw = self._call(prompt)
+        parsed = parse_json_payload(raw)
+        return {
+            "reference_status": parsed["reference_status"],
+            "evidence": str(parsed.get("evidence", "")),
+            "probabilities": None,
+            "confidence": None,
+            "raw_response": raw,
+        }
+
+
+class OpenAICompatJudgeBackend:
+    """OpenAI-compatible backend for Colab vLLM open-weight judges (Qwen3-14B, Mistral-Small-24B)."""
+
+    def __init__(self, spec: JudgeSpec, base_url: str | None = None, api_key: str | None = None) -> None:
+        self.spec = spec
+        self.base_url = (base_url or os.environ.get("VLLM_BASE_URL") or "").rstrip("/")
+        self.api_key = api_key or os.environ.get("VLLM_API_KEY") or "EMPTY"
+        if not self.base_url:
+            raise RuntimeError("VLLM_BASE_URL is required for OpenAICompatJudgeBackend.")
+        self.http = httpx.Client(timeout=120.0)
+
+    def _call(self, prompt: str) -> str:
+        payload: dict[str, Any] = {
+            "model": self.spec.model,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": self.spec.temperature,
+            "max_tokens": 256,
+        }
+        payload.update(self.spec.extra_body)
+        resp = self.http.post(
+            f"{self.base_url}/chat/completions",
+            headers={"Authorization": f"Bearer {self.api_key}"},
+            json=payload,
+        )
+        resp.raise_for_status()
+        data = resp.json()
+        return str(data["choices"][0]["message"]["content"])
+
+    def judge_blind(
+        self, src_name: str, tgt_name: str, source: str, cand_a: str, cand_b: str
+    ) -> dict[str, Any]:
+        prompt = BLIND_RUBRIC_PROMPT.format(
+            src_name=src_name, tgt_name=tgt_name, source=source, cand_a=cand_a, cand_b=cand_b
+        )
+        raw = self._call(prompt)
+        parsed = parse_json_payload(raw)
+        return {
+            "choice": parsed["choice"],
+            "evidence": str(parsed.get("evidence", "")),
+            "probabilities": None,
+            "confidence": None,
+            "raw_response": raw,
+        }
+
+    def judge_reference(
+        self, src_name: str, tgt_name: str, source: str, reference: str, cand_a: str, cand_b: str
+    ) -> dict[str, Any]:
+        prompt = REFERENCE_RUBRIC_PROMPT.format(
+            src_name=src_name,
+            tgt_name=tgt_name,
+            source=source,
+            reference=reference,
+            cand_a=cand_a,
+            cand_b=cand_b,
+        )
+        raw = self._call(prompt)
+        parsed = parse_json_payload(raw)
+        return {
+            "reference_status": parsed["reference_status"],
+            "evidence": str(parsed.get("evidence", "")),
+            "probabilities": None,
+            "confidence": None,
+            "raw_response": raw,
+        }
+
+
+def build_judge_backend(spec: JudgeSpec) -> JudgeBackend:
+    if spec.backend == "jev":
+        return JevJudgeBackend(spec)
+    if spec.backend == "gemini":
+        return GeminiJudgeBackend(spec)
+    if spec.backend == "openai_compat":
+        return OpenAICompatJudgeBackend(spec)
+    raise ValueError(f"Unsupported judge backend: {spec.backend}")
+
+
+def run_three_round_judge(
+    direct_preds: Sequence[PredictionRecord],
+    pivot_preds: Sequence[PredictionRecord],
+    src_lang: LanguageSpec,
+    tgt_lang: LanguageSpec,
+    judge_spec: JudgeSpec,
+    backend: JudgeBackend,
+    output_rounds_path: str | Path,
+    seed: int = 20261209,
+) -> list[JudgeRoundRecord]:
+    """Execute Slide-15 3-round blind -> fresh swap -> reference protocol with JSONL resume support."""
+    pivot_by_id = {p.item_id: p for p in pivot_preds}
+    out_path = Path(output_rounds_path)
+
+    existing_keys: set[tuple[str, str, str]] = set()
+    all_records: list[JudgeRoundRecord] = []
+    if out_path.exists():
+        all_records = read_jsonl(out_path, JudgeRoundRecord)
+        for rec in all_records:
+            if rec.error is None:
+                existing_keys.add((rec.item_id, rec.judge_id, rec.round_name))
+
+    for dp in tqdm(direct_preds, desc=f"Judge {judge_spec.id} ({src_lang.iso_639_1}->{tgt_lang.iso_639_1})"):
+        pp = pivot_by_id[dp.item_id]
+        r1_map = balanced_display_map(dp.item_id, seed)
+        r2_map = swap_display_map(r1_map)
+
+        cand_by_route = {"direct": dp.hypothesis, "pivot": pp.hypothesis}
+
+        for round_name, dmap in [("blind", r1_map), ("swap", r2_map), ("reference", r1_map)]:
+            if (dp.item_id, judge_spec.id, round_name) in existing_keys:
+                continue
+            cand_a = cand_by_route[dmap["A"]]
+            cand_b = cand_by_route[dmap["B"]]
+            try:
+                if round_name in ("blind", "swap"):
+                    res = backend.judge_blind(src_lang.name, tgt_lang.name, dp.source, cand_a, cand_b)
+                    raw_choice: DisplayLabel = normalize_display_label(res["choice"])
+                    rec = JudgeRoundRecord(
+                        item_id=dp.item_id,
+                        cluster_id=dp.cluster_id,
+                        direction=dp.direction,
+                        judge_id=judge_spec.id,
+                        judge_model=judge_spec.model,
+                        round_name=round_name,  # type: ignore[arg-type]
+                        display_map=dmap,
+                        raw_display_label=raw_choice,
+                        canonical_label=display_to_canonical(raw_choice, dmap),
+                        evidence=str(res.get("evidence", "")),
+                        probabilities=res.get("probabilities"),
+                        confidence=res.get("confidence"),
+                        raw_response=str(res.get("raw_response", "")),
+                    )
+                else:
+                    res = backend.judge_reference(
+                        src_lang.name, tgt_lang.name, dp.source, dp.reference, cand_a, cand_b
+                    )
+                    ref_status: ReferenceStatus = normalize_reference_status(res["reference_status"])
+                    rec = JudgeRoundRecord(
+                        item_id=dp.item_id,
+                        cluster_id=dp.cluster_id,
+                        direction=dp.direction,
+                        judge_id=judge_spec.id,
+                        judge_model=judge_spec.model,
+                        round_name="reference",
+                        display_map=dmap,
+                        reference_status=ref_status,
+                        evidence=str(res.get("evidence", "")),
+                        probabilities=res.get("probabilities"),
+                        confidence=res.get("confidence"),
+                        raw_response=str(res.get("raw_response", "")),
+                    )
+            except Exception as exc:
+                rec = JudgeRoundRecord(
+                    item_id=dp.item_id,
+                    cluster_id=dp.cluster_id,
+                    direction=dp.direction,
+                    judge_id=judge_spec.id,
+                    judge_model=judge_spec.model,
+                    round_name=round_name,  # type: ignore[arg-type]
+                    display_map=dmap,
+                    error=str(exc),
+                )
+            append_jsonl(out_path, rec)
+            all_records.append(rec)
+
+    return all_records
+
+
+def consolidate_judge_rounds(
+    rounds: Sequence[JudgeRoundRecord],
+    require_swap_agreement: bool = True,
+    veto_on_reference_conflict: bool = True,
+) -> list[JudgeConsolidatedRecord]:
+    """Apply Slide-15 consolidation rules per (item_id, judge_id): swap consistency + R3 conflict veto."""
+    grouped: dict[tuple[str, str], dict[str, JudgeRoundRecord]] = {}
+    for rec in rounds:
+        key = (rec.item_id, rec.judge_id)
+        grouped.setdefault(key, {})[rec.round_name] = rec
+
+    consolidated: list[JudgeConsolidatedRecord] = []
+    for (item_id, judge_id), by_round in sorted(grouped.items()):
+        r1 = by_round.get("blind")
+        r2 = by_round.get("swap")
+        r3 = by_round.get("reference")
+        ref_rec = r1 or r2 or r3
+        assert ref_rec is not None
+
+        if not r1 or not r2 or r1.error or r2.error or r1.canonical_label is None or r2.canonical_label is None:
+            consolidated.append(
+                JudgeConsolidatedRecord(
+                    item_id=item_id,
+                    cluster_id=ref_rec.cluster_id,
+                    direction=ref_rec.direction,
+                    judge_id=judge_id,
+                    r1_display_label=r1.raw_display_label if r1 else None,
+                    r2_display_label=r2.raw_display_label if r2 else None,
+                    r1_canonical=r1.canonical_label if r1 else None,
+                    r2_canonical=r2.canonical_label if r2 else None,
+                    r3_reference_status=r3.reference_status if r3 else None,
+                    swap_consistent=False,
+                    final_vote=None,
+                    missing_reason="missing_or_errored_round",
+                )
+            )
+            continue
+
+        swap_consistent = r1.canonical_label == r2.canonical_label
+        r3_status = r3.reference_status if (r3 and not r3.error) else None
+        confs = [c for c in (r1.confidence, r2.confidence) if c is not None]
+        mean_conf = float(np.mean(confs)) if confs else None
+
+        if require_swap_agreement and not swap_consistent:
+            final_vote: CanonicalLabel = "review"
+        elif veto_on_reference_conflict and r3_status == "material_conflict":
+            final_vote = "review"
+        else:
+            final_vote = r1.canonical_label
+
+        consolidated.append(
+            JudgeConsolidatedRecord(
+                item_id=item_id,
+                cluster_id=ref_rec.cluster_id,
+                direction=ref_rec.direction,
+                judge_id=judge_id,
+                r1_display_label=r1.raw_display_label,
+                r2_display_label=r2.raw_display_label,
+                r1_canonical=r1.canonical_label,
+                r2_canonical=r2.canonical_label,
+                r3_reference_status=r3_status,
+                swap_consistent=swap_consistent,
+                final_vote=final_vote,
+                confidence=mean_conf,
+            )
+        )
+
+    return consolidated
+
+
+def aggregate_council(
+    consolidated: Sequence[JudgeConsolidatedRecord],
+    scheduled_judge_ids: Sequence[str],
+    aggregation: Literal["strict_majority", "plurality"] = "strict_majority",
+) -> list[CouncilVerdictRecord]:
+    """Aggregate per-judge consolidated votes into a Multi-Model Judge Council verdict."""
+    by_item: dict[str, list[JudgeConsolidatedRecord]] = {}
+    for rec in consolidated:
+        by_item.setdefault(rec.item_id, []).append(rec)
+
+    n_scheduled = len(scheduled_judge_ids)
+    majority_threshold = (n_scheduled // 2) + 1
+    out: list[CouncilVerdictRecord] = []
+
+    for item_id, recs in sorted(by_item.items()):
+        rec_map = {r.judge_id: r for r in recs}
+        votes: dict[str, CanonicalLabel | None] = {
+            jid: (rec_map[jid].final_vote if jid in rec_map else None) for jid in scheduled_judge_ids
+        }
+        substantive = [v for v in votes.values() if v in ("direct", "pivot", "tie")]
+        counts = Counter(substantive)
+
+        verdict: CanonicalLabel = "review"
+        if counts:
+            top_label, top_count = counts.most_common(1)[0]
+            if aggregation == "strict_majority":
+                if top_count >= majority_threshold:
+                    verdict = top_label  # type: ignore[assignment]
+            else:
+                # Plurality without ties
+                top_two = counts.most_common(2)
+                if len(top_two) == 1 or top_two[0][1] > top_two[1][1]:
+                    verdict = top_label  # type: ignore[assignment]
+
+        non_missing = [v for v in votes.values() if v is not None]
+        unanimous = len(non_missing) == n_scheduled and len(set(non_missing)) == 1
+        sample_rec = recs[0]
+
+        out.append(
+            CouncilVerdictRecord(
+                item_id=item_id,
+                cluster_id=sample_rec.cluster_id,
+                direction=sample_rec.direction,
+                judge_votes=votes,
+                council_verdict=verdict,
+                unanimous=unanimous,
+                substantive_votes=len(substantive),
+                scheduled_judges=n_scheduled,
+                needs_bilingual_review=(verdict == "review" or not unanimous),
+            )
+        )
+
+    return out
+
+
+def summarize_council_evaluation(
+    consolidated: Sequence[JudgeConsolidatedRecord],
+    council_verdicts: Sequence[CouncilVerdictRecord],
+    scheduled_judge_ids: Sequence[str],
+    human_labels: Sequence[HumanCalibrationRecord] | None = None,
+    num_resamples: int = 10000,
+    seed: int = 20261209,
+) -> dict[str, Any]:
+    """Compute swap-consistency kappas, position bias, pairwise judge kappas, human calibration, and bootstrap CIs."""
+    by_judge: dict[str, list[JudgeConsolidatedRecord]] = {jid: [] for jid in scheduled_judge_ids}
+    for rec in consolidated:
+        if rec.judge_id in by_judge:
+            by_judge[rec.judge_id].append(rec)
+
+    per_judge_summary: dict[str, Any] = {}
+    for jid, recs in by_judge.items():
+        recs_sorted = sorted(recs, key=lambda r: r.item_id)
+        swap_kappa = compute_kappa_report(
+            [r.r1_canonical for r in recs_sorted],
+            [r.r2_canonical for r in recs_sorted],
+        )
+        pos_bias = compute_position_bias(recs_sorted)
+        per_judge_summary[jid] = {
+            "swap_consistency_kappa": swap_kappa,
+            "position_bias": pos_bias,
+            "final_vote_counts": dict(Counter(r.final_vote for r in recs_sorted)),
+        }
+
+    # Pairwise inter-judge Cohen's Kappa matrix
+    item_ids = [c.item_id for c in council_verdicts]
+    vote_lookup = {
+        jid: {r.item_id: r.final_vote for r in recs} for jid, recs in by_judge.items()
+    }
+    pairwise_kappa: dict[str, dict[str, Any]] = {}
+    for i, j1 in enumerate(scheduled_judge_ids):
+        for j2 in scheduled_judge_ids[i + 1 :]:
+            v1 = [vote_lookup[j1].get(iid) for iid in item_ids]
+            v2 = [vote_lookup[j2].get(iid) for iid in item_ids]
+            pairwise_kappa[f"{j1}__vs__{j2}"] = compute_kappa_report(v1, v2)
+
+    council_boot = bootstrap_verdict_rates(
+        [c.council_verdict for c in council_verdicts],
+        [c.cluster_id for c in council_verdicts],
+        num_resamples=num_resamples,
+        seed=seed,
+    )
+
+    human_cal: dict[str, Any] | None = None
+    if human_labels:
+        h_by_id = {h.item_id: h for h in human_labels}
+        shared_ids = [iid for iid in item_ids if iid in h_by_id]
+        h_source = [h_by_id[iid].source_decision for iid in shared_ids]
+        council_by_id = {c.item_id: c.council_verdict for c in council_verdicts}
+        human_cal = {
+            "n_shared": len(shared_ids),
+            "council_vs_human_source": compute_kappa_report(
+                [council_by_id[iid] for iid in shared_ids], h_source
+            ),
+            "per_judge_vs_human_source": {
+                jid: compute_kappa_report([vote_lookup[jid].get(iid) for iid in shared_ids], h_source)
+                for jid in scheduled_judge_ids
+            },
+        }
+
+    return {
+        "n_items": len(council_verdicts),
+        "scheduled_judges": list(scheduled_judge_ids),
+        "per_judge": per_judge_summary,
+        "pairwise_judge_kappa": pairwise_kappa,
+        "council_bootstrap": council_boot,
+        "human_calibration": human_cal,
+    }

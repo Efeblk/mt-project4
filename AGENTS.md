@@ -8,19 +8,19 @@ This repo is for **Project 4 (Machine Translation)** of the university NLP cours
 
 The task is to evaluate and compare machine translation on a **rare translation direction with two non-English endpoints (`Source -> Target`)**, contrasting a **direct translation route** (`X -> Y`, 1 pass) against an **English-pivot baseline** (`X -> English -> Y`, 2 passes) on the same held-out test items, evaluated with **corpus BLEU (baseline only) + 3-round LLM-as-a-Judge + Cohen's Kappa + confidence intervals + qualitative error analysis**.
 
-## Status (updated 2026-12-09)
+## Status (updated 2026-12-10)
 
-- **Bootstrap complete:** Repo initialized with full verbatim transcript (`materials/course/lecture-2026-12-07-transcript.md`), structured Turkish/English Project 4 guide (`materials/course/lecture-2026-12-07-project4-summary.md`), distilled requirements (`docs/project-requirements.md`), and key lecture slides (`materials/course/slides/`).
-- **Decisions still open (start here in the next thread):**
-  1. Check Blackboard for any written Project 4 announcement and uploaded slides (instructor noted the written announcement may come ~4 days late due to midterm grading, and explicitly instructed students to **rely on the 2026-12-07 lecture presentation first**). Save any new announcements/slides/register screenshots under `materials/course/`.
-  2. Inspect the **Project 4 tab** in the shared class Google Sheet to see already-claimed language pairs.
-  3. Shortlist and pick a **unique rare non-English <-> non-English language pair** + openly licensed parallel dataset (train/dev/test), confirm eligibility/uniqueness, and register in the Google Sheet **before the presentation**.
-  4. Decide with the user which **bonus tracks** to pursue (e.g., bidirectional `Y -> X`, `Jev` judge, multi-model Judge Council, FARABI-style adapter/LoRA fine-tuning or multilingual tag model, etc.).
-  5. Build the reproducible evaluation & modeling harness (`src/`, `configs/`, `scripts/`, `tests/`), run frozen evaluations, write the error analysis and final report (`docs/`), and build the final presentation (`presentation/`).
+- **Bootstrap + Complete Official Spec + Harness ready:** Repo has the full lecture transcript (`materials/course/lecture-2026-12-07-transcript.md`), slides, **complete verbatim Blackboard announcement** (`materials/course/blackboard-announcement-p4.md`, posted 2026-12-10 01:38), design blueprint (`docs/design-blueprint.md`), partner test plan (`docs/test-plan-for-partner.md`), and tested `mtbench` harness (`src/mtbench/`, 8/8 unit tests passing).
+- **Next steps:**
+  1. Check the live **Project 4 tab** in the shared class Google Sheet and register source language, target language, dataset, and evaluation criteria immediately before presentation.
+  2. Confirm bilingual reviewer access & API keys (`TYPESAFE_API_KEY`, `GEMINI_API_KEY`, `HF_TOKEN`), prepare/audit `FLORES-200` + license-clean OPUS splits.
+  3. Run the **official NLLB baseline** (`facebook/nllb-200-distilled-600M`, 4 beams, Direct vs. English Pivot saving `eng_Latn`, both directions) + **FARABI-style LoRA adapter on frozen NLLB** (direct bonus comparison!) + optional `MADLAD-400-3B-MT` scale check + **Facts-as-a-Graph** bonus + **Subtitle reveal** bonus + **3-round LLM Judge Council + `Jev`** + **Cohen's κ + bootstrap CIs + qualitative error analysis**, then build the final report & presentation.
 
 ## Course Materials Already in Repo
 
+- **Official Blackboard announcement (complete verbatim text + both tables):** `materials/course/blackboard-announcement-p4.md` & `materials/course/blackboard-announcement-p4-part1.png`
 - **Requirements & rubric digest:** `docs/project-requirements.md`
+- **Design blueprint & partner test plan:** `docs/design-blueprint.md`, `docs/test-plan-for-partner.md`
 - **Turkish/English Project 4 checklist:** `materials/course/lecture-2026-12-07-project4-summary.md`
 - **Full verbatim lecture transcript (10,416 words, timestamped):** `materials/course/lecture-2026-12-07-transcript.md`
 - **Extracted slides (`materials/course/slides/`):**
@@ -30,6 +30,32 @@ The task is to evaluate and compare machine translation on a **rare translation 
   - `slide_17_hymt3.jpg` — `Hy-MT2` vs. `Hy-MT3` Chinese named-entity headline failure (*Xia Yuyu*)
   - `slide_18_o_icer_error_analysis.jpg` — Turkish -> Belgian Dutch (`"O içer"`, Last Translation Benchmark v1 item 1627: `Gemini 3.1 Pro`, `Claude Sonnet 4.5`, `QwenMT` source-copy bug)
   - `slide_19_design_first_test.jpg` — Design the first test for your pair (Who needs it? / What changes? / What counts as success? / Reverse-direction check)
+
+## Official Blackboard Announcement — Baseline Methods & Bonuses (2026-12-10, Complete)
+
+From `materials/course/blackboard-announcement-p4.md` (**"Use these methods unless you have a reason to change them. If you change one, say why in your presentation."**):
+
+- **Google Sheet ("Project 4" tab is now live):** Fill in **source language**, **target language**, **data set** (and optionally **evaluation criteria**) **before presenting** — missing this (or forgetting the dataset) lowers the grade. Each unordered language pair belongs to one group only (`Arabic -> Persian` blocks `Persian -> Arabic`).
+- **Official Baseline Methods Table:**
+  - **Model:** `facebook/nllb-200-distilled-600M` from Hugging Face — one many-to-many checkpoint runs both routes so **the route is the only thing that changes**.
+  - **Language tags:** Use NLLB language-and-script codes. Set the source code on the tokenizer (`tokenizer.src_lang`) and force the target code as the first generated token (`forced_bos_token_id`). Example: `Arabic -> Indonesian` uses `arb_Arab -> ind_Latn` (so `Turkish -> Georgian` uses `tur_Latn -> kat_Geor`).
+  - **Direct route:** One call: `source -> target`.
+  - **Pivot route:** Two calls with the same checkpoint: `source -> eng_Latn`, then `eng_Latn -> target`. **Save the English string**, so you can see which step made an error.
+  - **Decoding:** **Beam search with 4 beams**, the same for both routes. **Record the decoding settings, the seed and the date.**
+  - **Test set:** **Freeze the held-out items before you look at any output.** Run both routes on the same items.
+  - **Metric:** **Corpus BLEU** on the same items for both routes — the floor that the judge must go beyond.
+  - **Judge:** An LLM judge with the three rounds (blind -> fresh swap -> reveal reference). **Write the A/B mapping down and keep it hidden until all judgments are recorded.**
+  - **Calibration:** A bilingual reviewer judges a held-out subset without seeing the judge's answers. **Report Cohen's kappa between the reviewer and the judge for each direction.**
+  - **Logging:** Use the record tables from the lecture/project brief to log every run.
+- **Official 8 Bonus Tracks ("The baselines come first. Each item below adds points on top of them, and the deeper you go, the more you get."):**
+  1. **Both directions:** Run the reverse direction with its own English pivot baseline (`Y -> X` and `Y -> eng_Latn -> X`).
+  2. **Train your own tagged model:** Fine-tune a many-to-many model on your pair with source and target tags, or train a small adapter on a frozen model (FARABI-style), and **compare it with the NLLB baseline**.
+  3. **Jev as the judge:** Try **Jev (TypeSafe AI)** next to your LLM judge (trained to output `"review"` on low confidence; faster/cheaper). **The LLM judge stays the baseline.**
+  4. **A council of judges:** Use several judges from **different vendors**, take the most common choice, and report **inter-judge Cohen's kappa** (prefer judges that do not agree too much).
+  5. **Facts as a graph:** Turn a factual sentence into a small graph of **entities, relationships, and properties** before translating it.
+  6. **Subtitle translation:** Translate subtitles without spoiling the **dramatic reveal** across word-order shifts.
+  7. **A hard language:** Choose a language (e.g., Chinese) where names/structure cause many errors — points only if the presentation shows the actual trouble encountered.
+  8. **Cross-group test:** Write a reproducible test another group can run on its own pair, and exchange tests (optional).
 
 ## Project 4 Hard Rules (check every proposal against these)
 

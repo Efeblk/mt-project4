@@ -35,3 +35,6 @@ presentation/preview_slides/
 # OS
 .DS_Store
 Thumbs.db
+
+# Hidden A/B keys stay out of git until all judgments are recorded (SHA-256 committed instead)
+runs/**/*_HIDDEN.json

@@ -1,0 +1,67 @@
+# Backup pair configuration (1-file swap if Google Sheet has a conflict or reviewer favors Kazakh)
+pair_id: tr_kk
+unordered_pair: ["kk", "tr"]
+frozen: false
+
+lang_a:
+  name: "Turkish (Turkey)"
+  iso_639_1: "tr"
+  bcp47: "tr_TR"
+  flores_code: "tur_Latn"
+  madlad_tag: "<2tr>"
+  nllb_code: "tur_Latn"
+  script: "Latin"
+  script_regex: "[\\p{Script=Latin}]"
+  distinctive_chars: "çğıİöşüÇĞÖŞÜ"
+
+lang_b:
+  name: "Kazakh (Kazakhstan, Cyrillic)"
+  iso_639_1: "kk"
+  bcp47: "kk_KZ"
+  flores_code: "kaz_Cyrl"
+  madlad_tag: "<2kk>"
+  nllb_code: "kaz_Cyrl"
+  script: "Cyrillic"
+  script_regex: "[\\p{Script=Cyrillic}]"
+  distinctive_chars: "әғқңөұүһіӘҒҚҢӨҰҮҺІ"
+
+pivot_lang:
+  name: "English"
+  iso_639_1: "en"
+  bcp47: "en_US"
+  flores_code: "eng_Latn"
+  madlad_tag: "<2en>"
+  nllb_code: "eng_Latn"
+  script: "Latin"
+
+directions:
+  primary:
+    id: "tr-kk"
+    source: "lang_a"
+    target: "lang_b"
+  reverse:
+    id: "kk-tr"
+    source: "lang_b"
+    target: "lang_a"
+
+scarcity_context:
+  domain: "Turkic regional news, education, and community-media subtitles"
+  opus_snapshot_date: "2026-12-09"
+  opus_raw_pairs:
+    tr_en: 276508922
+    tr_kk: 1012325
+  adapter_corpora:
+    - name: "GNOME"
+      opus_url: "https://object.pouta.csc.fi/OPUS-GNOME/v1/moses/kk-tr.txt.zip"
+      license: "GPL / LGPL"
+
+benchmark:
+  name: "FLORES-200"
+  hf_dataset: "openlanguagedata/flores_plus"
+  fallback_hf_dataset: "Muennighoff/flores200"
+  dev_split: "dev"
+  test_split: "devtest"
+  judge_sample_size: 200
+  judge_sample_seed: 20261209
+  human_dev_calibration_size: 20
+  human_test_calibration_size: 40

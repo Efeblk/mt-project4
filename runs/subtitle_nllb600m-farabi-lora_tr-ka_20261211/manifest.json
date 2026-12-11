@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-11T02:39:23.759972+00:00",
+  "frozen": true,
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "source_variety": "tr_TR",
+  "target_variety": "ka_GE",
+  "route": "adapted_direct",
+  "system_id": "nllb600m-farabi-lora",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "model_commit_hash": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "backbone_kind": "nllb",
+  "adapter_path": "checkpoints/nllb600m_farabi_lora_tr_ka/best_adapter",
+  "decoding": {
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 16
+  },
+  "n_items": 16,
+  "elapsed_seconds": 1.11,
+  "environment": {
+    "python": "3.12.11",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4070 SUPER",
+    "dtype": "torch.bfloat16"
+  }
+}

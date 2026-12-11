@@ -1,0 +1,122 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb600m-direct",
+  "system_b_id": "nllb600m-pivot",
+  "corpus_a": {
+    "n": 50,
+    "bleu": 26.244386907525264,
+    "bleu_bp": 0.9380807372223319,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 41.79964854374785,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 50,
+    "bleu": 26.659759191138356,
+    "bleu_bp": 0.8723471428623107,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 41.70491114043592,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 50,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9692525417846416,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 1,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.02,
+    "flagged_examples": [
+      {
+        "item_id": "flores_dev_0010",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7449,
+        "source_script_ratio": 0.2551,
+        "source_copy_jaccard": 0.1279,
+        "length_ratio": 0.9297,
+        "source": "Saat 11:29 dolaylarında, protesto Whitehall'a doğru ilerledi, Strand caddesini takip etti ve Trafalgar Meydanı'nı geçti, Aldwych ve Kingsway'den geçip Muhafazakar Parti'nin Grand Connaught Rooms otelinde Bahar Forumunu düzenlediği Holborn'a doğru ilerledi.",
+        "hypothesis": "11:29 საათზე, პროტესტი Whitehall-ისკენ წავიდა, სტრენდის ქუჩა და ტრაფალგარის მოედანი გაიარა, Aldwych-ი და Kingsway-ი გაიარა და Holborn-ისკენ წავიდა, სადაც კონსერვატორიული პარტია სასტუმრო Grand Connaught Rooms-ში გაზაფხულის ფორუმს ატარებდა."
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 50,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9743985507863786,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 1,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.02,
+    "flagged_examples": [
+      {
+        "item_id": "flores_dev_0010",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6651,
+        "source_script_ratio": 0.3349,
+        "source_copy_jaccard": 0.126,
+        "length_ratio": 0.9844,
+        "source": "Saat 11:29 dolaylarında, protesto Whitehall'a doğru ilerledi, Strand caddesini takip etti ve Trafalgar Meydanı'nı geçti, Aldwych ve Kingsway'den geçip Muhafazakar Parti'nin Grand Connaught Rooms otelinde Bahar Forumunu düzenlediği Holborn'a doğru ilerledi.",
+        "hypothesis": "დაახლოებით 11:29 საათზე, პროტესტი მიემართა Whitehall-ისკენ, გაჰყვა Strand Street-ს და გაიარა Trafalgar Square-ი, გაიარა Aldwych-ი და Kingsway-ი ჰოლბორნამდე, სადაც კონსერვატიული პარტია უმასპინძლებდა გაზაფხულის ფორუმს Grand Connaught Rooms-ის სასტუმროში."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 50,
+    "n_clusters": 16,
+    "num_resamples": 2000,
+    "system_a": {
+      "point": 26.244386907525264,
+      "ci_low": 23.38500022509685,
+      "ci_high": 29.01842490265441
+    },
+    "system_b": {
+      "point": 26.659759191138356,
+      "ci_low": 22.996534318646923,
+      "ci_high": 29.97073067962154
+    },
+    "delta_a_minus_b": {
+      "point": -0.41537228361309175,
+      "ci_low": -2.156693084905489,
+      "ci_high": 1.4805240873679106,
+      "p_a_gt_b": 0.322,
+      "p_b_gt_a": 0.678
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 50,
+    "n_clusters": 16,
+    "num_resamples": 2000,
+    "system_a": {
+      "point": 41.79964854374785,
+      "ci_low": 39.27050961537934,
+      "ci_high": 44.127596943264415
+    },
+    "system_b": {
+      "point": 41.70491114043592,
+      "ci_low": 38.600823489997936,
+      "ci_high": 44.43018974442073
+    },
+    "delta_a_minus_b": {
+      "point": 0.0947374033119317,
+      "ci_low": -1.5395981413684503,
+      "ci_high": 2.083508654326596,
+      "p_a_gt_b": 0.5435,
+      "p_b_gt_a": 0.4565
+    }
+  }
+}

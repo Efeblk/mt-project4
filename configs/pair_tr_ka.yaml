@@ -1,0 +1,78 @@
+# Primary language pair configuration (single source of truth for data, models, checks, and reports)
+pair_id: tr_ka
+unordered_pair: ["ka", "tr"]
+frozen: false
+
+# Exact varieties (Slide 19 requirement)
+lang_a:
+  name: "Turkish (Turkey)"
+  iso_639_1: "tr"
+  bcp47: "tr_TR"
+  flores_code: "tur_Latn"
+  madlad_tag: "<2tr>"
+  nllb_code: "tur_Latn"
+  script: "Latin"
+  script_regex: "[\\p{Script=Latin}]"
+  distinctive_chars: "çğıİöşüÇĞÖŞÜ"
+
+lang_b:
+  name: "Georgian (Georgia)"
+  iso_639_1: "ka"
+  bcp47: "ka_GE"
+  flores_code: "kat_Geor"
+  madlad_tag: "<2ka>"
+  nllb_code: "kat_Geor"
+  script: "Georgian"
+  script_regex: "[\\p{Script=Georgian}]"
+  distinctive_chars: "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ"
+
+pivot_lang:
+  name: "English"
+  iso_639_1: "en"
+  bcp47: "en_US"
+  flores_code: "eng_Latn"
+  madlad_tag: "<2en>"
+  nllb_code: "eng_Latn"
+  script: "Latin"
+
+directions:
+  primary:
+    id: "tr-ka"
+    source: "lang_a"
+    target: "lang_b"
+  reverse:
+    id: "ka-tr"
+    source: "lang_b"
+    target: "lang_a"
+
+scarcity_context:
+  domain: "Cross-border news, civic/medical-tourism communication, and community-media subtitles (Artvin/Trabzon–Batumi corridor)"
+  opus_snapshot_date: "2026-12-09"
+  opus_raw_pairs:
+    tr_en: 276508922
+    ka_en: 16075839
+    tr_ka: 1367177
+  adapter_corpora:
+    - name: "KDE4"
+      opus_url: "https://object.pouta.csc.fi/OPUS-KDE4/v2/moses/ka-tr.txt.zip"
+      license: "GPL / LGPL (KDE localization)"
+    - name: "GNOME"
+      opus_url: "https://object.pouta.csc.fi/OPUS-GNOME/v1/moses/ka-tr.txt.zip"
+      license: "GPL / LGPL (GNOME localization)"
+    - name: "wikimedia"
+      opus_url: "https://object.pouta.csc.fi/OPUS-wikimedia/v20260327/moses/ka-tr.txt.zip"
+      license: "CC BY-SA 4.0"
+    - name: "Tatoeba"
+      opus_url: "https://object.pouta.csc.fi/OPUS-Tatoeba/v2026-07-08/moses/ka-tr.txt.zip"
+      license: "CC BY 2.0 FR"
+
+benchmark:
+  name: "FLORES-200"
+  hf_dataset: "openlanguagedata/flores_plus"
+  fallback_hf_dataset: "Muennighoff/flores200"
+  dev_split: "dev"
+  test_split: "devtest"
+  judge_sample_size: 200
+  judge_sample_seed: 20261209
+  human_dev_calibration_size: 20
+  human_test_calibration_size: 40
