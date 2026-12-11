@@ -114,3 +114,35 @@ def test_three_round_protocol_swap_and_r3_conflict_veto(tmp_path: Path) -> None:
     )
     assert summary["human_calibration"]["council_vs_human_source"]["raw_agreement"] == 1.0
     assert summary["per_judge"]["judge-biased"]["position_bias"]["picked_A_rate"] == 1.0
+
+
+def test_concurrent_rounds_unblind_correctly_and_resume(tmp_path: Path, monkeypatch) -> None:
+    """Concurrency must not change results: the fake judge always prefers the 'GOOD' text."""
+    from mtbench.judge import run_three_round_judge
+
+    pair = load_pair_config("configs/pair_tr_ka.yaml")
+    src, tgt = pair.resolve_direction("tr-ka")
+
+    class AlwaysGood:
+        def judge_blind(self, src_name, tgt_name, source, cand_a, cand_b):
+            return {"choice": "A" if cand_a == "GOOD" else "B", "evidence": ""}
+
+        def judge_reference(self, src_name, tgt_name, source, reference, cand_a, cand_b):
+            return {"reference_status": "consistent", "evidence": ""}
+
+    def rec(i: int, route: str, hyp: str) -> PredictionRecord:
+        return PredictionRecord(item_id=f"it{i}", cluster_id="c", direction="tr-ka", route=route,
+                                system_id=route, source="s", reference="r", hypothesis=hyp)
+
+    direct = [rec(i, "direct", "GOOD") for i in range(30)]
+    pivot = [rec(i, "pivot", "BAD") for i in range(30)]
+    spec = JudgeSpec(id="fake", family="f", backend="openai_compat", model="m")
+    out = tmp_path / "rounds.jsonl"
+    monkeypatch.setenv("MTBENCH_JUDGE_CONCURRENCY", "8")
+    recs = run_three_round_judge(direct, pivot, src, tgt, spec, AlwaysGood(), out)
+    assert len(recs) == 90 and all(r.error is None for r in recs)
+    assert all(r.canonical_label == "direct" for r in recs if r.round_name in ("blind", "swap"))
+    # resume: nothing left to do
+    again = run_three_round_judge(direct, pivot, src, tgt, spec, AlwaysGood(), out)
+    assert len(again) == 90
+    assert len(out.read_text(encoding="utf-8").strip().splitlines()) == 90

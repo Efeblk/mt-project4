@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 from collections import Counter
 from pathlib import Path
@@ -428,58 +430,16 @@ def run_three_round_judge(
             if rec.error is None:
                 existing_keys.add((rec.item_id, rec.judge_id, rec.round_name))
 
-    for dp in tqdm(direct_preds, desc=f"Judge {judge_spec.id} ({src_lang.iso_639_1}->{tgt_lang.iso_639_1})"):
+    def _one(dp: PredictionRecord, round_name: str, dmap: dict) -> JudgeRoundRecord:
         pp = pivot_by_id[dp.item_id]
-        r1_map = balanced_display_map(dp.item_id, seed)
-        r2_map = swap_display_map(r1_map)
-
         cand_by_route = {"direct": dp.hypothesis, "pivot": pp.hypothesis}
-
-        for round_name, dmap in [("blind", r1_map), ("swap", r2_map), ("reference", r1_map)]:
-            if (dp.item_id, judge_spec.id, round_name) in existing_keys:
-                continue
-            cand_a = cand_by_route[dmap["A"]]
-            cand_b = cand_by_route[dmap["B"]]
-            try:
-                if round_name in ("blind", "swap"):
-                    res = backend.judge_blind(src_lang.name, tgt_lang.name, dp.source, cand_a, cand_b)
-                    raw_choice: DisplayLabel = normalize_display_label(res["choice"])
-                    rec = JudgeRoundRecord(
-                        item_id=dp.item_id,
-                        cluster_id=dp.cluster_id,
-                        direction=dp.direction,
-                        judge_id=judge_spec.id,
-                        judge_model=judge_spec.model,
-                        round_name=round_name,  # type: ignore[arg-type]
-                        display_map=dmap,
-                        raw_display_label=raw_choice,
-                        canonical_label=display_to_canonical(raw_choice, dmap),
-                        evidence=str(res.get("evidence", "")),
-                        probabilities=res.get("probabilities"),
-                        confidence=res.get("confidence"),
-                        raw_response=str(res.get("raw_response", "")),
-                    )
-                else:
-                    res = backend.judge_reference(
-                        src_lang.name, tgt_lang.name, dp.source, dp.reference, cand_a, cand_b
-                    )
-                    ref_status: ReferenceStatus = normalize_reference_status(res["reference_status"])
-                    rec = JudgeRoundRecord(
-                        item_id=dp.item_id,
-                        cluster_id=dp.cluster_id,
-                        direction=dp.direction,
-                        judge_id=judge_spec.id,
-                        judge_model=judge_spec.model,
-                        round_name="reference",
-                        display_map=dmap,
-                        reference_status=ref_status,
-                        evidence=str(res.get("evidence", "")),
-                        probabilities=res.get("probabilities"),
-                        confidence=res.get("confidence"),
-                        raw_response=str(res.get("raw_response", "")),
-                    )
-            except Exception as exc:
-                rec = JudgeRoundRecord(
+        cand_a = cand_by_route[dmap["A"]]
+        cand_b = cand_by_route[dmap["B"]]
+        try:
+            if round_name in ("blind", "swap"):
+                res = backend.judge_blind(src_lang.name, tgt_lang.name, dp.source, cand_a, cand_b)
+                raw_choice: DisplayLabel = normalize_display_label(res["choice"])
+                return JudgeRoundRecord(
                     item_id=dp.item_id,
                     cluster_id=dp.cluster_id,
                     direction=dp.direction,
@@ -487,10 +447,61 @@ def run_three_round_judge(
                     judge_model=judge_spec.model,
                     round_name=round_name,  # type: ignore[arg-type]
                     display_map=dmap,
-                    error=str(exc),
+                    raw_display_label=raw_choice,
+                    canonical_label=display_to_canonical(raw_choice, dmap),
+                    evidence=str(res.get("evidence", "")),
+                    probabilities=res.get("probabilities"),
+                    confidence=res.get("confidence"),
+                    raw_response=str(res.get("raw_response", "")),
                 )
-            append_jsonl(out_path, rec)
-            all_records.append(rec)
+            res = backend.judge_reference(src_lang.name, tgt_lang.name, dp.source, dp.reference, cand_a, cand_b)
+            ref_status: ReferenceStatus = normalize_reference_status(res["reference_status"])
+            return JudgeRoundRecord(
+                item_id=dp.item_id,
+                cluster_id=dp.cluster_id,
+                direction=dp.direction,
+                judge_id=judge_spec.id,
+                judge_model=judge_spec.model,
+                round_name="reference",
+                display_map=dmap,
+                reference_status=ref_status,
+                evidence=str(res.get("evidence", "")),
+                probabilities=res.get("probabilities"),
+                confidence=res.get("confidence"),
+                raw_response=str(res.get("raw_response", "")),
+            )
+        except Exception as exc:
+            return JudgeRoundRecord(
+                item_id=dp.item_id,
+                cluster_id=dp.cluster_id,
+                direction=dp.direction,
+                judge_id=judge_spec.id,
+                judge_model=judge_spec.model,
+                round_name=round_name,  # type: ignore[arg-type]
+                display_map=dmap,
+                error=str(exc),
+            )
+
+    # Every round is an independent, stateless request ("fresh session"), so rounds can run
+    # concurrently against a local vLLM server. Default 1 keeps API judges sequential.
+    tasks = []
+    for dp in direct_preds:
+        r1_map = balanced_display_map(dp.item_id, seed)
+        r2_map = swap_display_map(r1_map)
+        for round_name, dmap in [("blind", r1_map), ("swap", r2_map), ("reference", r1_map)]:
+            if (dp.item_id, judge_spec.id, round_name) not in existing_keys:
+                tasks.append((dp, round_name, dmap))
+
+    workers = max(1, int(os.environ.get("MTBENCH_JUDGE_CONCURRENCY", "1")))
+    lock = threading.Lock()
+    desc = f"Judge {judge_spec.id} ({src_lang.iso_639_1}->{tgt_lang.iso_639_1})"
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(_one, *t) for t in tasks]
+        for fut in tqdm(as_completed(futures), total=len(futures), desc=desc):
+            rec = fut.result()
+            with lock:
+                append_jsonl(out_path, rec)
+                all_records.append(rec)
 
     return all_records
 

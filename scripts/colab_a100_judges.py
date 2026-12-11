@@ -106,6 +106,7 @@ def run_judge(judge_id: str, model_id: str) -> None:
             "--output-dir", f"runs/judge_council_{direction}_test_{TS}",
             "--only-judge", judge_id,
         ])
+        pack()
 
 
 def run_facts_graph(model_id: str) -> None:
@@ -159,6 +160,7 @@ def main() -> None:
 
     os.environ["VLLM_BASE_URL"] = "http://127.0.0.1:8000/v1"
     os.environ["VLLM_API_KEY"] = "EMPTY"
+    os.environ["MTBENCH_JUDGE_CONCURRENCY"] = "32"  # rounds are stateless requests; vLLM batches them
 
     for judge_id, model_id, extra, with_graph in JUDGES:
         STATUS[judge_id] = "running"
