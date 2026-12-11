@@ -1,0 +1,172 @@
+"""Colab A100: 3-vendor open-weight 3-round Judge Council + Bonus #5 Facts-as-a-Graph.
+
+Robust rerun of colab_l4_part2_judges.py (2026-12-11): each judge is isolated
+(try/except), and results are packed to /content/judges_results.tar.gz after every
+judge so a lost VM never loses finished work. COMET runs locally instead (fits on 12 GB).
+
+Usage (from repo root):
+  colab upload -s p4judge <bundle.tar.gz> /content/mtbench_bundle.tar.gz
+  colab exec --timeout 0 -s p4judge -f scripts/colab_a100_judges.py
+  colab download -s p4judge /content/judges_results.tar.gz <local>
+"""
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+import tarfile
+import time
+import traceback
+from pathlib import Path
+
+WORK = Path("/content/mtbench")
+BUNDLE = Path("/content/mtbench_bundle.tar.gz")
+OUT_TAR = Path("/content/judges_results.tar.gz")
+TS = "20261211"
+PAIR_CFG = "configs/pair_tr_ka.yaml"
+JUDGE_CFG = "configs/judge_council.yaml"
+DIRECTIONS = ["tr-ka", "ka-tr"]
+
+# (judge_id in judge_council.yaml, HF model id, extra vLLM args, run facts-as-graph with it?)
+JUDGES = [
+    ("qwen3-32b", "Qwen/Qwen3-32B-AWQ", ["--quantization", "awq_marlin"], True),
+    ("gemma3-27b", "unsloth/gemma-3-27b-it-bnb-4bit",
+     ["--quantization", "bitsandbytes", "--load-format", "bitsandbytes"], False),
+    ("mistral-small-24b", "unsloth/Mistral-Small-3.2-24B-Instruct-2506-bnb-4bit",
+     ["--quantization", "bitsandbytes", "--load-format", "bitsandbytes"], False),
+]
+
+STATUS: dict[str, str] = {}
+
+
+def sh(cmd: list[str], cwd: Path = WORK) -> None:
+    print(f"\n>>> RUN: {' '.join(cmd)}", flush=True)
+    subprocess.run(cmd, cwd=str(cwd), check=True)
+
+
+def pack() -> None:
+    (WORK / "runs" / f"_colab_judge_status_{TS}.txt").write_text(
+        "\n".join(f"{k}: {v}" for k, v in STATUS.items()) + "\n", encoding="utf-8"
+    )
+    with tarfile.open(OUT_TAR, "w:gz") as tf:
+        for p in sorted((WORK / "runs").iterdir()):
+            if p.name.startswith(("judge_council_", "facts_graph_", "score_facts_graph_", "_colab_judge_status")):
+                tf.add(p, arcname=f"runs/{p.name}")
+    print(f"PACKED {OUT_TAR} ({OUT_TAR.stat().st_size / 1e6:.2f} MB) status={STATUS}", flush=True)
+
+
+def start_vllm(model_id: str, extra_args: list[str]) -> subprocess.Popen:
+    import httpx
+
+    log = open(f"/content/vllm_{model_id.replace('/', '_')}.log", "w")
+    cmd = [
+        sys.executable, "-m", "vllm.entrypoints.openai.api_server",
+        "--model", model_id, "--port", "8000", "--max-model-len", "4096",
+        "--gpu-memory-utilization", "0.90", *extra_args,
+    ]
+    print(f"\n>>> STARTING vLLM: {' '.join(cmd)}", flush=True)
+    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+    for attempt in range(240):
+        if proc.poll() is not None:
+            tail = Path(log.name).read_text(errors="replace")[-3000:]
+            raise RuntimeError(f"vLLM exited early for {model_id} (rc={proc.returncode}):\n{tail}")
+        try:
+            if httpx.get("http://127.0.0.1:8000/v1/models", timeout=2.0).status_code == 200:
+                print(f"vLLM READY for {model_id} after ~{attempt * 5}s", flush=True)
+                return proc
+        except Exception:
+            pass
+        if attempt % 12 == 0:
+            print(f"  ...waiting for vLLM ({attempt * 5}s)", flush=True)
+        time.sleep(5)
+    proc.terminate()
+    raise TimeoutError(f"Timed out waiting for vLLM to serve {model_id}")
+
+
+def stop_vllm(proc: subprocess.Popen) -> None:
+    proc.terminate()
+    try:
+        proc.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.wait()
+    time.sleep(10)
+
+
+def run_judge(judge_id: str, model_id: str) -> None:
+    for direction in DIRECTIONS:
+        sh([
+            "mtbench", "judge", "--pair-config", PAIR_CFG, "--judge-config", JUDGE_CFG,
+            "--direction", direction,
+            "--direct-preds", f"runs/nllb600m-direct_{direction}_test_{TS}/predictions.jsonl",
+            "--pivot-preds", f"runs/nllb600m-pivot_{direction}_test_{TS}/predictions.jsonl",
+            "--sample-ids", "data/manifests/tr_ka_judge_test_ids.json",
+            "--output-dir", f"runs/judge_council_{direction}_test_{TS}",
+            "--only-judge", judge_id,
+        ])
+
+
+def run_facts_graph(model_id: str) -> None:
+    for direction in DIRECTIONS:
+        sh([
+            "mtbench", "graph-translate", "--pair-config", PAIR_CFG,
+            "--input-jsonl", f"data/processed/flores_test_{direction}.jsonl",
+            "--direction", direction, "--backend", "openai_compat", "--model-name", model_id,
+            "--limit", "50", "--output-dir", f"runs/facts_graph_{direction}_test_{TS}",
+        ])
+        sh([
+            "mtbench", "score", "--pair-config", PAIR_CFG, "--direction", direction,
+            "--system-a", f"runs/facts_graph_{direction}_test_{TS}/predictions_graph.jsonl",
+            "--system-b", f"runs/facts_graph_{direction}_test_{TS}/predictions_plain.jsonl",
+            "--output-json", f"runs/score_facts_graph_vs_plain_{direction}_test_{TS}.json",
+            "--num-resamples", "10000",
+        ])
+    sh([
+        "mtbench", "graph-translate", "--pair-config", PAIR_CFG,
+        "--input-jsonl", "data/manifests/subtitle_challenge_tr.jsonl",
+        "--direction", "tr-ka", "--backend", "openai_compat", "--model-name", model_id,
+        "--limit", "16", "--output-dir", f"runs/facts_graph_subtitle_tr-ka_{TS}",
+    ])
+
+
+def main() -> None:
+    if not (WORK / "configs" / "pair_tr_ka.yaml").exists():
+        WORK.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(BUNDLE, "r:gz") as tf:
+            tf.extractall(WORK)
+        sh([sys.executable, "-m", "pip", "install", "-q", "vllm", "bitsandbytes>=0.45.0",
+            "sacrebleu>=2.4.3", "pydantic>=2.9.0", "pyyaml>=6.0.2", "regex>=2024.9.11",
+            "httpx>=0.27.0", "scikit-learn>=1.5.0"])
+        sh([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "-e", "."])
+    sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
+
+    os.environ["VLLM_BASE_URL"] = "http://127.0.0.1:8000/v1"
+    os.environ["VLLM_API_KEY"] = "EMPTY"
+
+    for judge_id, model_id, extra, with_graph in JUDGES:
+        STATUS[judge_id] = "running"
+        proc = None
+        try:
+            proc = start_vllm(model_id, extra)
+            run_judge(judge_id, model_id)
+            STATUS[judge_id] = "ok"
+            if with_graph:
+                try:
+                    run_facts_graph(model_id)
+                    STATUS["facts_graph"] = f"ok ({model_id})"
+                except Exception as exc:  # noqa: BLE001
+                    traceback.print_exc()
+                    STATUS["facts_graph"] = f"FAILED: {exc!r}"[:500]
+        except Exception as exc:  # noqa: BLE001
+            traceback.print_exc()
+            STATUS[judge_id] = f"FAILED: {exc!r}"[:500]
+        finally:
+            if proc is not None:
+                stop_vllm(proc)
+            pack()
+
+    print("A100 JUDGES COMPLETE:", STATUS, flush=True)
+
+
+if __name__ == "__main__":
+    main()

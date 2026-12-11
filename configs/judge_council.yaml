@@ -13,6 +13,27 @@ protocol:
   balance_first_position_seed: 20261209
 
 judges:
+  # A100 council (2026-12-11): larger open-weight judges, because 12-14B models read Georgian poorly.
+  - id: "qwen3-32b"
+    family: "alibaba-qwen"
+    backend: "openai_compat"
+    model: "Qwen/Qwen3-32B-AWQ"
+    temperature: 0.0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    enabled: true
+    role: "core_council"
+
+  - id: "gemma3-27b"
+    family: "google-gemma"
+    backend: "openai_compat"
+    model: "unsloth/gemma-3-27b-it-bnb-4bit"
+    temperature: 0.0
+    enabled: true
+    role: "core_council"
+
+  # L4 fallback judges (kept for reproducibility; disabled unless the A100 judges fail)
   - id: "qwen3-14b"
     family: "alibaba-qwen"
     backend: "openai_compat"
@@ -21,7 +42,7 @@ judges:
     extra_body:
       chat_template_kwargs:
         enable_thinking: false
-    enabled: true
+    enabled: false
     role: "core_council"
 
   - id: "mistral-small-24b"
@@ -37,7 +58,7 @@ judges:
     backend: "openai_compat"
     model: "unsloth/gemma-3-12b-it-bnb-4bit"
     temperature: 0.0
-    enabled: true
+    enabled: false
     role: "core_council"
 
   - id: "jev-1.14"
