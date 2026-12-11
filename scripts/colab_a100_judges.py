@@ -160,6 +160,7 @@ def main() -> None:
 
     os.environ["VLLM_BASE_URL"] = "http://127.0.0.1:8000/v1"
     os.environ["VLLM_API_KEY"] = "EMPTY"
+    os.environ.update(USE_TF="0", TRANSFORMERS_NO_TF="1", USE_TORCH="1")  # protobuf/TF clash on Colab
     os.environ["MTBENCH_JUDGE_CONCURRENCY"] = "32"  # rounds are stateless requests; vLLM batches them
 
     for judge_id, model_id, extra, with_graph in JUDGES:

@@ -6,8 +6,11 @@ and compares against the frozen batch-16 bf16 run. Writes /content/madlad_check.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
+
+os.environ.update(USE_TF="0", TRANSFORMERS_NO_TF="1", USE_TORCH="1")  # protobuf/TF clash on Colab
 
 WORK = Path("/content/mtbench")
 sys.path.insert(0, str(WORK / "src"))

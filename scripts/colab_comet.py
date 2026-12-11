@@ -5,10 +5,10 @@ Packs results to /content/comet_results.tar.gz.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tarfile
-import traceback
 from pathlib import Path
 
 WORK = Path("/content/mtbench")
@@ -27,6 +27,8 @@ PAIRS = [
 
 def main() -> None:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "unbabel-comet>=2.2.2", "setuptools<81"], check=True)
+    # unbabel-comet downgrades protobuf, which breaks Colab's preinstalled TensorFlow; keep transformers off TF.
+    env = dict(os.environ, USE_TF="0", TRANSFORMERS_NO_TF="1", USE_TORCH="1")
     done = []
     for direction in ["tr-ka", "ka-tr"]:
         for a, b, name in PAIRS:
@@ -36,12 +38,14 @@ def main() -> None:
                 print("skip (missing preds):", name, direction, flush=True)
                 continue
             out = f"runs/comet_{name}_{direction}_test_{TS}.json"
-            try:
-                subprocess.run(["mtbench", "comet", "--system-a", str(pa), "--system-b", str(pb),
-                                "--output-json", out, "--batch-size", "64"], cwd=str(WORK), check=True)
+            r = subprocess.run(["mtbench", "comet", "--system-a", str(pa), "--system-b", str(pb),
+                                "--output-json", out, "--batch-size", "64"], cwd=str(WORK), env=env,
+                               capture_output=True, text=True)
+            if r.returncode == 0:
                 done.append(out)
-            except Exception:  # noqa: BLE001
-                traceback.print_exc()
+                print("OK", out, flush=True)
+            else:
+                print("FAILED", out, r.stderr[-2000:], flush=True)
     with tarfile.open(OUT_TAR, "w:gz") as tf:
         for out in done:
             tf.add(WORK / out, arcname=out)
