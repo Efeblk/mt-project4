@@ -1,0 +1,1303 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "madlad3b-direct",
+  "system_b_id": "madlad3b-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 4.263312981439557,
+    "bleu_bp": 1.0,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 14.507834064766008,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 4.900863503113262,
+    "bleu_bp": 1.0,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 16.142608046399097,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9723092143155323,
+    "empty_count": 0,
+    "low_target_script_count": 27,
+    "high_source_script_count": 27,
+    "source_copy_count": 0,
+    "length_anomaly_count": 7,
+    "any_flag_count": 47,
+    "any_flag_rate": 0.046442687747035576,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0020",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.54,
+        "source_script_ratio": 0.46,
+        "source_copy_jaccard": 0.1524,
+        "length_ratio": 0.7294,
+        "source": "Ryan Gosling ve Emma Stone'un yer aldığı film, tüm ana kategorilerde aday gösterildi.",
+        "hypothesis": "Ryan Gosling and Emma Stone) — ამერიკელი მსახიობი და რეჟისორი."
+      },
+      {
+        "item_id": "flores_test_0146",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5604,
+        "source_script_ratio": 0.4396,
+        "source_copy_jaccard": 0.0331,
+        "length_ratio": 0.9908,
+        "source": "İktidar partisi Güneybatı Afrika Halk Örgütü (SWAPO) de parlamento seçimlerinde çoğunluğunu korumayı başardı.",
+        "hypothesis": "South West African People's Organization, SWAPO) — სამხრეთ-აღმოსავლეთ აფრიკის რესპუბლიკის პოლიტიკური პარტია."
+      },
+      {
+        "item_id": "flores_test_0151",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5873,
+        "source_script_ratio": 0.4127,
+        "source_copy_jaccard": 0.0606,
+        "length_ratio": 0.9481,
+        "source": "Sınır Tanımayan Doktorlar sözcüsü Richard Veerman, \"Angola bu zamana kadarki en kötü salgına doğru gidiyor ve Angola'da durum oldukça kötü artmakta\" dedi.",
+        "hypothesis": "Richard Veerman, the spokesperson of Doctors Without Borders. ანგოლა მიდის ყველაზე ცუდი ეპიდემიისკენ და სიტუაცია ანგოლაში მნიშვნელოვნად უარესდება."
+      },
+      {
+        "item_id": "flores_test_0158",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4432,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0037,
+        "length_ratio": 2.0088,
+        "source": "Yedi Kız Kardeşler olarak adlandırılan tüm mağara girişleri en az 100 ila 250 metre (328 ila 820 foot) çapındadır.",
+        "hypothesis": "2002 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 100 ადამიანი. რაიონულ ცენტრიდან დაშორებულია 25 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года"
+      },
+      {
+        "item_id": "flores_test_0161",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6468,
+        "source_script_ratio": 0.3532,
+        "source_copy_jaccard": 0.0847,
+        "length_ratio": 0.8134,
+        "source": "Amerika Birleşik Devletleri Jeolojik Araştırmalar (USGS) Astrojeoloji Ekibi ve Flagstaff, Arizona'da yer alan Kuzey Arizona Üniversitesi'ne bağlı Glen Cushing, onların ısıl davranışları, Dünya üzerinde genelde oldukça değişmez bir sıcaklığı koruyan büyük mağaralar kadar değişmez değiller, fakat bunlar yerdeki derin delikler ile tutarlı\" dedi",
+        "hypothesis": "USGS Astrogeology Team and Glen Cushing from the University of North Arizona in Flagstaff, Arizona, ამბობს, რომ მათი თერმული ქცევა არ არის ისეთივე სტაბილური, როგორც დედამიწის დიდ პეიზაჟებში, სადაც ტემპერატურა საკმაოდ სტაბილურია, მაგრამ ისინი შეესაბამება ღრმა ხვრელებს დედამიწაზე."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.661,
+        "source_script_ratio": 0.339,
+        "source_copy_jaccard": 0.156,
+        "length_ratio": 0.9868,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა დააარსა AstroNet Radio, როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0182",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6981,
+        "source_script_ratio": 0.3019,
+        "source_copy_jaccard": 0.0275,
+        "length_ratio": 0.7962,
+        "source": "Amerika Birleşik Devletleri Jeolojik Araştırma Merkezi (USGS) ve ona bağlı Ulusal Deprem Bilgi Merkezi'ne ilk anda herhangi bir hasar bildirimi ulaşmamıştır.",
+        "hypothesis": "United States Geological Survey (USGS)) — ამერიკის შეერთებული შტატების გეოლოგიური კვლევების ეროვნული ცენტრი. ოფიციალური საიტი"
+      },
+      {
+        "item_id": "flores_test_0185",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.6286,
+        "source": "Fransa, Avrupa Birliği'nde bu virüse maruz kalan yedinci ülkedir; Avusturya, Almanya, Slovenya, Bulgaristan, Yunanistan ve İtalya'dan sonra.",
+        "hypothesis": "2001 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 7 კაცი. სომხები ცხოვრობენ აზერბაიჯანში, სომხეთში, აზერბაიჯანში, სომხეთში, აზერბაიჯანში, აზერბაიჯანში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში, სომხეთში"
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5606,
+        "source_script_ratio": 0.4394,
+        "source_copy_jaccard": 0.2667,
+        "length_ratio": 1.1053,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში იგი მონაწილეობდა გადაცემებში Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0234",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4462,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0033,
+        "length_ratio": 1.6327,
+        "source": "Baba Shyam'a 108 tabak Chhappan Bhog (Hinduizm inancında tanrıya ikram edilen tatlı, meyve, kuruyemiş, yemek vb. oluşan 56 farklı yiyecek) sunuldu.",
+        "hypothesis": "2006 წლის მონაცემებით, მოსახლეობა 108 ადამიანს შეადგენდა, მოსახლეობის სიმჭიდროვე 56 კაცის/კმ²-ზე. ფართობი 56 კმ²-ია. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4487,
+        "source_script_ratio": 0.5513,
+        "source_copy_jaccard": 0.3243,
+        "length_ratio": 1.122,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "Lakkha Singh-მა შეასრულა chhappan bhog bhajan, რომელსაც თან ახლდა მომღერალი Raju Khandelwal."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7153,
+        "source_script_ratio": 0.2847,
+        "source_copy_jaccard": 0.1205,
+        "length_ratio": 1.0258,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "Tokyo Game Show-ის გახსნის პრეზენტაციაზე, Nintendo-ს პრეზიდენტმა სატორუ ივატამ გამოაცხადა კომპანიის ახალი კონსოლის, Nintendo Revolution-ის კონტროლერის დიზაინი."
+      },
+      {
+        "item_id": "flores_test_0249",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7429,
+        "source_script_ratio": 0.2571,
+        "source_copy_jaccard": 0.1105,
+        "length_ratio": 1.0333,
+        "source": "NHK ayrıca Niigata ilinde bulunan Kashiwazaki Kariwa nükleer santralinin olağan surette faaliyette bulunduğunu belirtti.",
+        "hypothesis": "NHK-მ ასევე განაცხადა, რომ Kashiwazaki Kariwa-ს ატომური ელექტროსადგური, რომელიც Niigata-ში მდებარეობს, მუშაობს ჩვეულებრივად."
+      },
+      {
+        "item_id": "flores_test_0276",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5734,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0042,
+        "length_ratio": 1.3462,
+        "source": "Kadınların oturma grubundaki 4 kayakçı koşularını tamamlayamadı ve Dev Slalom'daki toplam 117 kayakçının 45'i yarışta yer alamadı.",
+        "hypothesis": "2002 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 117 ადამიანი. რაიონულ ცენტრიდან დაშორებულია 45 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7225,
+        "source_script_ratio": 0.2775,
+        "source_copy_jaccard": 0.1742,
+        "length_ratio": 1.0989,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS-ის და Sporting Shooters Association of Australia (NSW) Inc-ის თანამშრომლობით, ავსტრალიის სპორტული ნადირობის ასოციაციის ნადირობის პროგრამის ფარგლებში, კვალიფიცირებული მოხალისეები შეუერთდნენ გუნდს."
+      },
+      {
+        "item_id": "flores_test_0360",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.3981,
+        "source_script_ratio": 0.6019,
+        "source_copy_jaccard": 0.0084,
+        "length_ratio": 1.8224,
+        "source": "Son olarak, böcekler, kemirgenler, kertenkeleler ve kuşlar gibi birçok küçük avı yiyen birçok küçük kedi (serbest bırakılan evcil kediler dahil) vardır.",
+        "hypothesis": "1990-იანი წლების ბოლოს და 2000-იანი წლების დასაწყისში გამოჩნდა მრავალი ვიდეო თამაშების სერია, როგორიცაა: The Legend of Zelda: A Link Between Worlds, The Legend of Zelda: A Link to the Past, The Legend of Zelda: A Link to the Past 2 და The Legend of Zelda: A Link to the Past 3."
+      },
+      {
+        "item_id": "flores_test_0365",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.675,
+        "source_script_ratio": 0.325,
+        "source_copy_jaccard": 0.0072,
+        "length_ratio": 0.659,
+        "source": "Aslan sürüleri, davranış olarak şaşırtıcı bir şekilde aslanlara (fakat diğer büyük kedilere değil) benzeyen hayvanlar olan kurt veya köpek sürülerine çok benzer hareket eder ve ayrıca avlarına karşı çok ölümcüldürler.",
+        "hypothesis": "Leopardus leopardus — მოლუსკების ტიპის მუცელფეხიანთა კლასის ერთ-ერთი წარმომადგენელი. მიეკუთვნება Turridae-ს ოჯახს. ↑ Marinespecies (ინგლისური)."
+      },
+      {
+        "item_id": "flores_test_0404",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4309,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.1852,
+        "source": "Bunu yazanın kim olduğunu hiçkimsenin tam olarak bilmemesine karşın, yaşamının başlangıcında, büyük parşömen dökümanın (29¾ inçe 24½ inç ölçülerinde) saklanmak amacıyla sarıldığı biliniyor.",
+        "hypothesis": "2001 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 1 კაცი. რაიონულ ცენტრიდან დაშორებულია 21 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года."
+      },
+      {
+        "item_id": "flores_test_0420",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6505,
+        "source_script_ratio": 0.3495,
+        "source_copy_jaccard": 0.016,
+        "length_ratio": 1.1707,
+        "source": "Kış sporları en çok Kuzey bölgelerinde popülerdir ve İtalyanlar uluslararası oyunlarda ve Olimpik etkinliklerde yarışırlar.",
+        "hypothesis": "2001 წლის ზამთრის ოლიმპიური თამაშები (ინგლ.: 2001 Winter Olympics, ფრანგ.: Jeux olympiques d'hiver de 2002) — მეოთხე ზამთრის ოლიმპიური თამაშები."
+      },
+      {
+        "item_id": "flores_test_0450",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4831,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.9866,
+        "source": "Antik Çin, farklı zaman dönemlerini göstermek konusunda özgün bir yol izlemiştir; Çin'in her dönemi veya iktidardaki her aile ayrı bir hanedanlıktır.",
+        "hypothesis": "2006 წლის ოქტომბრის მონაცემებით, ქალაქის მოსახლეობა შეადგენს 20 000 ადამიანს. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0467",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.64,
+        "source_script_ratio": 0.36,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.9831,
+        "source": "Yukarı yay işareti bir V gibigörünür ve \"aşağı yay işareti\" de bir zımba ya da alt tarafı eksik bir kare gibi görünür.",
+        "hypothesis": "2000 წელს გამოვიდა ალბომი „I’m a Slave 5 U“, რომელშიც შეტანილი იყო სიმღერები „I’m a Slave 5 U“ და „I’m a Slave 5 U“."
+      },
+      {
+        "item_id": "flores_test_0586",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.8842,
+        "source": "MS; beyin, omurilik ve optik sinirden oluşan merkezi sinir sistemini etkileyen bir hastalıktır.",
+        "hypothesis": "ცენტრალური ნერვული სისტემა (ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური ნერვული სისტემა, ცენტრალური"
+      },
+      {
+        "item_id": "flores_test_0616",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5379,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.2636,
+        "source": "Trafik akışını daha iyi temsil etmek için, üç ana özellik arasındaki ilişkiler belirlenmiştir: (1) akış, (2) yoğunluk ve (3) hız.",
+        "hypothesis": "2002 წლის მონაცემებით, მოსახლეობა 3 ადამიანს შეადგენდა, მოსახლეობის სიმჭიდროვე 1 კაცი/კმ²-ზე. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0638",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1379,
+        "source": "Alaşımlar temelde iki ya da daha fazla metalin bir karışımıdır. Periyodik tabloda birçok element olduğunu unutmayın.",
+        "hypothesis": "ელემენტის სახელი"
+      },
+      {
+        "item_id": "flores_test_0657",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4925,
+        "source_script_ratio": 0.5075,
+        "source_copy_jaccard": 0.058,
+        "length_ratio": 0.7757,
+        "source": "İki popüler içerik teorisi, Maslow'un İhtiyaçlar Hiyerarşisi Teorisi ve Hertzberg'in İki Faktör Teorisidir.",
+        "hypothesis": "Maslow's Theory of the Hierarchy of Needs) და ჰერცბერგის ორი ფაქტორის თეორია (ინგლ."
+      },
+      {
+        "item_id": "flores_test_0680",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.729,
+        "source_script_ratio": 0.271,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.8954,
+        "source": "Örnekler arasında kontrol, planlama ve programlama, müşteri tanılarına ve sorularına cevap verme; el yazısı, ses ve yüz tanıma becerileri yer almaktadır.",
+        "hypothesis": "2001 წელს გამოქვეყნდა მისი პირველი წიგნი, სახელწოდებით „მეცნიერება, ტექნოლოგია და განათლება“ (ინგლ. „Science, Technology and Education“)."
+      },
+      {
+        "item_id": "flores_test_0723",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5734,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.5172,
+        "source": "Park, 19.500 km²'lik alanı içerir ve her biri farklı bir vahşi hayata destek veren farklı 14 ekobölgeye ayrılmıştır.",
+        "hypothesis": "2002 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 145 ადამიანი. რაიონულ ცენტრიდან დაშორებულია 14 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0724",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7363,
+        "source_script_ratio": 0.2637,
+        "source_copy_jaccard": 0.0444,
+        "length_ratio": 0.777,
+        "source": "Güney Afrika'nın en çekici noktalarından biri olmanın yanı sıra Güney Afrika Ulusal Parklarının (SANParks) da amiral gemisi olarak görülür.",
+        "hypothesis": "South Africa National Parks) — ეროვნული პარკი სამხრეთ აფრიკაში. მდებარეობს ქვეყნის სამხრეთ-დასავლეთ ნაწილში."
+      },
+      {
+        "item_id": "flores_test_0732",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5612,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.4917,
+        "source": "Kıyıdan Bangladeş ve Hindistan'ın iç bölgelerine 80 km kadar uzanan Sundarban, dünyanın en büyük kıyı mangrov kuşağıdır.",
+        "hypothesis": "2011 წლის მონაცემებით, მოსახლეობა 80 ადამიანს შეადგენდა, მოსახლეობის სიმჭიდროვე 1 კმ²-ზე. ფართობი 100 კმ²-ია. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0740",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5379,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0085,
+        "length_ratio": 1.3047,
+        "source": "Ortak kullanılabilen taksiler, Paro (Nu 150) ve Punakha (Nu 200) gibi yakın yerlere gitmek için süratli ve konforlu bir araçtır.",
+        "hypothesis": "2002 წლის მონაცემებით, მოსახლეობა 150 ადამიანს შეადგენდა, მოსახლეობის სიმჭიდროვე 150 კაცი/კმ²-ზე. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0753",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6795,
+        "source_script_ratio": 0.3205,
+        "source_copy_jaccard": 0.1307,
+        "length_ratio": 0.8017,
+        "source": "Turnuvalar ve polo maçlarına nereden bilet alınacağı hakkındaki haberler için Asociacion Argentina de Polo'ya bakın.",
+        "hypothesis": "Asociación Argentina de Polo) — არგენტინის საფეხბურთო კლუბი, რომელიც მდებარეობს ქალაქ პოლოში."
+      },
+      {
+        "item_id": "flores_test_0774",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.725,
+        "source_script_ratio": 0.275,
+        "source_copy_jaccard": 0.1,
+        "length_ratio": 1.0593,
+        "source": "North Shore plajları (North Harbour bölgesindeki) Pasifik Okyanusu'ndadır ve kuzeyde bulunan Long Bay'den güneydeki Devonport'a uzanır.",
+        "hypothesis": "North Shore Beaches) — პლაჟები ჩრდილოეთ სანაპიროზე, წყნარი ოკეანის სანაპიროზე, ჩრდილოეთით მდებარე Long Bay-დან სამხრეთით მდებარე Devonport-მდე."
+      },
+      {
+        "item_id": "flores_test_0776",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5,
+        "source_script_ratio": 0.5,
+        "source_copy_jaccard": 0.1768,
+        "length_ratio": 0.7534,
+        "source": "Tamaki Drive plajları; Waitemata Limanı, Mission Bay'in lüks banliyöleri ve Central Auckland'daki St Heliers arasında kalan bölgede bulunmaktadır.",
+        "hypothesis": "Tamaki Drive-ის პლაჟები მდებარეობს Waitemata Harbour-ის, Mission Bay-ის და St Heliers-ის ცენტრალურ ოკლაჰომაში."
+      },
+      {
+        "item_id": "flores_test_0790",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5461,
+        "source_script_ratio": 0.4539,
+        "source_copy_jaccard": 0.0321,
+        "length_ratio": 2.0461,
+        "source": "Seyahat acenteleri genellikle kahvaltı, havalimanına/havaalanından ulaşım düzenlemeleri ve hatta kombine uçuş ve otel paketlerini içeren paketler sunar.",
+        "hypothesis": "Travel agencies usually offer packages including breakfast, airport/airport transfer arrangements, and even combined flight and hotel packages. ტურისტული სააგენტოები ჩვეულებრივ სთავაზობენ პაკეტებს, რომლებიც შეიცავს საუზმეს, ტრანსპორტირებას აეროპორტიდან/აეროპორტამდე და კომბინირებულ რეისსა და სასტუმროს პაკეტებს."
+      },
+      {
+        "item_id": "flores_test_0811",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5772,
+        "source_script_ratio": 0.4228,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.1722,
+        "source": "Yürüyerek safari (\"doğa yürüyüşü\", \"doğa yürüyüş safarisi\" veya \"ayaklama\" olarak da adlandırılır) birkaç saat veya birkaç günlük yürüyüşten ibarettir.",
+        "hypothesis": "2008 წლის 12 იანვარს გამოვიდა მისი მეორე ალბომი, სახელწოდებით „A Day in the Life“, რომელიც შეიცავს სიმღერებს „A Day in the Life“, „A Day in the Life 2“ და „A Day in the Life 3“."
+      },
+      {
+        "item_id": "flores_test_0838",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.0743,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.372,
+        "source": "Kuzey Hindistan ve Pakistan'ın iç bölümlerinde körilerde çoğunlukla yoğurt kullanılır; Güney Hindistan'da ve alt kıtanın diğer bazı kıyı kesimlerinde ise hindistan cevizi sütü yaygın olarak kullanılmaktadır.",
+        "hypothesis": "2011 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 1 კაცი. ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года"
+      },
+      {
+        "item_id": "flores_test_0850",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7475,
+        "source_script_ratio": 0.2525,
+        "source_copy_jaccard": 0.013,
+        "length_ratio": 0.7326,
+        "source": "Kayak \"kayak müptelaları\" olarak da adlandırılan ve belirli bir yerde kayak yapmak için bütün tatillerini planlayan pek çok meraklısı için önemli bir seyahat aktivitesidir.",
+        "hypothesis": "2002 წელს გამოვიდა მისი პირველი ალბომი, სახელწოდებით „All That You Can't Leave Behind“, რომელშიც შეტანილია მისი ყველა სიმღერა."
+      },
+      {
+        "item_id": "flores_test_0867",
+        "flags": [
+          "low_target_script_ratio",
+          "length_anomaly"
+        ],
+        "target_script_ratio": 0.0926,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.5913,
+        "source": "Özellikle Romani olmayanlar arasında yaygın biçimde kullanılsa da \"Çingene\" kelimesi Romani halkına dair olumsuz kalıpyargılar ve doğru olmayan algılarla ilişkilendirilmiş olması nedeniyle genellikle saldırgan olarak kabul edilir.",
+        "hypothesis": "2008 წლის ნოემბრის თვის მონაცემებით, ქალაქის მოსახლეობა შეადგენს 90 000 ადამიანს. ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 20"
+      },
+      {
+        "item_id": "flores_test_0876",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5746,
+        "source_script_ratio": 0.4254,
+        "source_copy_jaccard": 0.0088,
+        "length_ratio": 1.8522,
+        "source": "Bölgesel ve mevsimsel şiddetli hava olayları tipi, kar fırtınaları, buz fırtınaları ve toz fırtınalarını da içerir.",
+        "hypothesis": "Regional and seasonal severe weather events include snow storms, ice storms, and dust storms. რეგიონალური და სეზონური ძლიერი ამინდის მოვლენები მოიცავს თოვლის ქარიშხლებს, მყინვარულ ქარიშხლებს და ჭუჭყიან ქარიშხლებს."
+      },
+      {
+        "item_id": "flores_test_0907",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4012,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0033,
+        "length_ratio": 1.2722,
+        "source": "Peninsula dağları burada plato ile birleşir, ardından Minnesota Buzulu tarafından ikiye ayrılan, 360 km'lik Ellsworth Sıradağlarını oluşturmak için yeniden yüzeye çıkar.",
+        "hypothesis": "2001 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 360 კაცი. რაიონული ცენტრი — სოფელი ოჩამჩირე. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года."
+      },
+      {
+        "item_id": "flores_test_0942",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.408,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.1081,
+        "source": "İzmir, aşağı yukarı 3,7 milyon nüfusu ile Türkiye'nin üçüncü büyük şehridir, İstanbul'dan sonra ikinci büyük liman ve çok iyi bir ulaşım merkezidir.",
+        "hypothesis": "2011 წლის აღწერის მონაცემებით, ქალაქის მოსახლეობა შეადგენს 3700 კაცს. ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года."
+      },
+      {
+        "item_id": "flores_test_0950",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6923,
+        "source_script_ratio": 0.3077,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.1449,
+        "source": "Ayrıca kuzeyde, dünyaca ünlü Meryem'in görüntüsünün gerçekleştiği bir yer olan büyük Fatima Meryem Ana Tapınağı'nı (Tapınak) ziyaret edin.",
+        "hypothesis": "2007 წელს, იტალიის ეროვნულმა მუზეუმმა (Museo Nazionale dell'Opera del Duomo di Firenze) გამოაქვეყნა მისი ნამუშევრები, რომლებზეც გამოსახულია ღვთისმშობლის ხატი."
+      },
+      {
+        "item_id": "flores_test_0957",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7,
+        "source_script_ratio": 0.3,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.8462,
+        "source": "Yine de İspanyolca, toplu ulaşım araçlarında ve diğer tesislerde de yaygın bir biçimde kullanılmaktadır.",
+        "hypothesis": "2002 წელს ინგლისურ ენაზე გამოქვეყნდა მისი წიგნი, სახელწოდებით The Others and the Others."
+      },
+      {
+        "item_id": "flores_test_0965",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4649,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.9864,
+        "source": "Daha birçok yaygın türün yanı sıra avrupa bozayısı, kurt, kartal, baykuş, vaşak, yaban kedisi ve çalıhorozu gibi nadir faunalar burada bulunabilir.",
+        "hypothesis": "2002 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 1 კაცი, 1 ქალი და 1 ბავშვი. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0971",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.6752,
+        "source": "Özellikle yazın popüler bir akşam yemeği; ekmek, zeytinyağı, domates ve kolaylıkla bulunabilen peynir, tonbalığı vb. lezzet vericileri içeren Pa amb Oli'dir.",
+        "hypothesis": "2001 წელს სოფლის მოსახლეობამ დატოვა სოფელი. სოფელში ცხოვრობს 1 ადამიანი. სოფელში ფუნქციონირებს სკოლა. სოფელში არის აფთიაქი. სოფელში არის სკოლა. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფთიაქი. სოფელში არის აფ"
+      },
+      {
+        "item_id": "flores_test_0974",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.8246,
+        "source": "Bir fiilin veya sıfatın isim formunda kullanılıp kullanılmadığını bulma ihtiyacı sebebiyle yazma biraz daha karmaşıklaşsa da muhtemelen okumayı da daha kolay hale getirir.",
+        "hypothesis": "ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე, მაგრამ ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე. ინგლისურ ენაზე ეს ტერმინი უფრო მეტად გამოიყენება, ვიდრე ინგლისურ ენაზე."
+      },
+      {
+        "item_id": "flores_test_0992",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.7214,
+        "source": "İncil’de bahsi geçen resullerden İbrahim, İshak, Yakup ve eşlerinin geleneksel mezar yeri olan El Halil’e giden birkaç otobüs bulunmaktadır.",
+        "hypothesis": "2001 წელს იუნესკოს მსოფლიო მემკვიდრეობის ძეგლებად აღიარებული სოფლები არიან: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის ქალაქები: ოჰაიოს შტატის"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9477181332462121,
+    "empty_count": 0,
+    "low_target_script_count": 61,
+    "high_source_script_count": 61,
+    "source_copy_count": 0,
+    "length_anomaly_count": 4,
+    "any_flag_count": 81,
+    "any_flag_rate": 0.0800395256916996,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0001",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6391,
+        "source_script_ratio": 0.3609,
+        "source_copy_jaccard": 0.1226,
+        "length_ratio": 0.9306,
+        "source": "Halifax, Nova Scotia'daki Dalhousie Üniversitesi'nde tıp profesörü ve Kanada Diyabet Derneği'nin klinik ve bilim alanı başkanı olan Dr. Ehud Ur, çalışmanın henüz başlangıç aşamasında olduğu konusunda uyarıda bulundu.",
+        "hypothesis": "Dr. Ehud Ur, პროფესორი მედიცინის Dalhousie უნივერსიტეტის Halifax, Nova Scotia, და კლინიკური და სამეცნიერო დირექტორი Canadian Diabetes Association, გაფრთხილება, რომ კვლევა ჯერ კიდევ არის მისი ბავშვობის."
+      },
+      {
+        "item_id": "flores_test_0009",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6753,
+        "source_script_ratio": 0.3247,
+        "source_copy_jaccard": 0.0811,
+        "length_ratio": 0.8407,
+        "source": "Ayrıca Ring, rakip güvenlik şirketi ADT Corporation ile aralarındaki davayı anlaşma yoluyla çözüme ulaştırmıştır.",
+        "hypothesis": "2002 წელს კომპანია შეერთდა კომპანია ADT Corporation-თან, რათა შექმნილიყო კომპანია ADT Security."
+      },
+      {
+        "item_id": "flores_test_0016",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.1719,
+        "source_script_ratio": 0.8281,
+        "source_copy_jaccard": 0.0592,
+        "length_ratio": 1.0402,
+        "source": "ABD Jimnastik Federasyonu ve USOC aynı hedefe sahiptir — jimnastik sporunu ve diğerlerini atletlerin hayallerini güvenli, pozitif ve yetki sahibi oldukları bir ortamda gerçekleştirmeleri için olabildiğince güvenli kılmaktır.",
+        "hypothesis": "U.S. Gymnastics Federation and USOC share the same goal — to make gymnastics and other sports as safe as possible for athletes to pursue their dreams in a safe, positive and empowered environment. ოლიმპიური თამაშების ოფიციალური საიტი"
+      },
+      {
+        "item_id": "flores_test_0020",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.54,
+        "source_script_ratio": 0.46,
+        "source_copy_jaccard": 0.1524,
+        "length_ratio": 0.7294,
+        "source": "Ryan Gosling ve Emma Stone'un yer aldığı film, tüm ana kategorilerde aday gösterildi.",
+        "hypothesis": "Ryan Gosling and Emma Stone) — ამერიკელი მსახიობი და რეჟისორი."
+      },
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7086,
+        "source_script_ratio": 0.2914,
+        "source_copy_jaccard": 0.1673,
+        "length_ratio": 1.0,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "2 სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, ნომინირებული იყო საუკეთესო ორიგინალი სიმღერისთვის. Lionsgate-მა მიიღო 26 ნომინაცია - მეტი, ვიდრე ნებისმიერი სხვა სტუდია."
+      },
+      {
+        "item_id": "flores_test_0036",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.479,
+        "source_script_ratio": 0.521,
+        "source_copy_jaccard": 0.0213,
+        "length_ratio": 1.6711,
+        "source": "Güneşin, diğer yıldızlar gibi temel prensiplerle hareket ettiğini keşfettiler: Sistemdeki bütün yıldızların etkinliklerinde, parlaklıklarından ve yörüngelerinden güç aldığını başka hiçbir şeyden güç almadıklarını keşfettiler.",
+        "hypothesis": "They discovered that the Sun acted on the same basic principles as other stars: it was powered by the activities, brightness, and orbits of all the stars in the system, and was powered by nothing else. მათ აღმოაჩინეს, რომ მზე მოქმედებდა იმავე ძირითად პრინციპებზე, როგორც სხვა ვარსკვლავები. მას ენერგიას აძლევდა სისტემაში არსებული ყველა ვარსკვლავის აქტივობა, სინათლე და ორბიტა."
+      },
+      {
+        "item_id": "flores_test_0058",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.1095,
+        "source_script_ratio": 0.8905,
+        "source_copy_jaccard": 0.0766,
+        "length_ratio": 1.1449,
+        "source": "Yeniden inşa çabasının liberal eleştirisi yeniden inşa sözleşmelerinin Washington içinden olarak algılanan kişilere verilmesine odaklandı.",
+        "hypothesis": "Liberal Criticism of the Reconstruction Efforts focused on granting reconstruction contracts to those perceived to be from within Washington. ოფიციალური საიტი"
+      },
+      {
+        "item_id": "flores_test_0066",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.2759,
+        "source_script_ratio": 0.7241,
+        "source_copy_jaccard": 0.1854,
+        "length_ratio": 0.9817,
+        "source": "Orta sıra vurucuları, Sachin Tendulkar ve Rahul Dravid yüksek performans sergiledi ve birlikte yüz run yaptı.",
+        "hypothesis": "Sachin Tendulkar and Rahul Dravid performed well and scored 100 runs together. ოფიციალური საიტი (ინგლისური)"
+      },
+      {
+        "item_id": "flores_test_0079",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.1034,
+        "source_script_ratio": 0.8966,
+        "source_copy_jaccard": 0.0795,
+        "length_ratio": 1.0179,
+        "source": "Bush'un sözcüsü Gordon Johndroe Kuzey Kore'nin bu vaadini \"Kore yarımadasında kanıtlanabilir nükleer silahsızlandırmayı sağlama yolunda büyük bir adım\" olarak niteledi.",
+        "hypothesis": "Bush's spokesman Gordon Johndroe described North Korea's pledge as \"a major step towards achieving verifiable nuclear disarmament on the Korean peninsula\" ოფიციალური საიტი"
+      },
+      {
+        "item_id": "flores_test_0097",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.3636,
+        "source_script_ratio": 0.6364,
+        "source_copy_jaccard": 0.1761,
+        "length_ratio": 0.9815,
+        "source": "Dr. Tony Moll, İlaca Çok Dayanıklı Tüberküloz'u (XDR-TB) Güney Afrika'nın KwaZulu-Natal bölgesinde keşfetti.",
+        "hypothesis": "Dr. Tony Moll აღმოაჩინა high drug-resistant tuberculosis (XDR-TB) KwaZulu-Natal რეგიონში სამხრეთ აფრიკაში."
+      },
+      {
+        "item_id": "flores_test_0119",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6884,
+        "source_script_ratio": 0.3116,
+        "source_copy_jaccard": 0.0035,
+        "length_ratio": 1.0167,
+        "source": "Eserleri öylesine saygın kalite ve detaya sahiptir ki, filatelistler arasında çok az sayıdaki \"ünlü\" kişiden biridir. Bazı kişilerin tek uzmanlık alanı onun eserlerini toplamaktır.",
+        "hypothesis": "2000 წელს გამოვიდა მისი პირველი ალბომი, სახელწოდებით „The Greatest Hits“, რომელშიც შეტანილია მისი ყველაზე ცნობილი სიმღერები, მათ შორის „I Want to Hold Your Hand“ და „I'm a Slave 4 U“."
+      },
+      {
+        "item_id": "flores_test_0146",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5604,
+        "source_script_ratio": 0.4396,
+        "source_copy_jaccard": 0.0331,
+        "length_ratio": 0.9908,
+        "source": "İktidar partisi Güneybatı Afrika Halk Örgütü (SWAPO) de parlamento seçimlerinde çoğunluğunu korumayı başardı.",
+        "hypothesis": "South West African People's Organisation, SWAPO) — სამხრეთ-აღმოსავლეთ აფრიკის რესპუბლიკის პოლიტიკური პარტია."
+      },
+      {
+        "item_id": "flores_test_0158",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5256,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0039,
+        "length_ratio": 1.7544,
+        "source": "Yedi Kız Kardeşler olarak adlandırılan tüm mağara girişleri en az 100 ila 250 metre (328 ila 820 foot) çapındadır.",
+        "hypothesis": "2002 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 250 ადამიანი. რაიონულ ცენტრიდან დაშორებულია 28 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан на 31 декабря 2010 года"
+      },
+      {
+        "item_id": "flores_test_0161",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.607,
+        "source_script_ratio": 0.393,
+        "source_copy_jaccard": 0.0784,
+        "length_ratio": 0.9913,
+        "source": "Amerika Birleşik Devletleri Jeolojik Araştırmalar (USGS) Astrojeoloji Ekibi ve Flagstaff, Arizona'da yer alan Kuzey Arizona Üniversitesi'ne bağlı Glen Cushing, onların ısıl davranışları, Dünya üzerinde genelde oldukça değişmez bir sıcaklığı koruyan büyük mağaralar kadar değişmez değiller, fakat bunlar yerdeki derin delikler ile tutarlı\" dedi",
+        "hypothesis": "Glen Cushing of the United States Geological Survey's Astrogeology Team and the University of Northern Arizona in Flagstaff, Arizona, ამბობს, რომ მათი თერმული ქცევები არ არის ისეთი სტაბილური, როგორც დედამიწის დიდ ჭაობებში, რომლებიც, როგორც წესი, ინარჩუნებენ საკმაოდ სტაბილურ ტემპერატურას, მაგრამ ისინი შეესაბამება მიწისქვეშა ღრმა ხვრელებს.\""
+      },
+      {
+        "item_id": "flores_test_0183",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5481,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.6939,
+        "source": "Depremin merkezi Dillon'ın yaklaşık 20 km kuzey-kuzeydoğusu ve Butte'nin yaklaşık 65 km güneyiydi.",
+        "hypothesis": "2002 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 20 ადამიანი. რაიონულ ცენტრიდან დაშორებულია 65 კმ. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0193",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4412,
+        "source_script_ratio": 0.5588,
+        "source_copy_jaccard": 0.0097,
+        "length_ratio": 0.8533,
+        "source": "Perry, \"Bu akşamki parti yönetim kurulu toplantısının sonuçlarını değerlendirmek ve bu yarışta kendim için ileriye doğru bir yol olup olmadığını saptamak adına Teksas'a döneceğim\" şeklinde ifadede bulundu ama daha sonra, yarışta kalacağını ve 21 Ocak Güney Carolina ön seçiminde yarışacağını söyledi.",
+        "hypothesis": "\"I'll return to Texas to assess the results of the party board meeting this evening and to see if there is a way forward for myself in this race.\" პერიმ განაცხადა, მაგრამ მოგვიანებით განაცხადა, რომ ის რჩება რბოლაში და იბრძვის სამხრეთ კაროლინაში 21 იანვარს."
+      },
+      {
+        "item_id": "flores_test_0202",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 0.9745,
+        "source_script_ratio": 0.0255,
+        "source_copy_jaccard": 0.0047,
+        "length_ratio": 3.9272,
+        "source": "Meksika'dan Arly Velasquez, erkekler oturuşlu Super-G'yi 15. sırada bitirdi. Yeni Zelandalı Adam Hall ise erkekler ayakta Super-G'yi 9. sırada bitirdi.",
+        "hypothesis": "2009 წლის 15 ივნისს, ჟურნალ Rolling Stone-მა ჯგუფის 10 წლის იუბილესთან დაკავშირებით გამოაქვეყნა განცხადება, რომელშიც აღნიშნულია, რომ ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილესთან დაკავშირებით, ჯგუფის 10 წლის იუბილ"
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5606,
+        "source_script_ratio": 0.4394,
+        "source_copy_jaccard": 0.2667,
+        "length_ratio": 1.1053,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში იგი მონაწილეობდა გადაცემებში Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0224",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6538,
+        "source_script_ratio": 0.3462,
+        "source_copy_jaccard": 0.1,
+        "length_ratio": 1.5085,
+        "source": "Aerosmith, turnesindeki geriye kalan konserleri iptal etti.",
+        "hypothesis": "Aerosmith-ის ოფიციალური საიტი Aerosmith-ის ოფიციალური საიტი Aerosmith-ის ოფიციალური საიტი"
+      },
+      {
+        "item_id": "flores_test_0230",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6667,
+        "source_script_ratio": 0.3333,
+        "source_copy_jaccard": 0.0714,
+        "length_ratio": 0.3889,
+        "source": "Program saat 20:30'da başladı. yerel saat (15.00 UTC).",
+        "hypothesis": "20:30 საათზე (UTC+8)."
+      },
+      {
+        "item_id": "flores_test_0234",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.2847,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0038,
+        "length_ratio": 1.2245,
+        "source": "Baba Shyam'a 108 tabak Chhappan Bhog (Hinduizm inancında tanrıya ikram edilen tatlı, meyve, kuruyemiş, yemek vb. oluşan 56 farklı yiyecek) sunuldu.",
+        "hypothesis": "2001 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 108 კაცი. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6173,
+        "source_script_ratio": 0.3827,
+        "source_copy_jaccard": 0.2,
+        "length_ratio": 1.2683,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "2001 წელს, ჯგუფმა ჩაწერა სიმღერა „Chappan Bhog Bhajan“, რომელსაც თან ახლდა როკ-მუსიკოსი Raju Khandelwal."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7132,
+        "source_script_ratio": 0.2868,
+        "source_copy_jaccard": 0.1211,
+        "length_ratio": 1.0065,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "Tokyo Game Show-ის გახსნის პრეზენტაციაზე, Nintendo-ს პრეზიდენტმა სატორუ ივატამ გამოაქვეყნა კომპანიის ახალი კონსოლის Nintendo Revolution კონტროლერის დიზაინი."
+      },
+      {
+        "item_id": "flores_test_0249",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4316,
+        "source_script_ratio": 0.5684,
+        "source_copy_jaccard": 0.1361,
+        "length_ratio": 0.925,
+        "source": "NHK ayrıca Niigata ilinde bulunan Kashiwazaki Kariwa nükleer santralinin olağan surette faaliyette bulunduğunu belirtti.",
+        "hypothesis": "NHK-მ ასევე დაადასტურა, რომ Kashiwazaki Kariwa Nuclear Power Plant Niigata Prefecture-ში მუშაობდა ჩვეულებრივად."
+      },
+      {
+        "item_id": "flores_test_0276",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.5612,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0043,
+        "length_ratio": 1.3154,
+        "source": "Kadınların oturma grubundaki 4 kayakçı koşularını tamamlayamadı ve Dev Slalom'daki toplam 117 kayakçının 45'i yarışta yer alamadı.",
+        "hypothesis": "2011 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 45 კაცი. რაიონულ ცენტრიდან დაშორებულია 117 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0285",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7031,
+        "source_script_ratio": 0.2969,
+        "source_copy_jaccard": 0.0917,
+        "length_ratio": 1.2097,
+        "source": "Daha sonra Cambridge'deki Addenbrooke Hastanesi'ne nakledildi.",
+        "hypothesis": "Addenbrooke Hospital) — სამედიცინო დაწესებულება ინგლისში, კემბრიჯის შტატში."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.564,
+        "source_script_ratio": 0.436,
+        "source_copy_jaccard": 0.1901,
+        "length_ratio": 1.1044,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS-ისა და Sporting Shooters Association of Australia (NSW) Inc-ის ერთობლივი ძალისხმევით, კვალიფიციური მოხალისეები შეუერთდნენ გუნდს, როგორც Sporting Shooters Association-ის ნადირობის პროგრამის ნაწილი."
+      },
+      {
+        "item_id": "flores_test_0303",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.3603,
+        "source_script_ratio": 0.6397,
+        "source_copy_jaccard": 0.0352,
+        "length_ratio": 1.5179,
+        "source": "Japonya Ekonomi, Ticaret ve Sanayi Bakanlığı (METI), cihazlarla ilgili 27 kazadan haberdar olduklarını açıkladı.",
+        "hypothesis": "Japan's Ministry of Economy, Trade and Industry (METI) said it was aware of 27 accidents involving the devices. — იაპონიის ეკონომიკის, ვაჭრობისა და ინდუსტრიის სამინისტრო."
+      },
+      {
+        "item_id": "flores_test_0320",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6909,
+        "source_script_ratio": 0.3091,
+        "source_copy_jaccard": 0.0798,
+        "length_ratio": 0.8882,
+        "source": "Tommy Dreamer, \"Luna Extreme'in ilk Kraliçesiydi. İlk menajerim Luna iki ayın olduğu bir gecede öldü. Tıpkı onun gibi oldukça eşsiz. Güçlü kadın.\" dedi.",
+        "hypothesis": "Tommy Dreamer ამბობს: „Luna იყო პირველი Queen of Extreme, ჩემი პირველი მენეჯერი Luna გარდაიცვალა ერთ ღამეს, როდესაც მე ვიყავი ორი თვის."
+      },
+      {
+        "item_id": "flores_test_0340",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.3846,
+        "source_script_ratio": 0.6154,
+        "source_copy_jaccard": 0.0371,
+        "length_ratio": 0.8631,
+        "source": "Birleşik Devletler'deki Princeton Üniversitesi ve İsveç'teki Uppsala Üniversitesi'nden araştırmacılar türlerin yalnızca iki nesilde evrimleştiğini bildirdi. Halbuki bu sürecin, endemik bir Darwin ispinozu, Geospiza fortes, ve göçmen kaktüs ispinozu, Geospiza conirostris, arasındaki üreme nedeniyle çok daha uzun sürdüğüne inanılıyordu.",
+        "hypothesis": "Princeton University Press. წაკითხვის თარიღი: 2009-02-02. ↑ 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.9 2.1 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.9 2.9 2.9 2.9 2.9 2.9 2.9 2.9 2."
+      },
+      {
+        "item_id": "flores_test_0343",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.72,
+        "source_script_ratio": 0.28,
+        "source_copy_jaccard": 0.0077,
+        "length_ratio": 0.8743,
+        "source": "Çok ince hale getirilebilir ve diğer metallere yapıştırılabilir. O kadar ince hale getirilebilir ki bazen kitaplarda \"tezhip\" denilen elle boyanmış resimleri süslemek için kullanılır.",
+        "hypothesis": "2002 წელს გამოვიდა მისი პირველი ალბომი, სახელწოდებით „I’ll Be There“, რომელიც შეიცავს სიმღერებს, რომლებსაც იგი ასრულებდა შოუში „The Tonight Show with Jay Leno“."
+      },
+      {
+        "item_id": "flores_test_0351",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.8824,
+        "source": "Yunanistan'da Girit ve Santorini Adasında bulunan Minos kentlerinin evlerinde kanalizasyon sistemi kalıntıları bulundu.",
+        "hypothesis": "2001 წელს სოფლის მოსახლეობამ გადაწყვიტა სოფლის დატოვება და გადასვლა სოფელ სოფელ, სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელ სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი სოფელი"
+      },
+      {
+        "item_id": "flores_test_0363",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.3133,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.6379,
+        "source": "Aslan sürüleri otuz civarında dişi ve yavruyla birlikte bir ila üç arasında değişen yetişkin akraba erkekten oluşur.",
+        "hypothesis": "2000 წლის აღწერის მონაცემებით სოფელში ცხოვრობს 30 კაცი და 30 ქალი. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2002 года."
+      },
+      {
+        "item_id": "flores_test_0365",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.675,
+        "source_script_ratio": 0.325,
+        "source_copy_jaccard": 0.0072,
+        "length_ratio": 0.659,
+        "source": "Aslan sürüleri, davranış olarak şaşırtıcı bir şekilde aslanlara (fakat diğer büyük kedilere değil) benzeyen hayvanlar olan kurt veya köpek sürülerine çok benzer hareket eder ve ayrıca avlarına karşı çok ölümcüldürler.",
+        "hypothesis": "Leopardus leopardus — მოლუსკების ტიპის მუცელფეხიანთა კლასის ერთ-ერთი წარმომადგენელი. მიეკუთვნება Turridae-ს ოჯახს. ↑ Marinespecies (ინგლისური)."
+      },
+      {
+        "item_id": "flores_test_0372",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.0,
+        "source_script_ratio": 1.0,
+        "source_copy_jaccard": 0.0218,
+        "length_ratio": 1.7915,
+        "source": "Küçük bir canlı grubu (küçük bir popülasyon), geldikleri popülasyondan ayrıldığında (örneğin bir sıradağın ya da nehrin ardına giderlerse ya da geri dönmelerinin kolay olmayacağı yeni bir adaya giderlerse) genellikle kendilerini önceki çevrelerinden farklı bir çevrede bulacaklardır.",
+        "hypothesis": "When a small group of organisms (a small population) separates from the population from which it originated (for example, if it moves to follow a stream or river, or if it moves to a new island where it will not be easy for it to return), it will usually find itself in an environment different from its previous habitat. ↑ 1,0 1,1 1,2 1,3 1,4 1,5 1,6 1,7 1,8 1,9 2,0 2,1 2,2 2,3 2,4 2,5 2,6 2,7 2,8 2,9 3,0 2,1 2,2 2,3 2,3 2,4 2,5 2,6 2,7 2,8 2,9 3,0 2,1 2,2 2,3 2,3 2,4 2,5 2,6 2,7 2,8 2,9 3,0 2,1 2,2 2,3"
+      },
+      {
+        "item_id": "flores_test_0392",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.375,
+        "source_script_ratio": 0.625,
+        "source_copy_jaccard": 0.0513,
+        "length_ratio": 0.9691,
+        "source": "Bazen ziggurat denen özel piramit şekilli kuleler, tapınakların bir parçası olarak inşa edilirdi.",
+        "hypothesis": "Special pyramid-shaped towers, sometimes called ziggurats) აგებული იყო როგორც ტაძრების ნაწილი."
+      },
+      {
+        "item_id": "flores_test_0404",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.529,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.037,
+        "source": "Bunu yazanın kim olduğunu hiçkimsenin tam olarak bilmemesine karşın, yaşamının başlangıcında, büyük parşömen dökümanın (29¾ inçe 24½ inç ölçülerinde) saklanmak amacıyla sarıldığı biliniyor.",
+        "hypothesis": "2001 წლის აღწერის მონაცემებით, სოფელში ცხოვრობს 1 ადამიანი. რაიონულ ცენტრიდან დაშორებულია 29 კილომეტრით. ↑ Численность населения по населённым пунктам Республики Башкортостан на 1 января 2010 года"
+      },
+      {
+        "item_id": "flores_test_0422",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4554,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.2,
+        "source": "Japonya'nın sahip olduğu ada kümesi/grubu nedeniyle Japonya genellikle coğrafi açıdan bir \"takımada\" olarak anılır.",
+        "hypothesis": "2008 წლის იანვრის მონაცემებით, ქალაქის მოსახლეობა შეადგენს 100 კაცს. ↑ Численность населения по населённым пунктам Республики Башкортостан"
+      },
+      {
+        "item_id": "flores_test_0433",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.4114,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 1.825,
+        "source": "Bu formatın görüntü oranının (en basit tam sayı oranın bulunması için on ikiye bölünür) dolayısıyla 3:2 olduğu söylenir.",
+        "hypothesis": "2002 წლის მონაცემებით, მოსახლეობა 2 ადამიანს შეადგენდა, მოსახლეობის სიმჭიდროვე 12 კაცის/კმ²-ზე. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года."
+      },
+      {
+        "item_id": "flores_test_0449",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.551,
+        "source_script_ratio": 0.449,
+        "source_copy_jaccard": 0.0306,
+        "length_ratio": 1.3401,
+        "source": "ABD'ye 4 sent, bir şiir kitabı ve (önceki işindeki yöneticisi) Charles Batchelor'ın Thomas Edison'a hitaben yazdığı bir referans mektubu ile geldi.",
+        "hypothesis": "2001 წელს გამოვიდა მისი პირველი ალბომი, სახელწოდებით The Best of Charles Manson, რომელშიც შეტანილია მისი სიმღერები, მათ შორის The Best of Charles Manson (1967) და The Best of Charles Manson (1969)."
+      },
+      {
+        "item_id": "flores_test_0465",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5839,
+        "source_script_ratio": 0.4161,
+        "source_copy_jaccard": 0.0574,
+        "length_ratio": 1.0223,
+        "source": "Mısır Ölüler Vadisi'ndeki Giza Platosu veya \"Giza Nekropolü\" birkaç tane piramit (büyük piramit en büyüğüdür), birkaç tane küçük mezar, birkaç ibadethane ve büyük Sfenks'i içerir.",
+        "hypothesis": "Giza Plateau or \"Giza Necropolis\" in Egypt's Valley of the Dead შეიცავს რამდენიმე პირამიდს (Great Pyramid არის ყველაზე დიდი), რამდენიმე პატარა საფლავს, რამდენიმე ტაძარს და დიდ სფიქსს."
+      },
+      {
+        "item_id": "flores_test_0486",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.1453,
+        "source_script_ratio": 0.8547,
+        "source_copy_jaccard": 0.1685,
+        "length_ratio": 1.2613,
+        "source": "Romantizm; Goethe, Fichte ve Schlegel gibi yazarlardan geçen geniş bir kültürel determinizm özelliği taşıyordu.",
+        "hypothesis": "Romanticism was characterized by a broad cultural determinism, passed on by writers such as Goethe, Fichte, and Schlegel. ფილოსოფიის ისტორია"
+      },
+      {
+        "item_id": "flores_test_0500",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5578,
+        "source_script_ratio": 0.4422,
+        "source_copy_jaccard": 0.0144,
+        "length_ratio": 2.2476,
+        "source": "Üyelerin yaşı, etnik kökeni, sınıfı, yeri ve/veya cinsiyeti nedeniyle alt kültürler ayırt edici olabilir.",
+        "hypothesis": "Subcultures can be distinguished because of age, ethnicity, class, location and/or gender of their members. სუბკულტურები შეიძლება განსხვავდებოდეს მათი წევრების ასაკის, ეთნიკური წარმომავლობის, კლასის, ადგილმდებარეობისა და/ან სქესის გამო."
+      },
+      {
+        "item_id": "flores_test_0507",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4671,
+        "source_script_ratio": 0.5329,
+        "source_copy_jaccard": 0.0036,
+        "length_ratio": 0.841,
+        "source": "Tamamen hayvanlar tarafından yetiştirildiğinde vahşi çocuk, insanlardan korkma veya insanlara karşı duyarsız olma gibi neredeyse tamamen kendisini yetiştiren hayvanınkine benzer davranışlar (fiziksel sınırların el verdiği ölçüde) sergiler.",
+        "hypothesis": "Animal Crossing: New Horizons — თამაშების სერია, რომელიც ეფუძნება Animal Crossing-ის პერსონაჟს, სახელწოდებით Animal Crossing: New Horizons, რომელიც ასევე ცნობილია, როგორც Animal Crossing: New Horizons."
+      },
+      {
+        "item_id": "flores_test_0510",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6447,
+        "source_script_ratio": 0.3553,
+        "source_copy_jaccard": 0.0573,
+        "length_ratio": 1.1923,
+        "source": "Yönlendirme desteği, hem sanal hem gerçek olabilir, başka bir deyişle bir öğretmen yönlendiricidir ama çok Microsoft Office'teki küçük ataş adam da öyledir.",
+        "hypothesis": "Microsoft Office — Microsoft-ის მიერ შექმნილი პროგრამული უზრუნველყოფა, რომელიც გამოიყენება კომპიუტერული პროგრამების შესაქმნელად, მათ შორის Microsoft Office 2007 და Microsoft Office 2010."
+      },
+      {
+        "item_id": "flores_test_0542",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7181,
+        "source_script_ratio": 0.2819,
+        "source_copy_jaccard": 0.0568,
+        "length_ratio": 1.3088,
+        "source": "Kundalini Yoga, Yoga pozları, nefes egzersizleri, mantralar ve görselleştirmelerle Kundalini enerjisini (aydınlanma enerjisi) uyandırır.",
+        "hypothesis": "Kundalini Yoga) — იოგას სფერო, რომელიც ეფუძნება Kundalini-ს ენერგიის გაღვიძებას (energy of illumination) იოგას პოზების, სუნთქვის ვარჯიშების, მანტრასა და ვიზუალიზაციის საშუალებით."
+      },
+      {
+        "item_id": "flores_test_0585",
+        "flags": [
+          "low_target_script_ratio"
+        ],
+        "target_script_ratio": 0.176,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0065,
+        "length_ratio": 1.3909,
+        "source": "Amerika Birleşik Devletleri'nde bilinen yaklaşık 400.000 Multipl Skleroz (MS) vakası vardır. Bu, daha genç ve orta yaşlı yetişkinlerde en çok görülen gelen nörolojik hastalığın Multipl Skleroz (MS) olduğu anlamına gelir.",
+        "hypothesis": "2000 წლის აღწერის მონაცემებით, მოსახლეობა შეადგენს 400 კაცს. ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года ↑ Численность населения по населённым пунктам Республики Башкортостан по данным Всероссийской переписи населения 2010 года"
+      },
+      {
+        "item_id": "flores_test_0593",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5301,
+        "source_script_ratio": 0.4699,
+        "source_copy_jaccard": 0.0297,
+        "length_ratio": 2.0,
+        "source": "Doğa bilimciler ve filozoflar klasik metinlere ve özellikle Latince Kutsal Kitap'a odaklandılar.",
+        "hypothesis": "Naturalists and philosophers focused on classical texts, especially Latin holy scriptures. — ნატურალისტები და ფილოსოფოსები კლასიკურ ტექსტებზე ფოკუსირდნენ, განსაკუთრებით ლათინურ წმინდა წერილზე."
+      },
+      {
+        "item_id": "flores_test_0638",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.069,
+        "source": "Alaşımlar temelde iki ya da daha fazla metalin bir karışımıdır. Periyodik tabloda birçok element olduğunu unutmayın.",
+        "hypothesis": "ელემენტი"
+      },
+      {
+        "item_id": "flores_test_0657",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4925,
+        "source_script_ratio": 0.5075,
+        "source_copy_jaccard": 0.058,
+        "length_ratio": 0.7757,
+        "source": "İki popüler içerik teorisi, Maslow'un İhtiyaçlar Hiyerarşisi Teorisi ve Hertzberg'in İki Faktör Teorisidir.",
+        "hypothesis": "Maslow's Theory of the Hierarchy of Needs) და ჰერცბერგის ორი ფაქტორის თეორია (ინგლ."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 4.263312981439557,
+      "ci_low": 3.542958667484505,
+      "ci_high": 5.01601398005859
+    },
+    "system_b": {
+      "point": 4.900863503113262,
+      "ci_low": 4.145727893345651,
+      "ci_high": 5.7035952354850545
+    },
+    "delta_a_minus_b": {
+      "point": -0.6375505216737052,
+      "ci_low": -1.1780302751100276,
+      "ci_high": -0.11635247835444146,
+      "p_a_gt_b": 0.0088,
+      "p_b_gt_a": 0.9912
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 14.507834064766008,
+      "ci_low": 13.472336037963204,
+      "ci_high": 15.596957591211654
+    },
+    "system_b": {
+      "point": 16.142608046399097,
+      "ci_low": 15.080205256781024,
+      "ci_high": 17.25414725109194
+    },
+    "delta_a_minus_b": {
+      "point": -1.6347739816330886,
+      "ci_low": -2.3659511157886106,
+      "ci_high": -0.9376495828697637,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  }
+}

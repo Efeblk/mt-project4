@@ -1,0 +1,890 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "madlad3b-direct",
+  "system_b_id": "madlad3b-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 2.8635776093476806,
+    "bleu_bp": 1.0,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 18.02015105193165,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 17.884987984663212,
+    "bleu_bp": 1.0,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 38.55786640949715,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 170,
+    "any_flag_count": 170,
+    "any_flag_rate": 0.16798418972332016,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0001",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.1618,
+        "source": "ჰალიფაქსის, ახალი შოტლანდიის დალჰუსის უნივერსიტეტის სამედიცინო განყოფილების პროფესორისა და კანადის დიაბეტის ასოციაციის კლინიკური და სამეცნიერო განყოფილების თავმჯდომარის, დოქტორი ეჰუდ ურის განცხადებით კვლევა ჯერ ისევ საწყის ეტაპზე იმყოფებოდა.",
+        "hypothesis": "Aynı dönemde Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethinden sonra Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fe"
+      },
+      {
+        "item_id": "flores_test_0007",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0135,
+        "length_ratio": 4.0692,
+        "source": "სიმინოფმა განაცხადა, რომ გაყიდვები გაიზარდა 2013 წელს, გადაცემა Shark Tank-ის ეპიზოდის შემდეგ, როდესაც გადაცემის ჟიურიმ სტარტაპის დაფინანსებაზე უარი განაცხადა.",
+        "hypothesis": "2013 yılından itibaren 2014 yılından itibaren 2014 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 201"
+      },
+      {
+        "item_id": "flores_test_0010",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.9388,
+        "source": "მიუხედავად იმისა, რომ ერთ ექსპერიმენტალურ ვაქცინას როგორც ჩანს შეუძლია ებოლას სიკვდილიანობის შემცირება, ამ დრომდე, არც ერთი წამალი აშკარად არ ჩაითვალა შესაფერისად, რომ არსებული ინფექცია განეკურნა.",
+        "hypothesis": "Eğer bir kişinin kalp krizi geçirmiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçir"
+      },
+      {
+        "item_id": "flores_test_0011",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.371,
+        "source": "ანტისხეულების ერთი ნარევი, Zmapp თავიდან იმედისმომცემად გამოიყურებოდა სფეროში, მაგრამ ოფიციალურმა კვლევებმა აჩვენა, რომ სიკვდილის პრევენციის მხრივ მას მოლოდინზე უფრო ნაკლები შედეგი აქვს.",
+        "hypothesis": "Birçok kişi, öfkesini kontrol edemediği için, öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için"
+      },
+      {
+        "item_id": "flores_test_0012",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.8108,
+        "source": "ZMapp-ს მაკონტროლებელი ფუნქცია ჰქონდა PALM-ის კვლევის ფარგლებში, რაც ნიშნავდა იმას, რომ მეცნიერები მას სტანდარტულ კრიტერიუმად იყენებდნენ, რომელთანაც დანარჩენ სამ მკურნალობას ადარებდნენ.",
+        "hypothesis": "Bu arada, köylülerin bir kısmı, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin"
+      },
+      {
+        "item_id": "flores_test_0020",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.6064,
+        "source": "ფილმმა, რაიან გოსლინგისა და ემა სტოუნის მონაწილეობით, ყველა მთავარ კატეგორიაში აიღო ნომინაცია.",
+        "hypothesis": "İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İmparatorluk, İ"
+      },
+      {
+        "item_id": "flores_test_0030",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.737,
+        "source": "იქედან გამომდინარე, რომ დინოზავრის ბუმბულებს არ აქვთ კარგად განვითარებული ღერო, ეგრეთ წოდებული ხერხემალი, თუმცა მათ აქვთ ბუმბულის სხვა მახასიათებლები - ჯაგარი და ბალანი, მკვლევარები ვარაუდობენ, რომ შესაძლოა ხერხემალი უფრო გვიან ჩამოყალიბდა, ვიდრე ეს სხვა მახასიათებლები.",
+        "hypothesis": "Diğer bir deyişle, eğer bir dizi birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirinden bağımsız olarak birbirlerine bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak bağımsız olarak"
+      },
+      {
+        "item_id": "flores_test_0033",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.1509,
+        "source": "გუშინ დილით თურქეთში, გაზიანთეფში პოლიციის შტაბ-ბინასთან მომხდარი დანაღმული მანქანის აფეთქსების შედეგად ორი პოლიციელი დაიღუპა, ხოლო ოცზე მეტი ადამიანი დაშავდა.",
+        "hypothesis": "Daha sonraki dönemlerde ise, köyde, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında, köy meydanında,"
+      },
+      {
+        "item_id": "flores_test_0040",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.036,
+        "source": "ის გაძარცვეს მეკობრეებმა, ტიბეტში ცოფიანი ძაღლი დაესხა თავს, ნეპალში ქორწინებას გაექცა და ინდოეთში დააპატიმრეს.",
+        "hypothesis": "Bu arada kayınvalidesinin evine giderek, kayınvalidesinin elbisesini giydirir, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır, kayınvalidesinin elbisesini çıkarır."
+      },
+      {
+        "item_id": "flores_test_0049",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.38,
+        "source": "მან დაამატა, რომ „ისეთი ვალდებულებების თავზე აღება არ უნდა მოსთხოვონ, რომელიც მათი განვითარების ეტაპს, პასუხისმგებლობასა და შესაძლებლობებს აღემატება“.",
+        "hypothesis": "Bu yüzden de, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse, kendisine verilen görevi yerine getiremezse"
+      },
+      {
+        "item_id": "flores_test_0051",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.0791,
+        "source": "ის გაფრთხილებას იძლევა, რომ არავის შეუძლია გარანტიის მიცემა, რომ ვერანაირი მოქმედება ერაყში ვერ შეაჩერებს ფანატიკოსთა საომარ მოქმედებებს, მზრდად ძალადობას ან ქაოსისკენ სწრაფვას.",
+        "hypothesis": "Bu duruma karşı çıkanlar ise, bu duruma hiçbir şekilde karşı çıkmayacaklarını, aksi takdirde, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkanların, bu duruma karşı çıkan"
+      },
+      {
+        "item_id": "flores_test_0053",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.0581,
+        "source": "ანგარიში ძალზე კრიტიკულია აღმასრულებელი ხელისუფლების ამჟამინდელი პოლიტიკის თითქმის ყველა ასპექტისადმი ერაყთან მიმართებაში და იგი მოითხოვს მიმართულების დაუყოვნებლად შეცვლას.",
+        "hypothesis": "Her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her"
+      },
+      {
+        "item_id": "flores_test_0069",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.8867,
+        "source": "მას ვონგ დახვდა კან სენგი, სინგაპურის ვიცე პრემიერ მინისტრი და სინგაპურის პრემიერ მინისტრთან ლი სიან ლუნთან ვაჭრობის და ტერორიზმის საკითხები განიხილა.",
+        "hypothesis": "Bu arada Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu, Kâzım Karabekir'in oğlu."
+      },
+      {
+        "item_id": "flores_test_0083",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.7987,
+        "source": "მეცხრე პალატა, რომელიც ქარიშხალი „კატრინას“ დროს რომელიც 20 მეტრზე იყო დატბორილი, ახლა წელამდე წყალში იყო, რადგან ახლომდებარე კაშხალი გადაკეტილი იყო.",
+        "hypothesis": "20. yüzyılın başlarında, 20 metre yüksekliğinde, 20 metre genişliğinde, 20 metre derinliğinde, 20 metre derinliğinde, 20 metre genişliğinde, 20 metre derinliğinde, 20 metre genişliğinde, 20 metre derinliğinde, 20 metre genişliğinde, 20 metre derinliğinde, 20 metre genişliğinde, 20 metre derinliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde, 20 metre genişliğinde,"
+      },
+      {
+        "item_id": "flores_test_0085",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.8788,
+        "source": "ადამ კუერდენმა, Commons-ის ადმინისტრატორმა, ვიკინიუსთან საუბრისას, გასულ თვეში გამოხატა იმედგაცრუება წაშლილ კონტენტთან დაკავშირებით.",
+        "hypothesis": "Bu arada, Adem'in kardeşi Harun'un, Adem'in kardeşi Harun'un, Adem'in kardeşi Harun'un, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşinin, Adem'in kardeşin"
+      },
+      {
+        "item_id": "flores_test_0089",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.2432,
+        "source": "ზემოქმედება, რომელსაც ჯგუფი ეძებდა, გალაქტიკის უხილავი მატერიასა და ირმის ნახტომის უხილავ მატერიას შორის მოქცევითი ძალებით უნდა ყოფილიყო გამოწვეული.",
+        "hypothesis": "Bu açıdan bakıldığında, ırkçılık, ırk ayrımcılığı, ırkçılık karşıtı hareketler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık karşıtı eylemler, ırkçılık"
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0101,
+        "length_ratio": 6.8247,
+        "source": "მან მიაგზავნა ოფიცრები თავის შავ ოლდსმობილ ინტრიგასთან, რომელიც იდგა მისგან 500 მეტრის მოშორებით.",
+        "hypothesis": "500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik bir mesafeyi 500 metrelik"
+      },
+      {
+        "item_id": "flores_test_0117",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0118,
+        "length_ratio": 5.2328,
+        "source": "სანია შვედეთში 1956 წელს გადავიდა, სადაც შვედეთის ფოსტაში სამი წლის შემდეგ დაიწყო მუშაობა და მთავარი გრავიორი გახდა.",
+        "hypothesis": "1956 yılından itibaren 1961 yılına kadar, 1961 yılından itibaren 1965 yılına kadar, 1965 yılından itibaren 1966 yılına kadar, 1966 yılından itibaren 1967 yılından itibaren, 1967 yılından itibaren, 1968 yılından itibaren, 1969 yılından itibaren, 1969 yılından itibaren, 1970 yılından itibaren, 1971 yılından itibaren, 1972 yılından itibaren, 1973 yılından itibaren, 1974 yılından itibaren, 1975 yılından itibaren, 1976 yılından itibaren, 1977 yılından itibaren, 1978 yılından itibaren, 1979 yılından itibaren, 1980 yılından itibaren, 1981 yılından itibaren, 1982 yılından itibaren, 1982 yılından itibaren, 19"
+      },
+      {
+        "item_id": "flores_test_0119",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.2488,
+        "source": "ფილატელისტებს შორის ის ერთ-ერთ ძალიან ცოტა „საყოფაცხოვრებო სახელებიდანაა“ მისი ნამუშევრების ხარისხისა და დეტალიზაციის ცნობადობიდან გამომდინარე. ზოგიერთის სპეციალიზაცია მხოლოდ მისი ნამუშევრების შეგროვებასაც კი მოიცავს.",
+        "hypothesis": "Çok az sayıda kişinin yaşadığı bir köydür.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır.Köy halkının büyük çoğunluğunu Kürtler oluşturmaktadır."
+      },
+      {
+        "item_id": "flores_test_0128",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.2,
+        "source": "გაეროს ასევ იმედი აქვს, რომ გლობალური დათბობის შედეგად დაზარალებულ ქვეყნებს შედეგებთან გამკლავებისთვის გამიზნულ ფონდს მისცემს საბოლოო სახეს.",
+        "hypothesis": "Bu yüzden de, ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağının ışık kaynağını"
+      },
+      {
+        "item_id": "flores_test_0132",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.5105,
+        "source": "დაჭრილების საავადმყოფოში გადაყვანის შემდეგ ბრძოლის შეწყვეტის მერე, ეზოში დარჩენილმა დაახლოებით 40-მა ტყვემ უარი განაცხადა საკნებში დაბრუნებაზე.",
+        "hypothesis": "1940'lı yılların sonlarına doğru, 1950'li yılların başlarına kadar, 40'lı yılların sonlarına doğru, 60'lı yılların başlarında, 70'li yılların başlarında, 80'li yılların başlarında, 90'lı yılların başlarında, 100'lü yılların başlarında, 110'lu yılların başlarında, 120'li yılların başlarında, 130'lu yılların başlarında, 140'lı yılların başlarında, 150'li yılların başlarında, 160'lı yılların başlarında, 170'li yılların başlarında, 180'li yılların başlarında, 1900'lü yılların başlarında, 1910'lu yılların başlarında, 1920'li yılların başlarında, 1930'lu yılların başlarında, 1940'lı yılların başlarında, 1950'li yılların başlarında, 1960'lı yıl"
+      },
+      {
+        "item_id": "flores_test_0137",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0111,
+        "length_ratio": 5.2308,
+        "source": "მას შემდეგ, რაც 1963 წელს კაშხალი აშენდა, შეწყდა სეზონური წყალდიდობები, რომლებიც მდინარის გასწვრივ ნალექს ავრცელებდა.",
+        "hypothesis": "1963 yılından itibaren, 1964 yılından itibaren, 1965 yılından itibaren, 1966 yılından itibaren, 1967 yılından itibaren, 1968 yılından itibaren, 1969 yılından itibaren, 1970 yılından itibaren, 1971 yılından itibaren, 1972 yılından itibaren, 1973 yılından itibaren, 1974 yılından itibaren, 1975 yılından itibaren, 1976 yılından itibaren, 1977 yılından itibaren, 1978 yılından itibaren, 1979 yılından itibaren, 1980 yılından itibaren, 1981 yılından itibaren, 1982 yılından itibaren, 1983 yılından itibaren, 1985 yılından itibaren, 1986 yılından itibaren, 1987 yılından itibaren, 1989 yılından itibaren, 1991 yılında"
+      },
+      {
+        "item_id": "flores_test_0150",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.2678,
+        "source": "მსოფლიოს ჯანდაცვის ორგანიზაციისა და სამედიცინო საქველმოქმედო ორგანიზაციების Magnolia და Medecines Sans Frontieres-ის თქმით, ეს არის ქვეყანაში დაფიქსირებული ყველაზე სერიოზული ეპიდემია.",
+        "hypothesis": "Çok sayıda tıp doktoru, doktora öğrencisi ve doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora öğrencisi, doktora"
+      },
+      {
+        "item_id": "flores_test_0162",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.1623,
+        "source": "ტრადიციულად, საფრანგეთში დაბალტექნოლოგიური გამოცდილება იყო ხმის მიცემა: ამომრჩეველი კაბინაში იზოლირდებიან და წინასწარ დაბეჭდილ ფურცელს, მათ მიერ არჩეული კანდიდატის მითითებით, დებენ კონვერტში.",
+        "hypothesis": "Bu açıdan bakıldığında, ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçası olarak ortaya çıkmıştır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçası olarak ortaya çıkmıştır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır. ötekileştirme, öncelikli olarak, ötekileştirme sürecinin bir parçasıdır."
+      },
+      {
+        "item_id": "flores_test_0166",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.6524,
+        "source": "პროცესის ყველა ნაწილის დამკვირვებლად შეუძლიათ კანდიდატებს საკუთარი წარმომადგენლების გაგზავნა. საღამოს მკაცრი მონიტორინგის ქვეშ და კონკრეტული პროცედურების დაცვით მოხალისეები ითვლიან ხმებს.",
+        "hypothesis": "Her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her"
+      },
+      {
+        "item_id": "flores_test_0173",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.9793,
+        "source": "როგორც იტყობინებიან, გამომდინარე იქიდან, რომ ბიშკეკის ქუჩებში სამართალდამცავი ორგანოების თანამშრომლები არ იყვნენ, ღამით მასიური ძარცვა გაგრძელდა.",
+        "hypothesis": "Bu yüzden, köy halkı, gecenin karanlığından yararlanarak, köy meydanında toplanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yararlanarak, gecenin karanlığından yarar"
+      },
+      {
+        "item_id": "flores_test_0182",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.0949,
+        "source": "შეერთებული შტატების გეოლოგიურ სამსახურს (USGS) და მიწისძვრის საინფორამციო ეროვნულ ცენტრს ჯერ არ მიუღიათ უახლოესი ცნობები ზარალის შესახებ.",
+        "hypothesis": "Fakat, SSCB'nin dağılması ve Sovyetler Birliği'nin dağılmasından sonra, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin dağılmasından sonraki dönemde, Sovyetler Birliği'nin"
+      },
+      {
+        "item_id": "flores_test_0187",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.2342,
+        "source": "„დედამიწის მილიონზე მეტი მცხოვრების გარდაცვალების, განადგურებისა და დატერორების გამო“ პალატებმა ღმერთს უჩივლეს.",
+        "hypothesis": "Tanrı'nın varlığı, varoluş, varoluş ve varoluş, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı, Tanrı'nın varlığı"
+      },
+      {
+        "item_id": "flores_test_0192",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.7824,
+        "source": "შედეგების მიღების შემდეგ, გინგრიჩმა სანტურუმი აქო, თუმცა მკაცრი იყო რომნის მიმართ, რომლის გამოც აიოვას ეთერში გინგრიჩის წინააღმდეგ ნეგატიური სარეკლამო კამპანია წარიმართა.",
+        "hypothesis": "Daha sonraki dönemlerde ise, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun dağılmasından sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşünden sonra, Osmanlı İmparatorluğu'nun çöküşün"
+      },
+      {
+        "item_id": "flores_test_0203",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.5339,
+        "source": "პოლონეთის კაცთა გუნდის მხედველობა დაქვეითებულმა მოთხილამურემ მაჩიე კრეზელმა და მეგზურმა ანა ოგარზინსკამ მეცამეტე ადგილი დაიკავეს სუპერ-G ტურნირში, სამხრეთ კორეელმა ჯონგ სორკის პარკმა მჯდომარე მამაკაცთა შორის სუპერ-G ტურნირში ოცდამეოთხე ადგილი დაიკავა.",
+        "hypothesis": "Bu arada köylülerin ısrarlarına rağmen köy muhtarı ve köy muhtar yardımcıları, köy muhtarlığı görevini üstlenmek üzere köy muhtarı ve köy muhtar yardımcıları ile birlikte, köy muhtarlığı binasının önünde toplanarak, köy muhtarı ve köy muhtar yardımcıları ile birlikte, köy muhtarı ve köy muhtarı yardımcıları ile birlikte, köy muhtarı ve köy muhtarı yardımcıları ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy muhtarı ile birlikte, köy muhtarı ve köy"
+      },
+      {
+        "item_id": "flores_test_0207",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.9163,
+        "source": "იმ დამოუკიდებელი გამოძიების შესახებ განაცხადა ჰაიტის სამართლიანობისა და დემოკრატიის ინსტიტუტმა, სადაც გამოთქმულია მოსაზრება, რომ ნეპალის გაეროს სამშვიდობო ბატალიონმა გაუზრებლად შეიტანა დაავადება ჰაიტიზე.",
+        "hypothesis": "Bu arada, öfkelenmiş ve öfkeden öfkeye dönmüş olan Hacı Bektaş-ı Veli, Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin ölümünden sonra Hacı Bektaş-ı Veli'nin"
+      },
+      {
+        "item_id": "flores_test_0209",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.7054,
+        "source": "ჰოვარდის უნივერსიტეტის ჰოსპიტალმა პაციენტი სტაბილურ მდგომარეობაში მიიღო, რაც ჰამილტონის მიერ იქნა დადასტურებული.",
+        "hypothesis": "Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra, Hamlet'in ölümünden sonra."
+      },
+      {
+        "item_id": "flores_test_0211",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.3457,
+        "source": "საავადმყოფომ დაიცვა პროტოკოლის ნორმები ინფექციის საკონტროლებლად, მათ შორის სხვების დაინფიცირების თავიდან ასაცილებლად პაციენტების სხვებისგან განცალკევების ჩათვლით.",
+        "hypothesis": "Bazı hastalar, hastaneye yatırıldıktan sonraki ilk 14 gün içinde, diğer hastalara göre daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az ağrılı, daha az a"
+      },
+      {
+        "item_id": "flores_test_0214",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0134,
+        "length_ratio": 4.1931,
+        "source": "ბრუკსს და გრონინგს ის 1989 წელს ეხმარებოდა „სიმფსონების“ შექმნაში და მისი პასუხისმგებლობა მოიცავდა შოუსთვის საწყისი სცენარისტების გუნდის შექმნას.",
+        "hypothesis": "1989 yılından itibaren, 1994 yılına kadar, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından itibaren, 1989 yılından"
+      },
+      {
+        "item_id": "flores_test_0215",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0125,
+        "length_ratio": 3.6647,
+        "source": "მიუხედავად იმისა, რომ 1993 წელს მან შოუ დატოვა, შეინარჩუნა აღმასრულებელი პროდიუსერის ტიტული და აგრძელებდა ყოველ სეზონზე ჰონორასის სახით ათობით მილიონი დოლარის მიღებას.",
+        "hypothesis": "1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılından itibaren, 1993 yılında"
+      },
+      {
+        "item_id": "flores_test_0219",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.381,
+        "source": "საჰაერო უბედური შემთხვევები ხშირია ირანში, რომელსაც აქვს მოძველებული ფლოტი, რომელიც ცუდად მოვლილია როგორც სამოქალაქო, ისე სამხედრო ოპერაციებისთვის.",
+        "hypothesis": "Çok iyi bir eğitmendir, çok iyi bir koçtur, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir, çok iyi bir askerdir."
+      },
+      {
+        "item_id": "flores_test_0227",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 8.4272,
+        "source": "მიურეიმ ტაიბრეიკში პირველი სეტი წააგო მას შემდეგ, რაც ორივე მოთამაშე ინარჩუნებდა ყოველ მოწოდებას სეტში.",
+        "hypothesis": "Bu yüzden, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şeyden önce, her şey"
+      },
+      {
+        "item_id": "flores_test_0237",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.9031,
+        "source": "ტელევიზორის დისტანციური პულტის მსგავსად, კონტროლერი ორ სენსორს იყენებს, რომლებიც მომხმარებლის ტელევიზორთან ახლოს არის მოთავსებული, რათა მოხდეს ტრიანგულაცია მისი პოზიციის სამგანზომილებიან სივრცეში.",
+        "hypothesis": "Bu arada, köylülerin bir kısmı, köy meydanında toplanarak, köy muhtarı ile bir araya gelerek, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy meydanında toplanarak, köy"
+      },
+      {
+        "item_id": "flores_test_0241",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.7661,
+        "source": "მიხაელ შუმახერმა რბოლა ალონსოს მერე რბოლა მალევე დაასრულა, რბოლის დროს რამდენიმე დაჯახების შედეგად მიღებული დაზიანების გამო.",
+        "hypothesis": "Daha sonraki dönemlerde ise, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemlerde, daha sonraki dönemde, daha sonraki dönemde, daha sonraki dönemde, daha sonraki dönemde, daha sonraki dönemde, daha sonraki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki dönemde, daha önceki"
+      },
+      {
+        "item_id": "flores_test_0251",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0155,
+        "length_ratio": 4.5522,
+        "source": "ვრცელდება ინფორმაცია, რომ დაახლოებით 9400 სახლს რეგიონში არ მიეწოდება წყალი, ხოლო დაახლოებით 100 სახლს კი არ მიეწოდება ელექტროენერგია.",
+        "hypothesis": "100.000 kişilik bir nüfusa sahip olan şehirde 400.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişilik bir nüfusa sahip olan şehirde 100.000 kişi"
+      },
+      {
+        "item_id": "flores_test_0269",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.4953,
+        "source": "ნიკოლას ალდენი — 25 წლის ასაკში, ხოლო ზაქარი კუდბეკი 21 წლის ასაკში დაიღუპნენ. კუბდეკი მართავდა ავტომობილს.",
+        "hypothesis": "25 yaşındayken, 21 yaşındayken ve 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşındayken, 25 yaşında"
+      },
+      {
+        "item_id": "flores_test_0279",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.8476,
+        "source": "ბაბა კანჯარი, ბჰუტა კანჯარი, რამპრო კანჯარი, გაზა კანჯარი და ვიშნუ კანჯარი ბრალდებულებად არიან მიჩნეულნი.",
+        "hypothesis": "Ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç, ağaç,"
+      },
+      {
+        "item_id": "flores_test_0283",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.5615,
+        "source": "სანამ გადაუდებელი დახმარების სერვისმა წითელი Audi TT-დან მძღოლი არ გამოიყვანა, გზა, რომელზეც ავარია მოხდა, დროებით გადაკეტილი იყო.",
+        "hypothesis": "O zamana kadar, bir sürücünün bir araçla çarpışması sonucu meydana gelen kazalarda, araç sürücüsünün aracın kontrolünü kaybetmesi sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karışması sonucu meydana gelen kazalarda, araç sürücüsünün kazaya karış"
+      },
+      {
+        "item_id": "flores_test_0287",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.7277,
+        "source": "იგი წინასწარ პატიმრობაშია საბრალდებო დასკვნისა და სასამართლო პროცესის მოლოდინში, თუმცა მისი პიროვნების გასაჯაროების შემდეგ, მოწმეების ნებისმიერი ჩვენება შეიძლება არაკეთილსინდისიერ მტკიცებულებად აღიარონ.",
+        "hypothesis": "Kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çıkanlar, kendisine karşı çık"
+      },
+      {
+        "item_id": "flores_test_0293",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.8497,
+        "source": "ხელშეკრულების გაფორმების შემდეგ ისრაელი მოითხოვს ხეობაში სამხედროების განთავსებას ათი წლის ვადით, ხოლო პალესტინის ხელისუფლება, მხოლოდ ხუთი წლის ვადით განთაავსებაზეა თანახმა.",
+        "hypothesis": "Bir süre sonra, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla, öfkesinden kurtulmak amacıyla."
+      },
+      {
+        "item_id": "flores_test_0308",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.7364,
+        "source": "გარდა ამისა, წყნარი ოკეანის ცუნამის გამაფრთხილებელი ცენტრის ცნობით, ცუნამის არანაირი ნიშნები არ დაფიქსირებულა.",
+        "hypothesis": "Bununla birlikte, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan, öte yandan,"
+      },
+      {
+        "item_id": "flores_test_0320",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.2611,
+        "source": "„ლუნა ექსტრემის დედოფალი, ჩემი პირველი მენეჯერი იყო. ლუნა ორი მთვარის ღამეს გარდაიცვალა, მასსავით უნიკალურ დღეს. ძლიერი ქალი იყო,“ — განაცხადა ტომი დრიმერმა.",
+        "hypothesis": "Kraliçe'nin ölümünden sonra, kraliyet ailesi, Kraliçe'nin ölümüyle ilgili olarak, \"Kraliyet ailesi çok üzgün ve üzgündür, çünkü Kraliçe'nin ölümüyle ilgili olarak, kraliyet ailesi çok üzgün ve üzgündür, çünkü Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Kraliçe'nin ölümüyle ilgili olarak, Krali"
+      },
+      {
+        "item_id": "flores_test_0323",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.006,
+        "length_ratio": 3.79,
+        "source": "2010 წლის ფედერალური არჩევნების კამპანიის დროს, ზედამხედველმა პრემიერ მინისტრმა, ჯულია გილიარდმა, განაცხადა, რომ მისი რწმენით, დედოფალ ელიზაბეტ II-ის მონარქიის შემდეგ ავსტრალია რესპუბლიკა უნდა გახდეს.",
+        "hypothesis": "2010 yılında yapılan bir röportajda, Kraliçe II. Elizabeth'in ölümünden sonra Avustralya'nın cumhuriyet olması gerektiğine inandığını belirtti. ^ a b c d e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai"
+      },
+      {
+        "item_id": "flores_test_0334",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0274,
+        "length_ratio": 9.0923,
+        "source": "მისგან საპრეზიდენტო კანდიდატურად წამოყენებას 2016 წელს ელოდებიან.",
+        "hypothesis": "2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 2016 yılı itibarıyla 201"
+      },
+      {
+        "item_id": "flores_test_0337",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.6439,
+        "source": "დამატებითი ტრანსპორტი უზრუნველყოფილი არ არის, მატარებლები უემბლიზე არ ჩერდებიან, ხოლო ტერიტორიაზე ავტოსადგომი არ არის ხელმისაწვდომი.",
+        "hypothesis": "Bu yüzden, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler, ışık hızında hareket edemezler"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 16,
+    "any_flag_count": 16,
+    "any_flag_rate": 0.015810276679841896,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0176",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0588,
+        "length_ratio": 4.7436,
+        "source": "სამხრეთ აფრიკამ დაამარცხა All Blacks (ახალი ზელანდია) „სამი ერის თასის“ ჩემპიონატზე რაგბიში ქალაქ რუსტენბურგის როიალ ბაფოკენგის სტადიონზე, სამხრეთ აფრიკაში.",
+        "hypothesis": "All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks (Güney Afrika) All Blacks ("
+      },
+      {
+        "item_id": "flores_test_0328",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.2927,
+        "source": "მათემატიკოსმა და ცენტრალური მისურის უნივერსიტეტის კომპიუტერული მეცნიერებების პროფესორმა, კურტის კუპერმა 25 იანვარს უდიდესი მარტივი რიცხვის შესახებ აღმოჩენა გააკეთა.",
+        "hypothesis": "1950'lerde ve 1960'larda, 25. Piyade Tümeni'nin kuruluşunun 25. yıldönümü kutlamalarının 25. ve 50. yıldönümü kutlamaları binada düzenlendi. ^ a b c d e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai"
+      },
+      {
+        "item_id": "flores_test_0419",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.0252,
+        "source": "ფეხბურთი, კალათბურთი, ფრენბურთი, წყალბურთი, ფარიკაობა, რაგბი, ველოსპორტი, ყინულის ჰოკეი, ჰოკეი გორგოლაჟებზე და F1 ავტორბოლა სპორტის პოპულარულ სახეობებში შედის.",
+        "hypothesis": "Ekmek pişirme, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek pişirme tozu, ekmek"
+      },
+      {
+        "item_id": "flores_test_0474",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.5289,
+        "source": "თავდამსხმელთა ბრბოს წევრმა ერთ მომენტში ვერსალში მოკლული სამეფო გვარდიის უფროსის თავი გააქნია შეშინებული დედოფლის წინაშე.",
+        "hypothesis": "Saldırganların bir üyesi, Versailles'da öldürülmüş olan kraliyet muhafızlarının komutanının başını korkan kraliçenin önünde sallayarak, \"Kraliçenin ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kraliyet muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, kral muhafızlarının ölümü, k"
+      },
+      {
+        "item_id": "flores_test_0502",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.7153,
+        "source": "თავიანთ წევრობის შესახებ ხშირად სუბკულტურის წევრები გამორჩეული და სიმბოლური სტილით იუწყებიან, რომელიც ჩაცმულობას, მანერებს და ჟარგონებს მოიცავს.",
+        "hypothesis": "Çoğunlukla çim, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak, yaprak,"
+      },
+      {
+        "item_id": "flores_test_0529",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.7448,
+        "source": "აღნიშნულის შეუსრულებლობას, გარდა ამისა, შესაძლოა მძიმე შედეგები მოყვეს, მათ შორის მძიმე დეპრესია, კვების დარღვევა და საბოლოო ჯამში კი — სიკვდილი.",
+        "hypothesis": "Anksiyete, anksiyete bozuklukları, depresyon ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksiyete ve anksi"
+      },
+      {
+        "item_id": "flores_test_0542",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.4194,
+        "source": "კუნდალინი იოგისის პრაქტიკისას, იოგის პოზების, სუნთქვის ვარჯიშების, მანტრის და ვიზუალიზაციის საშუალებით იღვიძებს კუნდალინის ენერგია (გასხივოსნების ენერგია).",
+        "hypothesis": "Heykel, resim, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel, heykel"
+      },
+      {
+        "item_id": "flores_test_0555",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.1129,
+        "source": "უძველესი კულტურის წარმომადგენლემა და ტომებმა რძის, თმის, ხორცისა და ტყავის უფრო მარტივად მოსაპოვებლად დაიწყეს მათი მოშენება.",
+        "hypothesis": "Uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç, uç"
+      },
+      {
+        "item_id": "flores_test_0601",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.3596,
+        "source": "მათ ორი ექსპერიმენტი ჩაატარეს, ან დნმ შეიყვანეს რადიოაქტიურ ფოსფორიან ფაგებში ან ფაგის ცილა რადიოაქტიური გოგირდით.",
+        "hypothesis": "Yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulurlar, ya da yere konulu"
+      },
+      {
+        "item_id": "flores_test_0657",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.008,
+        "source": "მასლოუს მოთხოვნილებათა იერარქიის თეორია და ჰერცბერგის ორი ფაქტორის თეორია ორი ყველაზე გავრცელებული შინაარსის შესახებ თეორიაა.",
+        "hypothesis": "İki oğlu ve iki torunu olan bir büyükbaba, iki torunu ve iki torunu olan bir babadır. ^ a b c d e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai"
+      },
+      {
+        "item_id": "flores_test_0680",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.9643,
+        "source": "კონტროლი, დაგეგმვა და გრაფიკის შემუშავება, მომხმარებლის დიაგნოზებისა და კითხვებზე პასუხის გაცემა, ასევე ხელნაწერის, ხმისა და სახის ამოცნობა წარმოადგენს ამის მაგალითებს.",
+        "hypothesis": "O, cesareti, kararlılığı ve cesareti ile, cesurluğu, kararlılığı ve cesareti ile, cesareti, kararlılığı ve cesareti ile, cesareti, kararlılığı ve cesareti ile, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesareti, cesare"
+      },
+      {
+        "item_id": "flores_test_0684",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.555,
+        "source": "ტექნოლოგია ვირტუალური საველე ვიზიტების საშუალებით გთავაზობთ გამოსავალს. კლასთან ერთად ყოფნისას სტუდენტებს აქვთ მუზეუმის ექსპონატების გაცნობის, აკვარიუმის მონახულების ან ულამაზესი ხელოვნების ნიმუშებით ტკბობის საშუალება.",
+        "hypothesis": "Ayrıca, geceleri çok aktif oldukları bilinir ve uyandıklarında, ağaçlardan veya diğer nesnelerden atlayarak veya yerden yüksekte uçarak gecenin karanlığından kaçmayı başarabilirler. ^ a b c d e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai ai"
+      },
+      {
+        "item_id": "flores_test_0811",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.7812,
+        "source": "საფეხმავლო საფარი (რომელსაც ასევე „ბუჩქის გასეირნებას“, „საფეხმავლო საფარს“ ან „ფეხით“ წასვლას უწოდებენ) მოიცავს რამდენიმე საათიან ან რამდენიმე დღიან ლაშქრობას.",
+        "hypothesis": "Adını \"to walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk, walk,"
+      },
+      {
+        "item_id": "flores_test_0853",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 7.0087,
+        "source": "სათხილამურო ბექპეკინგი: ამ აქტივობას სათხილამურო ტურიზმი, თხილამურებით გასეირნება ან თხილამურებით ლაშქრობა ეწოდება.",
+        "hypothesis": "Ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak, ya da ağızlık olarak"
+      },
+      {
+        "item_id": "flores_test_0921",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.4375,
+        "source": "მსგავსი სურათია ნორვეგიაში, შვედეთსა და ახალ ზელანდიაში, სხვა მხრივ კი, ერთობ უნიკალურია (მაგ. ნიდერლანდებში მონაცემები შეადგენს ერთს ორმოცთან).",
+        "hypothesis": "Ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar, ormanlar,"
+      },
+      {
+        "item_id": "flores_test_0963",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.1796,
+        "source": "მიკროკლიმატის მრავალფეროვნების, სხვადასხვა ნიადაგისა და ზღვის დონიდან განსხვავებული სიმაღლის გამო, იგი გამოირჩევა მრავალფეროვანი ნიადაგით და სიმაღლის სახვდასხვა დონით.",
+        "hypothesis": "Yaylanın ortasında, yayla ile nehir arasında, bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla ile bir yayla ve bir yayla"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 2.8635776093476806,
+      "ci_low": 2.400128486403062,
+      "ci_high": 3.3809778997060307
+    },
+    "system_b": {
+      "point": 17.884987984663212,
+      "ci_low": 16.39779277676138,
+      "ci_high": 19.460898080695742
+    },
+    "delta_a_minus_b": {
+      "point": -15.021410375315531,
+      "ci_low": -16.547553505028716,
+      "ci_high": -13.581337054805317,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 18.02015105193165,
+      "ci_low": 17.057599249365797,
+      "ci_high": 19.045549348369384
+    },
+    "system_b": {
+      "point": 38.55786640949715,
+      "ci_low": 37.35017495106284,
+      "ci_high": 39.75307594300465
+    },
+    "delta_a_minus_b": {
+      "point": -20.537715357565503,
+      "ci_low": -21.82322327035063,
+      "ci_high": -19.229237556696958,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  }
+}

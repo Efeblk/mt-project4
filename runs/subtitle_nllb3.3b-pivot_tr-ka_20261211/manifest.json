@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-11T11:52:55.851525+00:00",
+  "frozen": true,
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "source_variety": "tr_TR",
+  "target_variety": "ka_GE",
+  "route": "pivot",
+  "system_id": "nllb3.3b-pivot",
+  "model_id": "facebook/nllb-200-3.3B",
+  "model_commit_hash": null,
+  "backbone_kind": "nllb",
+  "adapter_path": null,
+  "decoding": {
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 16
+  },
+  "n_items": 16,
+  "elapsed_seconds": 4.98,
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "device": "cuda",
+    "gpu_name": "NVIDIA L4",
+    "dtype": "torch.bfloat16"
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb3.3b-direct",
+  "system_b_id": "nllb3.3b-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 29.53658692447639,
+    "bleu_bp": 0.9456885968484517,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 44.397232486352415,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 28.56648991830396,
+    "bleu_bp": 0.9261271658183513,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 42.78358287547387,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9916251522449027,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 8,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 10,
+    "any_flag_rate": 0.009881422924901186,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7197,
+        "source_script_ratio": 0.2803,
+        "source_copy_jaccard": 0.164,
+        "length_ratio": 1.0265,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, ნომინირებულია საუკეთესო ორიგინალური სიმღერისთვის. სტუდია Lionsgate-მა მიიღო 26 ნომინაცია - და ეს ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7465,
+        "source_script_ratio": 0.2535,
+        "source_copy_jaccard": 0.1278,
+        "length_ratio": 0.9341,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "მან პოლიციელებს 150 მეტრის მოშორებით მდებარე შავი Oldsmobile Intrigue-ისკენ მიიყვანა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6552,
+        "source_script_ratio": 0.3448,
+        "source_copy_jaccard": 0.156,
+        "length_ratio": 1.0,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet- მა შექმნა AstroNet Radio, როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5972,
+        "source_script_ratio": 0.4028,
+        "source_copy_jaccard": 0.2456,
+        "length_ratio": 1.2105,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა ისეთ გადაცემებზე, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5294,
+        "source_script_ratio": 0.4706,
+        "source_copy_jaccard": 0.2642,
+        "length_ratio": 0.9756,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "ლაკჰა სინგმა იმღერა chhappan bhog bhajan მომღერალ Raju Khandelwal- ის თანხლებით."
+      },
+      {
+        "item_id": "flores_test_0294",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.0651,
+        "source": "Deneme gözlemlenirken ve verimliliği değerlendirilirken tamamlayıcı böcek ilaçlama denemesinde görev alan avcıların korucular tarafından yakından denetlenmesi planlandı.",
+        "hypothesis": "ექსპერიმენტის დაკვირვებისა და ეფექტურობის შეფასების დროს, მტაცებლების მკაცრი კონტროლი დაგეგმილი იყო მფარველების მიერ, რომლებიც მონაწილეობდნენ სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო"
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7055,
+        "source_script_ratio": 0.2945,
+        "source_copy_jaccard": 0.1825,
+        "length_ratio": 1.0385,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS და Sporting Shooters Association of Australia (NSW) Inc-ის ერთობლივი მუშაობით, სპორტული ნადირობის გაერთიანების ნადირობის პროგრამის ფარგლებში, გუნდს კვალიფიციური მოხალისეები შეუერთდნენ."
+      },
+      {
+        "item_id": "flores_test_0753",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7312,
+        "source_script_ratio": 0.2688,
+        "source_copy_jaccard": 0.1465,
+        "length_ratio": 0.9224,
+        "source": "Turnuvalar ve polo maçlarına nereden bilet alınacağı hakkındaki haberler için Asociacion Argentina de Polo'ya bakın.",
+        "hypothesis": "ტურნირებისა და პოლო მატჩების ბილეთების შესახებ ინფორმაციის მისაღებად ეწვიეთ Asociacion Argentina de Polo-ს."
+      },
+      {
+        "item_id": "flores_test_0774",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6911,
+        "source_script_ratio": 0.3089,
+        "source_copy_jaccard": 0.1343,
+        "length_ratio": 1.0741,
+        "source": "North Shore plajları (North Harbour bölgesindeki) Pasifik Okyanusu'ndadır ve kuzeyde bulunan Long Bay'den güneydeki Devonport'a uzanır.",
+        "hypothesis": "North Shore-ის სანაპიროები (North Harbour-ის ტერიტორიაზე) მდებარეობს წყნარ ოკეანეში და გრძელდება ჩრდილოეთით Long Bay-დან სამხრეთით Devonport-მდე."
+      },
+      {
+        "item_id": "flores_test_0833",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.7273,
+        "source": "Yıl boyunca hamur işlerinin içine konularak pişirilen elmalar ve yazın kendini gösteren kirazlar ve erikler ile meyveli hamur işleri yaygındır.",
+        "hypothesis": "ნამცხვარი, რომელიც მთელი წლის განმავლობაში ნამცხვარში შედის, ხილის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვ"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9933455199209953,
+    "empty_count": 0,
+    "low_target_script_count": 1,
+    "high_source_script_count": 5,
+    "source_copy_count": 0,
+    "length_anomaly_count": 30,
+    "any_flag_count": 35,
+    "any_flag_rate": 0.03458498023715415,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.725,
+        "source_script_ratio": 0.275,
+        "source_copy_jaccard": 0.1589,
+        "length_ratio": 1.0476,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, ნომინირებული იყო საუკეთესო ორიგინალური სიმღერისთვის, ხოლო Lionsgate-მა მიიღო 26 ნომინაცია - მეტი, ვიდრე ნებისმიერ სხვა სტუდიას."
+      },
+      {
+        "item_id": "flores_test_0139",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2154,
+        "source": "Bunun neticesinde iki balık cinsinin soyu tükendi ve aralarında kambur kefalin de yer aldığı iki balık cinsi tehlike altına girdi.",
+        "hypothesis": "თევზების გადაშენების საფრთხე"
+      },
+      {
+        "item_id": "flores_test_0160",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.225,
+        "source": "Onlar, gündüzleri etrafındaki yüzeyden daha serindir ve geceleri daha sıcaktır.\"",
+        "hypothesis": "[სურათები გვერდზე]"
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6667,
+        "source_script_ratio": 0.3333,
+        "source_copy_jaccard": 0.1545,
+        "length_ratio": 1.0,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet-მა დააფუძნა AstroNet Radio როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0190",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2193,
+        "source": "Sonuç olarak oyuncular, sahne üzerinde esrar içiyor ve tiyatronun kendisi de izleyicileri katılmaya teşvik ediyor.",
+        "hypothesis": "მარიხუანას მოწევა სცენაზე"
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5606,
+        "source_script_ratio": 0.4394,
+        "source_copy_jaccard": 0.2642,
+        "length_ratio": 1.1316,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მან იმუშავა შოუებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0218",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.6161,
+        "source": "İlk belirlemelere göre, uçak Urumçi'ye acil iniş talebinin reddedilmesinden sonra yeniden Afganistan'a yönlendi.",
+        "hypothesis": "ჱაპაეთ პაბჲრთრვლნთრვ დსკუთვნა, ეთპლვნარა ჟვ გყპნა გ ავფგანთწნა ჟლვე თმვნარა ჱა ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლ"
+      },
+      {
+        "item_id": "flores_test_0232",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7465,
+        "source_script_ratio": 0.2535,
+        "source_copy_jaccard": 0.135,
+        "length_ratio": 0.9884,
+        "source": "Gece şarkıcı Sanju Sharma ile başladı ve Jai Shankar Choudhary ile devam etti. Lakkha Singh chappan bhog bhajan'ı da sunarken şarkıcı, Raju Khandelwal da ona eşlik ediyordu.",
+        "hypothesis": "ღამე დაიწყო მომღერალი სანჯუ შარმით და გაგრძელდა Jai Shankar Choudhary- ით. ლაკჰა სინგმა ასევე წარადგინა chappan bhog bhajan, ხოლო მომღერალი, რაჯუ ქანდელვალი მას თან ახლდა."
+      },
+      {
+        "item_id": "flores_test_0341",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.5227,
+        "source": "Altın her biçime ve şekle sokulabilir. Yuvarlanarak küçük şekiller haline getirilebilir.",
+        "hypothesis": "ოქრო შეიძლება ყველა ფორმისა და ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის ფორმის"
+      },
+      {
+        "item_id": "flores_test_0358",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2069,
+        "source": "Bize treni, arabayı ve daha birçok ulaşım aracını getirdi.",
+        "hypothesis": "[ჩანაწერები]"
+      },
+      {
+        "item_id": "flores_test_0385",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1488,
+        "source": "Onların yediklerinin birçoğuna aşina olduğumuz halde, Romalılar, yaban domuzu, tavus kuşu, salyangoz ve fındık faresi adı verilen bir tür kemirgen gibi garip ya da alışılmadık ziyafet öğelerinden paylarını almıştır.",
+        "hypothesis": "რომაელების საზეიმო დღესასწაულები"
+      },
+      {
+        "item_id": "flores_test_0390",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1452,
+        "source": "İnsanlar tanrılara kurbanlar getirirdi ve rahipler törenler ve festivallerle tanrıların ihtiyaçlarını karşılamaya çalışırdı.",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0397",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2152,
+        "source": "Kenan diyarında büyük ormanlar yoktu, bu sebeple odun aşırı derecede pahalıydı.",
+        "hypothesis": "ძვირადღირებული ხე"
+      },
+      {
+        "item_id": "flores_test_0506",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1429,
+        "source": "Diğerlerinin hayvanlar tarafından yetiştirildiği iddia ediliyor. Bazılarının vahşi doğada kendi başlarına yaşadığı söyleniyor.",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0529",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1682,
+        "source": "Üstelik, bunu yapmamanın büyüme depresyonu, eksik beslenme ve nihayetinde ölüm gibi ciddi sonuçları vardır.",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0534",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.0941,
+        "source": "Bu, sizi uykunuzdan tamamen uyandırmadan sadece bilincinizi açık hale getirmek için göreceli olarak daha sessiz bir çalar saat kullanılarak kolay bir şekilde yapılabilir.",
+        "hypothesis": "[სურათის ყურება]"
+      },
+      {
+        "item_id": "flores_test_0606",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1869,
+        "source": "Bir örnek de Borneo'daki orangutanları ziyaret etmek, fotoğraflarını çekmek ve haklarında bilgi edinmektir.",
+        "hypothesis": "ბორნეოს ორანგუტანები"
+      },
+      {
+        "item_id": "flores_test_0623",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2275,
+        "source": "Bazı insanlar onun haklı olduğunu düşündü ama birçok insan aksine; Güneş (ve hatta diğer yıldızlar) dahil Güneş Sisteminin, dünyanın etrafında hareket ettiğine inandı.",
+        "hypothesis": "მზის სისტემა დედამიწის გარშემო ბრუნავს"
+      },
+      {
+        "item_id": "flores_test_0645",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2,
+        "source": "İnsanlar asla bir kalemtıraşa yaklaşmak zorunda kalmadan artık bilgisayar ekranlarından mesajlar yazıyor.",
+        "hypothesis": "[სურათები/ფოტოკოლაჟი]"
+      },
+      {
+        "item_id": "flores_test_0693",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1441,
+        "source": "Daha güneyde Niagara Şelaleri yer alır ve kuzey, Muskoka ve ötesinin el değmemiş doğal güzelliğine ev sahipliği yapar.",
+        "hypothesis": "ნიაგარას ჩანჩქერი"
+      },
+      {
+        "item_id": "flores_test_0704",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2368,
+        "source": "Yüzük takmak da işinize yarayabilir (çok pahalı görünen bir yüzük olmamalı).",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0753",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7475,
+        "source_script_ratio": 0.2525,
+        "source_copy_jaccard": 0.1242,
+        "length_ratio": 0.9741,
+        "source": "Turnuvalar ve polo maçlarına nereden bilet alınacağı hakkındaki haberler için Asociacion Argentina de Polo'ya bakın.",
+        "hypothesis": "ტურნირებისა და პოლო მატჩების ბილეთების შეძენის შესახებ ინფორმაციის მისაღებად იხილეთ Asociación Argentina de Polo."
+      },
+      {
+        "item_id": "flores_test_0775",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1405,
+        "source": "Neredeyse tamamı güvenle yüzülebilen kumlu plajlardır ve çoğunda pohutukawa ağacı tarafından sağlanan gölgelikler vardır.",
+        "hypothesis": "ზღვის სანაპიროები"
+      },
+      {
+        "item_id": "flores_test_0800",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1324,
+        "source": "Misafirleri iyi bir ruh halinde tutmak ve hoşnut etmek için genellikle özel olarak hazırlanan yiyecek, içecek ve eğlence ikramları olur.",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0801",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.175,
+        "source": "Bazı mekanlar alkollü içkileri ikram olarak sunabilir. Fakat, sarhoş olmak karar verme yetisini olumsuz etkiler. Tüm iyi kumarcılar ayık kalmanın önemini bilir.",
+        "hypothesis": "ალკოჰოლური სასმელების მიღება"
+      },
+      {
+        "item_id": "flores_test_0802",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1304,
+        "source": "Yüksek enlemlerde veya dağ geçitlerinde araç kullanacak olan herhangi bir kimse kar, buz veya donma ihtimalini göz önünde bulundurmalıdır.",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0823",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2208,
+        "source": "Yolcular, kendi bölgelerinden aşina olmadıkları böceklerle karşılaşabilirler.",
+        "hypothesis": "[სურათის ფოტოები]"
+      },
+      {
+        "item_id": "flores_test_0827",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1208,
+        "source": "Ağır vergilendirmeye tabi ülkelere seyahat eden yolcular özellikle alkollü içeceklerden ve tütün mamullerinden bazen önemli ölçüde tasarruf edebilir.",
+        "hypothesis": "[სურათის ფურცლები]"
+      },
+      {
+        "item_id": "flores_test_0896",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1733,
+        "source": "İlk başta yurtdışına gittiğinizde, insanlar muhtemelen sabırlı ve anlayışlı olurlar, yeni bir ülkedeki yolcuların uyum sağlaması gerektiğini bilirler.",
+        "hypothesis": "საზღვარგარეთ მოგზაურობისას"
+      },
+      {
+        "item_id": "flores_test_0897",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1856,
+        "source": "İnsanlar, ülkeye dönen yolculara karşı sabırlı ve anlayışlı olmaları gerektiğini öngöremeyebilir.",
+        "hypothesis": "[სურათები გვერდზე]"
+      },
+      {
+        "item_id": "flores_test_0909",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2021,
+        "source": "Cep telefonu kapsama alanında olmayan uzak bölgelerde, uydu telefonu tek seçeneğiniz olabilir.",
+        "hypothesis": "სატელიტური ტელეფონი"
+      },
+      {
+        "item_id": "flores_test_0950",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1957,
+        "source": "Ayrıca kuzeyde, dünyaca ünlü Meryem'in görüntüsünün gerçekleştiği bir yer olan büyük Fatima Meryem Ana Tapınağı'nı (Tapınak) ziyaret edin.",
+        "hypothesis": "ფატიმის ღვთისმშობლის ტაძარი"
+      },
+      {
+        "item_id": "flores_test_0979",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1216,
+        "source": "Bu sebeple, bu dil bilgisi kitabını okumak, Farsça dilbilgisi ile ilgili pek çok şey öğrenmenize ve ifadeleri daha iyi kavramanıza yardım edecektir.",
+        "hypothesis": "სპარსული გრამატიკა"
+      },
+      {
+        "item_id": "flores_test_0980",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2364,
+        "source": "Latin dil ailesinden bir dil biliyorsanız Portekizce öğrenmenin daha kolay olacağını söylemeye bile gerek yok.",
+        "hypothesis": "პორტუგალიური ენის შესწავლა"
+      },
+      {
+        "item_id": "flores_test_0981",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1646,
+        "source": "Ancak, biraz İspanyolca bilenler bile ayrıca Portekizce çalışmaya gerek kalmayacak kadar kısa bir sürede İspanyolcaya yakın bir dil olduğu sonucuna varabilir.",
+        "hypothesis": "პორტუგალიური ენის შესწავლა"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 29.53658692447639,
+      "ci_low": 28.62500234160939,
+      "ci_high": 30.43016842198465
+    },
+    "system_b": {
+      "point": 28.56648991830396,
+      "ci_low": 27.50746855518518,
+      "ci_high": 29.62374081702473
+    },
+    "delta_a_minus_b": {
+      "point": 0.970097006172427,
+      "ci_low": 0.21264940867336782,
+      "ci_high": 1.746029167332722,
+      "p_a_gt_b": 0.9949,
+      "p_b_gt_a": 0.0051
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 44.397232486352415,
+      "ci_low": 43.69755326459041,
+      "ci_high": 45.08836589408935
+    },
+    "system_b": {
+      "point": 42.78358287547387,
+      "ci_low": 41.81321734879408,
+      "ci_high": 43.73614856508032
+    },
+    "delta_a_minus_b": {
+      "point": 1.6136496108785465,
+      "ci_low": 0.8895042927000023,
+      "ci_high": 2.3756199839630563,
+      "p_a_gt_b": 1.0,
+      "p_b_gt_a": 0.0
+    }
+  }
+}
