@@ -20,14 +20,14 @@ def load(p: Path) -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def ci(d: dict) -> str:
-    return f"{d['point']:.2f} [{d['ci_low']:.2f}, {d['ci_high']:.2f}]"
+def ci(d: dict, k: int = 2) -> str:
+    return f"{d['point']:.{k}f} [{d['ci_low']:.{k}f}, {d['ci_high']:.{k}f}]"
 
 
-def delta(d: dict) -> str:
+def delta(d: dict, k: int = 2) -> str:
     x = d["delta_a_minus_b"]
     sig = "" if x["ci_low"] <= 0 <= x["ci_high"] else " *"
-    return f"{x['point']:+.2f} [{x['ci_low']:+.2f}, {x['ci_high']:+.2f}]{sig}"
+    return f"{x['point']:+.{k}f} [{x['ci_low']:+.{k}f}, {x['ci_high']:+.{k}f}]{sig}"
 
 
 def main() -> None:
@@ -91,7 +91,7 @@ def main() -> None:
             d = "tr-ka" if name.endswith("tr-ka") else "ka-tr"
             boot = s.get("paired_bootstrap") or s
             try:
-                L.append(f"| {name[:-6]} | {d} | {ci(boot['system_a'])} | {ci(boot['system_b'])} | {delta(boot)} |")
+                L.append(f"| {name[:-6]} | {d} | {ci(boot['system_a'], 4)} | {ci(boot['system_b'], 4)} | {delta(boot, 4)} |")
             except KeyError:
                 L.append(f"| {name[:-6]} | {d} | see `{f}` | | |")
         L.append("")

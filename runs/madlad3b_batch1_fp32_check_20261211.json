@@ -1,0 +1,547 @@
+{
+ "tr-ka_bf16": {
+  "identical": 8,
+  "n": 16,
+  "bs1_pseudo": 11,
+  "batch16_pseudo": 12,
+  "items": [
+   {
+    "item_id": "flores_test_0000",
+    "bs1": "ჟვდა თმამვ ფვრთპთმვჟვფნთ დლსჳთ, კჲთრჲ ჟა ბთლთ ეთაბვრთუთ, ნჲ ჟვდა ნვ ჟა.",
+    "batch16": "თმამვ ფვრთპთმვჟვფნთ დლსჳთ, კჲთრჲ ჟა ბთლთ ეთაბვრთუთ, ა ჟვდა ნვ ჟა.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0001",
+    "bs1": "ეჲკრჲპ ვჳსე სპ, ოპჲტვჟჲპ ოჲ მვეთუთნა ჲრ ეალჳსჟთ თ ოპვჱთევნრ ნა კლთნთფნარა თ ნასფნა ჟვკრჲპთწ ნა კანაეთ£ჟკარა ეთაბვრთფნა ჟჲუთ£ა, ოპვესოპვესგა ევკა ოპჲვკრჲრ ჟვსქრვ ვ გჲ ოჲფვრჲფნარა ჟრაეთ£ა.",
+    "batch16": "ეჲკრჲპ ვჳსე სპ, ოპჲტვჟჲპ ოჲ მვეთუთნა ჲრ ეალჳსჱთ თ ოპვჱთევნრ ნა კლთნთფნარა თ ნასფნა ჟვკრჲპთწ ნა კანაეთ£ჟკარა ეთაბვრთფნა ჟჲუთ£ა, ოპვესოპვესგა ევკა ოპჲვკრჲრ ჟვსქრვ ვ გჲ ოჲფვრჲფნარა ჟრაეთ£ა.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0002",
+    "bs1": "როგორც სხვა ექსპერტები, ის სკეპტიკურად არის განწყობილი დიაბეტის მკურნალობის მიმართ, აღნიშნავს, რომ ეს აღმოჩენები არ არის დაკავშირებული იმ ადამიანებთან, რომლებსაც უკვე აქვთ დიაბეტი ტიპი 1.",
+    "batch16": "ნწკჲთ ეპსდთ ვკჟოვპრთ, კაკჲ თ რჲი, ჟვ ჟყმნწგაარ ევკა ეთაბვრჲრ მჲზვ ეა ჟვ ლვკსგა, თ ჱაოჲმნთლვ ევკა ჲგთვ ჲრკპთრთწ ნვ ჟა ჟგყპჱანთ ჟჲ ჲნვჱთ, კჲთრჲ გვფვ თმარ ეთაბვრ რთო 1.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0003",
+    "bs1": "2016 წლის ნობელის პრემიის ლაურეატი შვედეთის აკადემიის ლიტერატურის ნობელის კომიტეტის მუდმივმა მდივანმა სარა დანიუსმა Sveriges Radio-ს რადიო გადაცემაში განაცხადა, რომ კომიტეტმა 2016 წლის ლიტერატურის ნობელის პრემიის მოსაპოვებლად ბობ დილანთან პირდაპირი კონტაქტი ვერ მოახერხა.",
+    "batch16": "2016 წლის ნობელის პრემიის ლაურეატი შვედეთის აკადემიის ლიტერატურის ნობელის კომიტეტის მუდმივმა მდივანმა, სარა დანიუსმა რადიო Sveriges Radio-ს გადაცემაში განაცხადა, რომ კომიტეტს 2016 წლის ლიტერატურის ნობელის პრემიის მოსაპოვებლად ბობ დილანთან პირდაპირი კონტაქტი არ ჰქონია.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0004",
+    "bs1": "ეანთსჟ კაჱა, ფვ ნვ ოპაგთმ ნთღჲ გ რჲჱთ მჲმვნრ. ჲბაეთჳ ჟვ ნა ნაი-ბლთჱკთრვ ჟთ ბთჱნვჟ ოაპრნვპთ თ თჱოპართჳ თმვლთ, ოჲლსფთჳ მნჲდჲ თჟკპვნთ ჲრდჲგჲპთ. ჱა ჟვდა რჲგა ვ ეჲჟრარყფნჲ.",
+    "batch16": "ეანთსჟ კაჱა, ფვ ნვ ოპაგთმ ნთღჲ გ რჲჱთ მჲმვნრ. ჲბაეთჳ ჟვ ნა ნაი-ბლთჱკთრვ ჟთ ბთჱნვჟ ოაპრნვპთ თ თჱოპართჳ თმვლთ, ოჲლსფთჳ მნჲდჲ თჟკპვნთ ჲრდჲგჲპთ. ჱა ჟვდა რჲგა ვ ეჲჟრარყფნჲ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0005",
+    "bs1": "ოპვეთ რჲგა, ეზვიმთ ჟთმთნჲტ, დლაგვნ თჱოჲლჱგარვლ ნა \"პთნდ\", კაჱა, ფვ კჲმოანთწრა ვ ჱაოჲფნალა, კჲდარჲ ჱგყნყრ ნა გპარარა ნვ ჟვ ვ ფსგალ გ მადაჱთნა მს.",
+    "batch16": "ოპვეთ რჲგა, ეზვიმთ ჟთმთნჲტ, დლაგვნ თჱოჲლჱგარვლ ნა \"პთნდ\", კაჱა, ფვ კჲმოანთწრა ვ ჱაოჲფნალა, კჲდარჲ ჱგყნყრ ნა გპარარა ნვ ჟვ ვ ფსგალ გ მადაჱთნა მს.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0006",
+    "bs1": "კაჱა, ფვ თმა ჱგყნფვ ნა გპარარა, კჲვრჲ პაბჲრთ ჟ ბვჱზთფვნ თნრვპნვრ.",
+    "batch16": "კაჱა, ფვ თმა ჱგყნფვ ნა გპარარა, კჲვრჲ პაბჲრთ ჟ ბვჱზთფვნ თნრვპნვრ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0007",
+    "bs1": "Siminoff ამბობს, რომ გაყიდვები გაიზარდა მას შემდეგ, რაც იგი მონაწილეობდა Shark Tank ეპიზოდში 2013 წელს, როდესაც ჟიურიმ უარი თქვა პროგრამის დაწყების ფინანსურ მხარდაჭერაზე.",
+    "batch16": "Siminoff ამბობს, რომ გაყიდვები გაიზარდა მას შემდეგ, რაც იგი მონაწილეობდა Shark Tank ეპიზოდში 2013 წელს, როდესაც ჟიურიმ უარი თქვა პროგრამის დაწყების ფინანსურ მხარდაჭერაზე.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0008",
+    "bs1": "2017 წლის სექტემბერში, ჯგუფმა გამოაცხადა, რომ 2017 წლის სექტემბერში გამოვიდოდა ალბომი.",
+    "batch16": "2017 წლის სექტემბერში, ჯგუფმა გამოაცხადა, რომ 2017 წლის სექტემბერში გამოვიდოდა ალბომი.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0009",
+    "bs1": "2003 წელს, კომპანიამ გააფორმა ხელშეკრულება კონკურენტ კომპანია ADT Corporation-თან, რომელიც უზრუნველყოფდა კომპანიის უსაფრთხოებას.",
+    "batch16": "2002 წელს, კომპანიამ გააფორმა ხელშეკრულება სადაზვერვო კომპანია ADT Corporation-თან.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0010",
+    "bs1": "ეჲპთ თ ეა ვ ეჲკაჱანჲ, ფვ ვეთნ ჲრ ვკჟოვპთმვნრალნთრვ გაკჟთნთ ჟმალწგა ჟმყპრნჲჟრრა ჲრ ვბჲლა, ეჲჟვდა ნწმა ნთკაკგჲ ლვკაპჟრგჲ, კჲვრჲ ეა ვ ოპთლთფნჲ ჱა ლვფვნვ ნა ჟყღვჟრგსგაღა თნტვკრთწ.",
+    "batch16": "ეჲპთ თ ეა ვ ეჲკაჱანჲ, ფვ ვეთნ ჲრ ვკჟოვპთმვნრალნთრვ გაკჟთნთ ჟმალწგა ჟმყპრნჲჟრრა ჲრ ვბჲლა, ეჲჟვდა ნწმა ნთკაკგჲ ლვკაპჟრგჲ, კჲვრჲ ეა ვ ოპთლთფნჲ ჱა ლვფვნვ ნა ჟყღვჟრგსგაღა თნტვკრთწ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0011",
+    "bs1": "ჱმაო, ჟმვჟა ჲრ ანრთრვლწ, ნაოყპგჲ ჲბვღაგაქვ, ნჲ ჲტთუთალნთრვ თჱჟლვეგანთწ ოჲკაჱაჳა, ფვ ვ ოჲ-მალკჲ ოჲლვჱვნ ჱა ოპვეოაჱგანვრჲ ნა ჟმყპრრა, ჲრკჲლკჲრჲ ჟვ თჟკაქვ.",
+    "batch16": "ჱმაო, ჟმვჟა ჲრ ანრთრვლწ, ნაოყპგჲ ჲბვღაგაქვ, ნჲ ჲტთუთალნთრვ თჱჟლვეგანთწ ოჲკაჱაჳა, ფვ ვ ოჲ-მალკჲ ოჲლვჱვნ ჱა ოპვეოაჱგანვრჲ ნა ჟმყპრრა, ჲრკჲლკჲრჲ ჟვ თჟკაქვ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0012",
+    "bs1": "ოალმ ვკჟოვპთმვნრყრ თჱოჲლჱგაქვ ჱვმოვპ გ კჲნრპჲლნარა დპსოა, რაკა ფვ სფვნთრვლთრვ გჱვჳა რჲჱთ ოპთმვპ თ ჟპვღნაჳა ეპსდთრვ რპთ ლვფვნთწ ჟ ეანნთრვ ჲრ რჲჱთ ოპთმვპ.",
+    "batch16": "ოალმ ვკჟოვპთმვნრყრ თჱოჲლჱგაქვ ჱვმოვპ გ კჲნრპჲლნარა დპსოა, რაკა ფვ სფვნთრვლთრვ გჱვჳა რჲჱთ ოპჲბლვმ თ ჟპვღნაჳა ეპსდთრვ რპთ ლვფვნთწ ჟ ეანნთრვ ჲრ რჲჱთ ოპჲბლვმ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0013",
+    "bs1": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეპზა ოთჟმჲრჲ ნა ჲლთმოთიჟკთწ კჲმთრვრ ნა ჟყღთრვ ჟყღჲლთფნთ ჟყჟრჲწნთწ თ ჟყდლაჟნა, ფვ ჲლთმოთიჟკჲრჲ ჟვმვიჟრგჲ რპწბგა ეა ოჲმჲდნვ ჱა ჟყჱეაგანვრჲ ნა ბვჱჲოაჟნა ჟპვეა ჱა გჟთფკთ ნაქთ ატლვრთ.",
+    "batch16": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეყპზა ოთჟმჲრჲ ნა ჲლთმოთიჟკთწ კჲმთრვრ ნა ჟყღთრვ ჟყღჲლთუთ თ ჟყდლაჟნა, ფვ ჲლთმოთიჟკჲრჲ ჟვმვიჟრგჲ რპწბგა ეა ოჲმჲდნვ ჱა ჟყჱეაგანვრჲ ნა ბვჱჲოაჟნა ჟპვეა ჱა გჟთფკთ ნაქთ ატლვრთ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0014",
+    "bs1": "ჟყდლაჟნთ ჟმვ ჟ თჱწგლვნთვრჲ ნა სჟჲკ, ფვ გ მწჟრჲ ეა ჟთ ჲრნვმვმ ლთუვნჱთწრა, მჲზვმ ეა ოპჲეყლზთმ ეა ოპაგთმ პაჱსმნთ ოპჲმვნთ გ ნაქარა თნჟრთრსუთწ, ჱა ეა ჟლსზთმ ოჲ-ეჲბპვ ნა თნრვპვჟთრვ ნა ნაქთრვ ატლვრთ, კლსბჲგვ თ ჟოჲპრთ, გ კჲთრჲ ოპაგწრ.",
+    "batch16": "ჟყდლაჟნთ ჟმვ ჟ თჱწგლვნთვრჲ ნა სჟჲკ, ფვ გ მწჟრჲ ეა ჟთ ჲრნვმვმ ლთუვნჱთწრა, მჲზვმ ეა ოპჲეყლზთმ ეა ოპაგთმ პაჱსმნთ ოპჲმვნთ გ ნაქარა თნჟრთრსუთწ, ჱა ეა ჟლსზთმ ოჲ-ეჲბპვ ნა თნრვპვჟთრვ ნა ნაქთრვ ატლვრთ, კლსბჲგვ თ ჟოჲპრთ, გ კჲთრჲ ოპაგწრ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0015",
+    "bs1": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეპზა ნვჱაგთჟთმჲ თჱჟლვეგანვ, კჲვრჲ ღვ პაჱკპთვ კაკ ჱლჲსოჲლჱგანვრჲ გ ჟრპანარა, რჲლკჲგა ჟმვლჲ ჲოთჟანჲ ჲრ ზვპრგთრვ ნა ლაპთ ნაჟყპ, ნვ ბვქვ ჲრკპთრჲ რჲლკჲგა ეყლდჲ გპვმვ თ ღვ ოპთვმვ გჟთფკთ ნვჲბჳჲეთმთ თ ოპთლთფნთ ოპჲმვნთ.",
+    "batch16": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეპზა ნვჱაგთჟთმჲ თჱჟლვეგანვ, კჲვრჲ ღვ პაჱკპთვ კაკ ჱლჲსოჲლჱგანვრჲ, რჲლკჲგა ჟმვლჲ ჲოთჟანჲ ჲრ ზვპრგთრვ ნა ლაპთ ნაჟაპ, ნვ ბვქვ ჲრკპთრჲ რჲლკჲგა ეყლდჲ გპვმვ თ ღვ ოპთვმვ გჟთფკთ ოპჲმვნთ, კჲთრჲ ჟა ნვჲბჳჲეთმთ თ ოპთლთფნთ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   }
+  ]
+ },
+ "ka-tr_bf16": {
+  "identical": 6,
+  "n": 16,
+  "bs1_pseudo": 0,
+  "batch16_pseudo": 0,
+  "items": [
+   {
+    "item_id": "flores_test_0000",
+    "bs1": "\"Şu anda 4 aylık diyabetli farelerimiz var ve artık diyabetleri yok.\" diye ekledi.",
+    "batch16": "\"Şu anda 4 aylık diyabetli farelerimiz var ve artık diyabetleri yok.\" diye ekledi.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0001",
+    "bs1": "Bu dönemde, Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethi ve Osmanlı İmparatorluğu'nun yeni başkenti olan İstanbul'un fethi ile birlikte Osmanlı İmparatorluğu'nun yeni başkenti olan İstanbul'un fethi ile birlikte Osmanlı İmparatorluğu'nun yeni başkenti olan İstanbul'un fethi ile birlikte Osmanlı İmparatorluğu'nun yeni başkenti olan İstanbul'un fethi gerçekleşti.",
+    "batch16": "Aynı dönemde Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethinden sonra Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fe",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0002",
+    "bs1": "Birçok bilim adamı gibi, diyabet tedavisi konusunda şüpheci yaklaşım sergiler, bu kişilerin diyabet 1. tipi olanlarla hiçbir ortak noktası bulunmamaktadır.",
+    "batch16": "Birçok bilim adamı gibi, diyabet tedavisi konusunda şüpheci yaklaşım sergiler, bu kişilerin diyabet 1. tipi olanlarla hiçbir ortak noktası bulunmamaktadır.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0003",
+    "bs1": "2016'da, İsveç Akademisi'nin Nobel Edebiyat Ödülü Komitesi'nin daimi sekreteri Sarah Denius, İsveç'in Sveriges Radio radyo programında, 2016 Nobel Edebiyat Ödülü'nün kazanılmasıyla ilgili komitenin Bob Dylan ile doğrudan bağlantılı olmadığını ve bu yüzden de çalışmalarını durdurduklarını açıklamıştır.",
+    "batch16": "2016'da, İsveç Akademisi'nin Nobel Edebiyat Ödülü Komitesi'nin daimi sekreteri Sarah Denius, İsveç'in Sveriges Radio radyo programında, 2016 Nobel Edebiyat Ödülü'nün kazanılmasıyla ilgili komitenin Bob Dylan ile doğrudan bağlantısı olmadığını ve bu yüzden de çalışmalarını durdurduklarını açıkladı.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0004",
+    "bs1": "\"Şu anda hiçbir şey yapmıyoruz. Ona e-postalar gönderdim ve en yakın çalışanlarını aradım ve çok dostça cevaplar aldım.",
+    "batch16": "\"Şu anda hiçbir şey yapmıyoruz. Ona e-postalar gönderdim ve en yakın çalışanlarını aradım ve çok dostça cevaplar aldım.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0005",
+    "bs1": "Bu arada köylülerden bir tanesi, köylülerden birinin kendisini öldürdüğünü öğrenir ve köylülerden birinin kendisini öldürdüğünü öğrendiğinde, köylülerden birinin kendisini öldürdüğünü öğrenir ve köylülerden birinin kendisini öldürdüğünü öğrendiğinde, köylülerden birinin kendisini öldürdüğünü öğrenir.",
+    "batch16": "Bu arada köylülerden bir tanesi, köylülerden birinin kendisini öldürdüğünü öğrenir ve köylülerden birinin kendisini öldürdüğünü anlayınca, köylülerden birinin kendisini öldürdüğünü anladığında, köylülerden birinin kendisini öldürdüğünü anladığında, köylülerden birinin kendisini öldürdüğünü anladığında, köylülerden birinin kendisini öldürdüğünü anlar.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0006",
+    "bs1": "O, Wi-Fi'ye bağlı bir kapı çağrısı oluşturduğunu söyledi.",
+    "batch16": "O, Wi-Fi'ye bağlı bir kapı çağrısı oluşturduğunu söyledi.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0007",
+    "bs1": "2013 yılından itibaren 2014 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 201",
+    "batch16": "2013 yılından itibaren 2014 yılından itibaren 2014 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 201",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0008",
+    "bs1": "2017 yılından itibaren Kıbrıs Cumhuriyeti'nin başkenti Lefkoşa'da ikamet etmektedir.",
+    "batch16": "2017 yılından itibaren Kıbrıs Cumhuriyeti'nin başkenti Lefkoşa'da ikamet etmektedir.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0009",
+    "bs1": "Bu yüzden de ırkçılığa karşı bir mücadele başlatılması gerektiğini savunmuştur.",
+    "batch16": "Aynı zamanda, ırkçılık karşıtı hareketin öncülerinden biri olarak da kabul edilir.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0010",
+    "bs1": "Eğer bir kişinin kalp krizi geçirmiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçir",
+    "batch16": "Eğer bir kişinin kalp krizi geçirmiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçir",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0011",
+    "bs1": "Çok az sayıda türü vardır ve bu türün soyu tükenme tehlikesi ile karşı karşıyadır, fakat bu türün soyu tükenme tehlikesi daha düşüktür ve bu türün soyu tükenme tehlikesi daha düşüktür.",
+    "batch16": "Birçok kişi, öfkesini kontrol edemediği için, öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0012",
+    "bs1": "Bu arada, köylülerin bir kısmı, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin",
+    "batch16": "Bu arada, köylülerin bir kısmı, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0013",
+    "bs1": "Ailenin en büyük çocuğu olarak dünyaya gelmiş ve ailenin her bir üyesi kendine özgü yetenek ve yeteneklere sahiptir, bu yüzden ailenin her bir üyesi kendine özgü yeteneklere sahiptir.",
+    "batch16": "Ailenin en büyük çocuğu olan Ertuğrul'un, ailenin bütün ihtiyaçlarını karşılamaya yetecek kadar parası olmasına rağmen, ailenin bütün ihtiyaçlarını karşılamaya yetecek kadar parası bulunmadığından, ailenin bütün ihtiyaçlarını karşılamaya yetecek kadar parası bulunmamaktadır.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0014",
+    "bs1": "Bizler, öyle bir ülkede yaşıyoruz ki, bu ülkenin insanları, bu ülkenin kültürünü, bu ülkenin geleneklerini, bu ülkenin insanlarını, bu ülkenin kültürünü, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu",
+    "batch16": "Bize göre, öfke ve nefret duygusu, bireyin kendine olan güvenini ve güvenini kaybetmesine yol açabilir, bu da kendimizi ve çevremizi olumsuz yönde etkileyebilir ve bu da kendimizi ve çevremizi olumsuz yönde etkileyebilir.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0015",
+    "bs1": "Birçok araştırmacıya göre, öfke kontrolsüzlüğünün en önemli nedenlerinden biri, öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalma",
+    "batch16": "Birçok araştırmacıya göre, öfke kontrolsüzlüğünün en önemli nedenlerinden biri, öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   }
+  ]
+ },
+ "tr-ka_fp32": {
+  "identical": 7,
+  "n": 16,
+  "bs1_pseudo": 11,
+  "batch16_pseudo": 12,
+  "items": [
+   {
+    "item_id": "flores_test_0000",
+    "bs1": "ჟვდა თმამვ ფვრთპთმვჟვფნთ დლსჳთ, კჲთრჲ ოპვეთ ჟა ბთლთ ეთაბვრთუთ, ნჲ ჟვდა ნვ ჟა.",
+    "batch16": "თმამვ ფვრთპთმვჟვფნთ დლსჳთ, კჲთრჲ ჟა ბთლთ ეთაბვრთუთ, ა ჟვდა ნვ ჟა.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0001",
+    "bs1": "ეჲკრჲპ ვჳსე სპ, ოპჲტვჟჲპ ოჲ მვეთუთნა ჲრ ეალჳსჱთ თ ოპვჱთევნრ ნა კლთნთფნარა თ ნასფნა ჟვკუთწ ნა კანაეთ£ჟკარა ეთაბვრთფნა ასჟჲუთ£ა, ოპვესოპვესგა ევკა ოპჲვკრჲრ ჟვსქრვ ვ გჲ ჱაოჲფგარვლნარა ჟრაეთ£ა.",
+    "batch16": "ეჲკრჲპ ვჳსე სპ, ოპჲტვჟჲპ ოჲ მვეთუთნა ჲრ ეალჳსჱთ თ ოპვჱთევნრ ნა კლთნთფნარა თ ნასფნა ჟვკრჲპთწ ნა კანაეთ£ჟკარა ეთაბვრთფნა ჟჲუთ£ა, ოპვესოპვესგა ევკა ოპჲვკრჲრ ჟვსქრვ ვ გჲ ოჲფვრჲფნარა ჟრაეთ£ა.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0002",
+    "bs1": "როგორც სხვა ექსპერტები, ის სკეპტიკურად არის განწყობილი დიაბეტის მკურნალობის მიმართ, აღნიშნავს, რომ ეს აღმოჩენები არ არის დაკავშირებული იმ ადამიანებთან, რომლებსაც უკვე აქვთ დიაბეტი ტიპი 1.",
+    "batch16": "ნწკჲთ ეპსდთ ვკჟოვპრთ, კაკჲ თ რჲი, ჟვ ჟყმნწგაარ ევკა ეთაბვრჲრ მჲზვ ეა ჟვ ლვკსგა, თ ჱაოჲმნთლვ ევკა ჲგთვ ჲრკპთრთწ ნვ ჟა ჟგყპჱანთ ჟჲ ჲნვჱთ, კჲთრჲ გვფვ თმარ ეთაბვრ რთო 1.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0003",
+    "bs1": "2016 წლის ნობელის პრემიის ლაურეატი შვედეთის აკადემიის ლიტერატურის ნობელის კომიტეტის მუდმივმა მდივანმა, სარა დანიუსმა რადიო Sveriges Radio-ს გადაცემაში განაცხადა, რომ კომიტეტმა 2016 წლის ლიტერატურის ნობელის პრემიის მოსაპოვებლად ბობ დილანთან პირდაპირი კონტაქტი ვერ მოახერხა.",
+    "batch16": "2016 წლის ნობელის პრემიის ლაურეატი შვედეთის აკადემიის ლიტერატურის ნობელის კომიტეტის მუდმივმა მდივანმა, სარა დანიუსმა რადიო Sveriges Radio-ს გადაცემაში განაცხადა, რომ კომიტეტს 2016 წლის ლიტერატურის ნობელის პრემიის მოსაპოვებლად ბობ დილანთან პირდაპირი კონტაქტი არ ჰქონია.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0004",
+    "bs1": "ეანთსჟ კაჱა, ფვ ნვ ოპაგთმ ნთღჲ გ რჲჱთ მჲმვნრ. ჲბაეთჳ ჟვ ნა ნაი-ბლთჱკთრვ ჟთ ბთჱნვჟ ოაპრნვპთ თ თჱოპართჳ თმვლთ, ოჲლსფთჳ მნჲდჲ თჟკპვნთ ჲრდჲგჲპთ. ჱა ჟვდა რჲგა ვ ეჲჟრარყფნჲ.",
+    "batch16": "ეანთსჟ კაჱა, ფვ ნვ ოპაგთმ ნთღჲ გ რჲჱთ მჲმვნრ. ჲბაეთჳ ჟვ ნა ნაი-ბლთჱკთრვ ჟთ ბთჱნვჟ ოაპრნვპთ თ თჱოპართჳ თმვლთ, ოჲლსფთჳ მნჲდჲ თჟკპვნთ ჲრდჲგჲპთ. ჱა ჟვდა რჲგა ვ ეჲჟრარყფნჲ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0005",
+    "bs1": "ოპვეთ რჲგა, ეზვიმთ ჟთმთნჲტ, დლაგვნ თჱოჲლჱგარვლ ნა \"პთნდ\", კაჱა, ფვ კჲმოანთწრა ვ ჱაოჲფნალა, კჲდარჲ ჱგყნყრ ნა გპარარა ნვ ჟვ ვ ფსგალ გ მადაჱთნა მს.",
+    "batch16": "ოპვეთ რჲგა, ეზვიმთ ჟთმთნჲტ, დლაგვნ თჱოჲლჱგარვლ ნა \"პთნდ\", კაჱა, ფვ კჲმოანთწრა ვ ჱაოჲფნალა, კჲდარჲ ჱგყნყრ ნა გპარარა ნვ ჟვ ვ ფსგალ გ მადაჱთნა მს.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0006",
+    "bs1": "კაჱა, ფვ თმა ჱგყნფვ ნა გპარარა, კჲვრჲ პაბჲრთ ჟ ბვჱზთფვნ თნრვპნვრ.",
+    "batch16": "კაჱა, ფვ თმა ჱგყნფვ ნა გპარარა, კჲვრჲ პაბჲრთ ჟ ბვჱზთფვნ თნრვპნვრ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0007",
+    "bs1": "Siminoff ამბობს, რომ გაყიდვები გაიზარდა მას შემდეგ, რაც ის მონაწილეობდა Shark Tank ეპიზოდში 2013 წელს, როდესაც ჟიურიმ უარი თქვა პროგრამის დაწყების ფინანსურ მხარდაჭერაზე.",
+    "batch16": "Siminoff ამბობს, რომ გაყიდვები გაიზარდა მას შემდეგ, რაც იგი მონაწილეობდა Shark Tank ეპიზოდში 2013 წელს, როდესაც ჟიურიმ უარი თქვა პროგრამის დაწყების ფინანსურ მხარდაჭერაზე.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0008",
+    "bs1": "2017 წლის სექტემბერში, ჯგუფმა გამოაცხადა, რომ 2017 წლის სექტემბერში გამოვიდოდა ალბომი.",
+    "batch16": "2017 წლის სექტემბერში, ჯგუფმა გამოაცხადა, რომ 2017 წლის სექტემბერში გამოვიდოდა ალბომი.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0009",
+    "bs1": "2002 წელს, კომპანიამ გააფორმა ხელშეკრულება სადაზვერვო კომპანია ADT Corporation-თან.",
+    "batch16": "2002 წელს, კომპანიამ გააფორმა ხელშეკრულება სადაზვერვო კომპანია ADT Corporation-თან.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0010",
+    "bs1": "ეჲპთ თ ეა ვ ეჲკაჱანჲ, ფვ ვეთნ ჲრ ვკჟოვპთმვნრალნთრვ გაკჟთნთ ნამალწგა ჟმყპრნჲჟრრა ჲრ ვბჲლა, ეჲჟვდა ნწმა ნთკაკგჲ ლვკაპჟრგჲ, კჲვრჲ ეა ვ ოპთლთფნჲ ჱა ლვფვნვ ნა ჟყღვჟრგსგაღა თნტვკრთწ.",
+    "batch16": "ეჲპთ თ ეა ვ ეჲკაჱანჲ, ფვ ვეთნ ჲრ ვკჟოვპთმვნრალნთრვ გაკჟთნთ ჟმალწგა ჟმყპრნჲჟრრა ჲრ ვბჲლა, ეჲჟვდა ნწმა ნთკაკგჲ ლვკაპჟრგჲ, კჲვრჲ ეა ვ ოპთლთფნჲ ჱა ლვფვნვ ნა ჟყღვჟრგსგაღა თნტვკრთწ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0011",
+    "bs1": "ჱმაო, ჟმვჟა ჲრ ანრთრვლწ, ნაოყპგჲ ჲბვღაგაქვ, ნჲ ჲტთუთალნთრვ თჱჟლვეგანთწ ოჲკაჱაჳა, ფვ ვ ოჲ-მალკჲ ოჲლვჱვნ ჱა ოპვეოაჱგანვრჲ ნა ჟმყპრრა, ჲრკჲლკჲრჲ ჟვ თჟკაქვ.",
+    "batch16": "ჱმაო, ჟმვჟა ჲრ ანრთრვლწ, ნაოყპგჲ ჲბვღაგაქვ, ნჲ ჲტთუთალნთრვ თჱჟლვეგანთწ ოჲკაჱაჳა, ფვ ვ ოჲ-მალკჲ ოჲლვჱვნ ჱა ოპვეოაჱგანვრჲ ნა ჟმყპრრა, ჲრკჲლკჲრჲ ჟვ თჟკაქვ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0012",
+    "bs1": "ოალმ ვკჟოვპთმვნრყრ თჱოჲლჱგაქვ ჱვმოვპ გ კჲნრპჲლნარა დპსოა, რაკა ფვ სფვნთრვლთრვ გჱვჳა რჲჱთ ოპთმვპ თ ჟპვღნაჳა ეპსდთრვ რპთ ლვფვნთწ ჟ ეანნთრვ ჲრ რჲჱთ ოპთმვპ.",
+    "batch16": "ოალმ ვკჟოვპთმვნრყრ თჱოჲლჱგაქვ ჱვმოვპ გ კჲნრპჲლნარა დპსოა, რაკა ფვ სფვნთრვლთრვ გჱვჳა რჲჱთ ოპჲბლვმ თ ჟპვღნაჳა ეპსდთრვ რპთ ლვფვნთწ ჟ ეანნთრვ ჲრ რჲჱთ ოპჲბლვმ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0013",
+    "bs1": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეყპზა ოთჟმჲრჲ ნა ჲლთმოთიჟკთწ კჲმთრვრ ნა ჟყღთრვ ჟყღჲლთუთ თ ჟყდლაჟნა, ფვ ჲლთმოთიჟკჲრჲ ჟვმვიჟრგჲ რპწბგა ეა ოჲმჲდნვ ჱა ჟყჱეაგანვრჲ ნა ბვჱჲოაჟნა ჟპვეა ჱა გჟთფკთ ნაქთ ატლვრთ.",
+    "batch16": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეყპზა ოთჟმჲრჲ ნა ჲლთმოთიჟკთწ კჲმთრვრ ნა ჟყღთრვ ჟყღჲლთუთ თ ჟყდლაჟნა, ფვ ჲლთმოთიჟკჲრჲ ჟვმვიჟრგჲ რპწბგა ეა ოჲმჲდნვ ჱა ჟყჱეაგანვრჲ ნა ბვჱჲოაჟნა ჟპვეა ჱა გჟთფკთ ნაქთ ატლვრთ.",
+    "identical": true,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0014",
+    "bs1": "ჟყდლაჟნთ ჟმვ ჟ თჱწგლვნთვრჲ ნა სჟჲკ, ფვ გ მწჟრჲ ეა ჟთ ჲრნვმვმ ლთუვნჱთთრვ, მჲზვმ ეა ოპჲეყლზთმ ეა ოპაგთმ პაჱსმნთ ოპჲმვნთ გ ნაქარა თნჟრთრსუთწ, ჱა ეა ჟლსზთმ ოჲ-ეჲბპვ ნა თნრვპვჟთრვ ნა ნაქთრვ ატლვრთ, კლსბჲგვ თ ჟოჲპრთ, გ კჲთრჲ ოპაგწრ.",
+    "batch16": "ჟყდლაჟნთ ჟმვ ჟ თჱწგლვნთვრჲ ნა სჟჲკ, ფვ გ მწჟრჲ ეა ჟთ ჲრნვმვმ ლთუვნჱთწრა, მჲზვმ ეა ოპჲეყლზთმ ეა ოპაგთმ პაჱსმნთ ოპჲმვნთ გ ნაქარა თნჟრთრსუთწ, ჱა ეა ჟლსზთმ ოჲ-ეჲბპვ ნა თნრვპვჟთრვ ნა ნაქთრვ ატლვრთ, კლსბჲგვ თ ჟოჲპრთ, გ კჲთრჲ ოპაგწრ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   },
+   {
+    "item_id": "flores_test_0015",
+    "bs1": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეპზა ნვჱაგთჟთმჲ თჱჟლვეგანვ, კჲვრჲ ღვ პაჱკპთვ კაკჲ ჱლჲსოჲლჱგანვრჲ გ ჟრპანარა, რაკა ჟმვლჲ ჲოთჟანჲ ჲრ ზვპრგთრვ ნა ლაპთ ნაჟაპ, ნვ ბვქვ ჲრკპთრჲ რჲლკჲგა ეყლდჲ გპვმვ თ ღვ ოპთვმვ გჟთფკთ ოპჲმვნთ, კჲთრჲ ჟა ნვჲბჳჲეთმთ თ ოპთლთფნთ.",
+    "batch16": "ამვპთკანჟკარა დთმნაჟრთფნა ტვევპაუთწ ოჲეეპზა ნვჱაგთჟთმჲ თჱჟლვეგანვ, კჲვრჲ ღვ პაჱკპთვ კაკ ჱლჲსოჲლჱგანვრჲ, რჲლკჲგა ჟმვლჲ ჲოთჟანჲ ჲრ ზვპრგთრვ ნა ლაპთ ნაჟაპ, ნვ ბვქვ ჲრკპთრჲ რჲლკჲგა ეყლდჲ გპვმვ თ ღვ ოპთვმვ გჟთფკთ ოპჲმვნთ, კჲთრჲ ჟა ნვჲბჳჲეთმთ თ ოპთლთფნთ.",
+    "identical": false,
+    "bs1_pseudo": true,
+    "batch16_pseudo": true
+   }
+  ]
+ },
+ "ka-tr_fp32": {
+  "identical": 3,
+  "n": 16,
+  "bs1_pseudo": 0,
+  "batch16_pseudo": 0,
+  "items": [
+   {
+    "item_id": "flores_test_0000",
+    "bs1": "\"Şu anda 4 aylık diyabetli farelerimiz var ve artık diyabetleri yok.\" diye ekledi.",
+    "batch16": "\"Şu anda 4 aylık diyabetli farelerimiz var ve artık diyabetleri yok.\" diye ekledi.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0001",
+    "bs1": "Bu arada, yeni kurulan Osmanlı İmparatorluğu'nun başkenti olan İstanbul'da, Osmanlı İmparatorluğu'nun başkenti olan İstanbul'da, yeni kurulan Osmanlı İmparatorluğu'nun başkenti olan İstanbul'da, yeni kurulan Osmanlı İmparatorluğu'nun başkenti olan İstanbul'da, yeni kurulan Osmanlı İmparatorluğu'nun başkenti olan İstanbul'da, yeni kurulan Osmanlı İmparatorluğu'nun başkenti olan İstanbul'da, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu'nda, yeni kurulan Osmanlı İmparatorluğu",
+    "batch16": "Aynı dönemde Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethinden sonra Osmanlı İmparatorluğu'nun başkenti olan İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fethinden sonra İstanbul'un fe",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0002",
+    "bs1": "Diğer bir deyişle, 1'den büyük olan bir sayı, 1'den küçük olan bir sayıya eşit değildir, 1'den büyük olan bir sayı, 1'den küçük olan bir sayıya eşit değildir, 1'den büyük olan bir sayı, 1'den küçük olan bir sayıya eşit değildir.",
+    "batch16": "Birçok bilim adamı gibi, diyabet tedavisi konusunda şüpheci yaklaşım sergiler, bu kişilerin diyabet 1. tipi olanlarla hiçbir ortak noktası bulunmamaktadır.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0003",
+    "bs1": "2016'da, İsveç Akademisi'nin Nobel Edebiyat Ödülü Komitesi'nin daimi sekreteri Sarah Denius, İsveç'in Sveriges Radio radyo programında, 2016'da Nobel Edebiyat Ödülü'nü kazanan Bob Dylan'ın, komitenin doğrudan ilgilenmediği ve bu yüzden çalışmalarını durdurduğunu açıklamıştır.",
+    "batch16": "2016'da, İsveç Akademisi'nin Nobel Edebiyat Ödülü Komitesi'nin daimi sekreteri Sarah Denius, İsveç'in Sveriges Radio radyo programında, 2016 Nobel Edebiyat Ödülü'nün kazanılmasıyla ilgili komitenin Bob Dylan ile doğrudan bağlantısı olmadığını ve bu yüzden de çalışmalarını durdurduklarını açıkladı.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0004",
+    "bs1": "\"Şu anda hiçbir şey yapmıyoruz. Ona e-postalar gönderdim ve en yakın çalışanlarını aradım ve çok dostça cevaplar aldım.",
+    "batch16": "\"Şu anda hiçbir şey yapmıyoruz. Ona e-postalar gönderdim ve en yakın çalışanlarını aradım ve çok dostça cevaplar aldım.",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0005",
+    "bs1": "Bu arada köylülerden bir tanesi, köylülerden birinin kendisini öldürdüğünü öğrenir ve köylülerden birinin kendisini öldürdüğünü öğrenince, köylülerden birinin kendisini öldürdüğünü öğrenir ve köylülerden birinin kendisini öldürdüğünü öğrenince, köylülerden birinin kendisini öldürdüğünü öğrenir.",
+    "batch16": "Bu arada köylülerden bir tanesi, köylülerden birinin kendisini öldürdüğünü öğrenir ve köylülerden birinin kendisini öldürdüğünü anlayınca, köylülerden birinin kendisini öldürdüğünü anladığında, köylülerden birinin kendisini öldürdüğünü anladığında, köylülerden birinin kendisini öldürdüğünü anladığında, köylülerden birinin kendisini öldürdüğünü anlar.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0006",
+    "bs1": "O, Wi-Fi ile bağlantılı bir kapı çağrısı oluşturduğunu söyledi.",
+    "batch16": "O, Wi-Fi'ye bağlı bir kapı çağrısı oluşturduğunu söyledi.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0007",
+    "bs1": "2013 yılından itibaren 2014 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 201",
+    "batch16": "2013 yılından itibaren 2014 yılından itibaren 2014 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 2015 yılından itibaren 201",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0008",
+    "bs1": "2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017 yılı itibarı ile 2017",
+    "batch16": "2017 yılından itibaren Kıbrıs Cumhuriyeti'nin başkenti Lefkoşa'da ikamet etmektedir.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0009",
+    "bs1": "Bu yüzden de ırkçılık, ırk ayrımcılığının bir parçası haline gelmiştir.",
+    "batch16": "Aynı zamanda, ırkçılık karşıtı hareketin öncülerinden biri olarak da kabul edilir.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0010",
+    "bs1": "Eğer bir kişinin kalp krizi geçirmiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçir",
+    "batch16": "Eğer bir kişinin kalp krizi geçirmiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçirmemiş olmasına rağmen, kalp krizi geçir",
+    "identical": true,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0011",
+    "bs1": "Çok az sayıda türü vardır ve bu türün soyu tükenme tehlikesi ile karşı karşıyadır, fakat bu türün soyu tükenme tehlikesi daha düşüktür ve bu türün soyu tükenme tehlikesi daha düşüktür.",
+    "batch16": "Birçok kişi, öfkesini kontrol edemediği için, öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için öfkesini kontrol edemediği için",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0012",
+    "bs1": "Bu arada, köylülerin bir kısmı, köylülerin kendi aralarındaki çekişmeleri çözmek amacıyla bir araya gelerek, köylülerin kendi aralarındaki çekişmeleri çözmek amacıyla bir araya gelerek, köylülerin sorunlarını çözmek amacıyla bir araya gelmişlerdir.",
+    "batch16": "Bu arada, köylülerin bir kısmı, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeleri, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin kendi aralarındaki çekişmeler, köylülerin",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0013",
+    "bs1": "Ailenin en büyük çocuğu olan Ertuğrul, ailenin bütün ihtiyaçlarını karşılamaya çalışırken bir yandan da ailenin bütün ihtiyaçlarını karşılamaya çalışırken bir yandan da ailenin bütün ihtiyaçlarını karşılamaya çalışırken bir yandan da ailenin bütün ihtiyaçlarını karşılamaya çalışır.",
+    "batch16": "Ailenin en büyük çocuğu olan Ertuğrul'un, ailenin bütün ihtiyaçlarını karşılamaya yetecek kadar parası olmasına rağmen, ailenin bütün ihtiyaçlarını karşılamaya yetecek kadar parası bulunmadığından, ailenin bütün ihtiyaçlarını karşılamaya yetecek kadar parası bulunmamaktadır.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0014",
+    "bs1": "Bizler, öyle bir ülkede yaşıyoruz ki, bu ülkenin insanları, bu ülkenin kültürünü, bu ülkenin geleneklerini, bu ülkenin insanlarını, bu ülkenin kültürünü, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu ülkenin insanlarını, bu",
+    "batch16": "Bize göre, öfke ve nefret duygusu, bireyin kendine olan güvenini ve güvenini kaybetmesine yol açabilir, bu da kendimizi ve çevremizi olumsuz yönde etkileyebilir ve bu da kendimizi ve çevremizi olumsuz yönde etkileyebilir.",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   },
+   {
+    "item_id": "flores_test_0015",
+    "bs1": "Birçok bilim adamına göre, bu durum, gezegenin yörüngesi etrafında dönme hızının, yörünge süresinin ve yörüngesel açısal hızının birbirinden bağımsız olarak değiştiğini, bu yüzden de yörüngesel açısal hızın, yörüngesel açısal hızın ve yörüngesel açısal açısal hızın birbirinden bağımsız olarak değiştiğini göstermektedir.",
+    "batch16": "Birçok araştırmacıya göre, öfke kontrolsüzlüğünün en önemli nedenlerinden biri, öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol altına alabilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır. öfke kontrolsüzlüğünün, kişinin öfkesini kontrol edebilme yeteneğinin azalmasıdır",
+    "identical": false,
+    "bs1_pseudo": false,
+    "batch16_pseudo": false
+   }
+  ]
+ },
+ "_note": "MADLAD-400-3B-MT re-run at batch_size=1 (bf16 and fp32) on the first 16 devtest items: pseudo-Georgian and ka->tr hallucinations persist, so they are model behaviour, not a batching/precision artifact. Pseudo flags recomputed locally."
+}
