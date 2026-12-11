@@ -28,7 +28,7 @@ judges:
   - id: "gemma3-27b"
     family: "google-gemma"
     backend: "openai_compat"
-    model: "unsloth/gemma-3-27b-it-bnb-4bit"
+    model: "RedHatAI/gemma-3-27b-it-quantized.w4a16"
     temperature: 0.0
     enabled: true
     role: "core_council"
@@ -48,7 +48,7 @@ judges:
   - id: "mistral-small-24b"
     family: "mistral"
     backend: "openai_compat"
-    model: "unsloth/Mistral-Small-3.2-24B-Instruct-2506-bnb-4bit"
+    model: "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-quantized.w4a16"
     temperature: 0.0
     enabled: true
     role: "core_council"
@@ -56,7 +56,15 @@ judges:
   - id: "gemma3-12b"
     family: "google-gemma"
     backend: "openai_compat"
-    model: "unsloth/gemma-3-12b-it-bnb-4bit"
+    model: "unsloth/gemma-3-12b-it"
+    temperature: 0.0
+    enabled: false
+    role: "core_council"
+
+  - id: "phi4"
+    family: "microsoft-phi"
+    backend: "openai_compat"
+    model: "microsoft/phi-4"
     temperature: 0.0
     enabled: false
     role: "core_council"

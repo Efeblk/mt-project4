@@ -27,15 +27,17 @@ PAIR_CFG = "configs/pair_tr_ka.yaml"
 JUDGE_CFG = "configs/judge_council_runtime.yaml"  # copy of judge_council.yaml with all judges enabled
 DIRECTIONS = ["tr-ka", "ka-tr"]
 
-# (judge_id in judge_council.yaml, HF model id, extra vLLM args, run facts-as-graph with it?)
-QWEN_BIG = ("qwen3-32b", "Qwen/Qwen3-32B-AWQ", ["--quantization", "awq_marlin"], True)
-QWEN_SMALL = ("qwen3-14b", "Qwen/Qwen3-14B-FP8", [], True)  # fits a 24 GB L4
-JUDGES = [
-    QWEN_BIG,
-    ("gemma3-27b", "unsloth/gemma-3-27b-it-bnb-4bit",
-     ["--quantization", "bitsandbytes", "--load-format", "bitsandbytes"], False),
-    ("mistral-small-24b", "unsloth/Mistral-Small-3.2-24B-Instruct-2506-bnb-4bit",
-     ["--quantization", "bitsandbytes", "--load-format", "bitsandbytes"], False),
+# One slot per vendor; each slot lists (judge_id, HF model id, extra vLLM args) candidates tried in order
+# until one serves (vLLM 0.35 dropped bitsandbytes, so 4-bit checkpoints are compressed-tensors w4a16).
+# The model actually served is written into the runtime judge config, so every record names it.
+QWEN_BIG = [("qwen3-32b", "Qwen/Qwen3-32B-AWQ", ["--quantization", "awq_marlin"])]
+QWEN_SMALL = [("qwen3-14b", "Qwen/Qwen3-14B-FP8", [])]  # fits a 24 GB L4
+SLOTS = [  # (vendor, candidates, run facts-as-graph with it?)
+    ("alibaba", QWEN_BIG, True),
+    ("google", [("gemma3-27b", "RedHatAI/gemma-3-27b-it-quantized.w4a16", []),
+                ("gemma3-12b", "unsloth/gemma-3-12b-it", [])], False),
+    ("third-vendor", [("mistral-small-24b", "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-quantized.w4a16", []),
+                      ("phi4", "microsoft/phi-4", [])], False),
 ]
 
 STATUS: dict[str, str] = {}
@@ -73,7 +75,8 @@ def start_vllm(model_id: str, extra_args: list[str]) -> subprocess.Popen:
             tail = Path(log.name).read_text(errors="replace")[-3000:]
             raise RuntimeError(f"vLLM exited early for {model_id} (rc={proc.returncode}):\n{tail}")
         try:
-            if httpx.get("http://127.0.0.1:8000/v1/models", timeout=2.0).status_code == 200:
+            if httpx.get("http://127.0.0.1:8000/v1/models", timeout=2.0,
+                         headers={"Authorization": f"Bearer {os.environ.get('VLLM_API_KEY', 'EMPTY')}"}).status_code == 200:
                 print(f"vLLM READY for {model_id} after ~{attempt * 5}s", flush=True)
                 return proc
         except Exception:
@@ -132,6 +135,21 @@ def run_facts_graph(model_id: str) -> None:
     ])
 
 
+def write_runtime_config(judge_id: str, model_id: str) -> None:
+    import yaml
+
+    cfg = yaml.safe_load((WORK / "configs" / "judge_council.yaml").read_text(encoding="utf-8"))
+    by_id = {j["id"]: j for j in cfg["judges"]}
+    for j in cfg["judges"]:
+        j["enabled"] = True
+    if judge_id not in by_id:
+        cfg["judges"].append({"id": judge_id, "family": judge_id, "backend": "openai_compat", "model": model_id,
+                              "temperature": 0.0, "enabled": True, "role": "core_council"})
+    else:
+        by_id[judge_id]["model"] = model_id
+    (WORK / JUDGE_CFG).write_text(yaml.safe_dump(cfg, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+
 def gpu_mem_gb() -> float:
     out = subprocess.run(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
                          capture_output=True, text=True, check=True).stdout
@@ -152,38 +170,46 @@ def main() -> None:
         sh([sys.executable, "-m", "pip", "install", "-q", "vllm", "bitsandbytes>=0.45.0"])
     sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
 
-    cfg = (WORK / "configs" / "judge_council.yaml").read_text(encoding="utf-8")
-    (WORK / JUDGE_CFG).write_text(cfg.replace("enabled: false", "enabled: true"), encoding="utf-8")
     if gpu_mem_gb() < 40:
-        JUDGES[0] = QWEN_SMALL
-    print("Judges this run:", [j[0] for j in JUDGES], flush=True)
+        SLOTS[0] = ("alibaba", QWEN_SMALL, True)
+    print("Judge slots this run:", [(v, [c[0] for c in cands]) for v, cands, _ in SLOTS], flush=True)
 
     os.environ["VLLM_BASE_URL"] = "http://127.0.0.1:8000/v1"
     os.environ["VLLM_API_KEY"] = "EMPTY"
     os.environ.update(USE_TF="0", TRANSFORMERS_NO_TF="1", USE_TORCH="1")  # protobuf/TF clash on Colab
     os.environ["MTBENCH_JUDGE_CONCURRENCY"] = "32"  # rounds are stateless requests; vLLM batches them
 
-    for judge_id, model_id, extra, with_graph in JUDGES:
-        STATUS[judge_id] = "running"
-        proc = None
-        try:
-            proc = start_vllm(model_id, extra)
-            run_judge(judge_id, model_id)
-            STATUS[judge_id] = "ok"
-            if with_graph:
-                try:
-                    run_facts_graph(model_id)
-                    STATUS["facts_graph"] = f"ok ({model_id})"
-                except Exception as exc:  # noqa: BLE001
-                    traceback.print_exc()
-                    STATUS["facts_graph"] = f"FAILED: {exc!r}"[:500]
-        except Exception as exc:  # noqa: BLE001
-            traceback.print_exc()
-            STATUS[judge_id] = f"FAILED: {exc!r}"[:500]
-        finally:
-            if proc is not None:
+    for vendor, candidates, with_graph in SLOTS:
+        for judge_id, model_id, extra in candidates:
+            STATUS[judge_id] = f"running ({model_id})"
+            proc = None
+            try:
+                proc = start_vllm(model_id, extra)
+            except Exception as exc:  # noqa: BLE001
+                traceback.print_exc()
+                STATUS[judge_id] = f"FAILED to serve {model_id}: {exc!r}"[:500]
+                if proc is not None:
+                    stop_vllm(proc)
+                pack()
+                continue  # try the slot's next candidate
+            try:
+                write_runtime_config(judge_id, model_id)
+                run_judge(judge_id, model_id)
+                STATUS[judge_id] = f"ok ({model_id})"
+                if with_graph:
+                    try:
+                        run_facts_graph(model_id)
+                        STATUS["facts_graph"] = f"ok ({model_id})"
+                    except Exception as exc:  # noqa: BLE001
+                        traceback.print_exc()
+                        STATUS["facts_graph"] = f"FAILED: {exc!r}"[:500]
+            except Exception as exc:  # noqa: BLE001
+                traceback.print_exc()
+                STATUS[judge_id] = f"FAILED judging with {model_id}: {exc!r}"[:500]
+            finally:
                 stop_vllm(proc)
-            pack()
+                pack()
+            break  # this vendor slot is done
 
     print("A100 JUDGES COMPLETE:", STATUS, flush=True)
 
