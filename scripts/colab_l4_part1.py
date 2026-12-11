@@ -12,6 +12,15 @@ TS = "20261211"
 PAIR_CFG = "configs/pair_tr_ka.yaml"
 
 
+def pack() -> None:
+    out_tar = Path("/content/l4_part1_results.tar.gz")
+    with tarfile.open(out_tar, "w:gz") as tf:
+        for p in sorted((WORK / "runs").iterdir()):
+            if "nllb3.3b" in p.name or "madlad3b" in p.name:
+                tf.add(p, arcname=f"runs/{p.name}")
+    print("PACKED", out_tar, f"{out_tar.stat().st_size / 1e6:.2f} MB", flush=True)
+
+
 def sh(cmd: list[str], cwd: Path = WORK) -> None:
     print(f"\n>>> RUN: {' '.join(cmd)}", flush=True)
     subprocess.run(cmd, cwd=str(cwd), check=True)
@@ -129,6 +138,8 @@ def main() -> None:
             ]
         )
 
+    pack()
+
     # 2. T5 Target-Tag Architecture Check: google/madlad400-3b-mt
     for direction in ["tr-ka", "ka-tr"]:
         inp = f"data/processed/flores_test_{direction}.jsonl"
@@ -215,4 +226,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        pack()

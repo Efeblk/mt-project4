@@ -24,12 +24,14 @@ BUNDLE = Path("/content/mtbench_bundle.tar.gz")
 OUT_TAR = Path("/content/judges_results.tar.gz")
 TS = "20261211"
 PAIR_CFG = "configs/pair_tr_ka.yaml"
-JUDGE_CFG = "configs/judge_council.yaml"
+JUDGE_CFG = "configs/judge_council_runtime.yaml"  # copy of judge_council.yaml with all judges enabled
 DIRECTIONS = ["tr-ka", "ka-tr"]
 
 # (judge_id in judge_council.yaml, HF model id, extra vLLM args, run facts-as-graph with it?)
+QWEN_BIG = ("qwen3-32b", "Qwen/Qwen3-32B-AWQ", ["--quantization", "awq_marlin"], True)
+QWEN_SMALL = ("qwen3-14b", "Qwen/Qwen3-14B-FP8", [], True)  # fits a 24 GB L4
 JUDGES = [
-    ("qwen3-32b", "Qwen/Qwen3-32B-AWQ", ["--quantization", "awq_marlin"], True),
+    QWEN_BIG,
     ("gemma3-27b", "unsloth/gemma-3-27b-it-bnb-4bit",
      ["--quantization", "bitsandbytes", "--load-format", "bitsandbytes"], False),
     ("mistral-small-24b", "unsloth/Mistral-Small-3.2-24B-Instruct-2506-bnb-4bit",
@@ -129,16 +131,31 @@ def run_facts_graph(model_id: str) -> None:
     ])
 
 
+def gpu_mem_gb() -> float:
+    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.total", "--format=csv,noheader,nounits"],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip().splitlines()[0]) / 1024
+
+
 def main() -> None:
     if not (WORK / "configs" / "pair_tr_ka.yaml").exists():
         WORK.mkdir(parents=True, exist_ok=True)
         with tarfile.open(BUNDLE, "r:gz") as tf:
             tf.extractall(WORK)
-        sh([sys.executable, "-m", "pip", "install", "-q", "vllm", "bitsandbytes>=0.45.0",
-            "sacrebleu>=2.4.3", "pydantic>=2.9.0", "pyyaml>=6.0.2", "regex>=2024.9.11",
-            "httpx>=0.27.0", "scikit-learn>=1.5.0"])
+        sh([sys.executable, "-m", "pip", "install", "-q", "sacrebleu>=2.4.3", "pydantic>=2.9.0",
+            "pyyaml>=6.0.2", "regex>=2024.9.11", "httpx>=0.27.0", "scikit-learn>=1.5.0"])
         sh([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "-e", "."])
+    try:
+        import vllm  # noqa: F401
+    except ImportError:
+        sh([sys.executable, "-m", "pip", "install", "-q", "vllm", "bitsandbytes>=0.45.0"])
     sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
+
+    cfg = (WORK / "configs" / "judge_council.yaml").read_text(encoding="utf-8")
+    (WORK / JUDGE_CFG).write_text(cfg.replace("enabled: false", "enabled: true"), encoding="utf-8")
+    if gpu_mem_gb() < 40:
+        JUDGES[0] = QWEN_SMALL
+    print("Judges this run:", [j[0] for j in JUDGES], flush=True)
 
     os.environ["VLLM_BASE_URL"] = "http://127.0.0.1:8000/v1"
     os.environ["VLLM_API_KEY"] = "EMPTY"

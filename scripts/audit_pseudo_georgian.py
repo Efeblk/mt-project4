@@ -1,0 +1,58 @@
+"""Slide-18 style output-language audit that a Unicode-script check misses.
+
+NLLB's eng_Latn -> kat_Geor step sometimes emits Cyrillic (Bulgarian/Russian-like) text
+rendered in Georgian letters, e.g. "მჲლწ ეა ჟვ" ~ "моля да се". Every character is in the
+Georgian Unicode block, so a script-ratio audit passes it. The tell is the archaic letters
+ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1-U+10F6), which modern Georgian (and every FLORES reference) never uses.
+Note: ჰ (U+10F0) is a modern letter and is NOT flagged.
+
+Usage: uv run python scripts/audit_pseudo_georgian.py [--out runs/audit_pseudo_georgian_<date>.json]
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+from pathlib import Path
+
+ARCHAIC = set("ჱჲჳჴჵჶ")
+
+
+def is_pseudo_georgian(text: str) -> bool:
+    return any(c in ARCHAIC for c in text)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--glob", default="runs/*tr-ka*/predictions.jsonl")
+    ap.add_argument("--out", default="runs/audit_pseudo_georgian_20261211.json")
+    args = ap.parse_args()
+
+    report: dict[str, dict] = {}
+    for f in sorted(glob.glob(args.glob)):
+        if Path(f).parent.name.startswith("_"):
+            continue
+        rows = [json.loads(line) for line in open(f, encoding="utf-8")]
+        bad = [r for r in rows if is_pseudo_georgian(r["hypothesis"])]
+        report[Path(f).parent.name] = {
+            "n": len(rows),
+            "pseudo_georgian_count": len(bad),
+            "rate": len(bad) / len(rows) if rows else 0.0,
+            "references_flagged": sum(is_pseudo_georgian(r.get("reference") or "") for r in rows),
+            "examples": [
+                {
+                    "item_id": r["item_id"],
+                    "source": r["source"],
+                    "pivot_english": r.get("pivot_english"),
+                    "hypothesis": r["hypothesis"],
+                }
+                for r in bad
+            ],
+        }
+        print(f"{Path(f).parent.name:50s} {len(bad):4d}/{len(rows)}")
+    Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("wrote", args.out)
+
+
+if __name__ == "__main__":
+    main()

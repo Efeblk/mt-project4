@@ -1,0 +1,136 @@
+{
+  "nllb600m-direct_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "examples": []
+  },
+  "nllb600m-farabi-lora_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "examples": []
+  },
+  "nllb600m-pivot_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 7,
+    "rate": 0.00691699604743083,
+    "references_flagged": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0006",
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "pivot_english": "He said he made a doorbell that worked with WiFi.",
+        "hypothesis": "კაჱა, ფვ ნაოპაგთ ჟჲბჲნკა, კჲი ოპვრთგა ჟ Wi-Fi-ს."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "pivot_english": "He's directed the police to the black Oldsmobile Intrigue brand car 150 meters ahead.",
+        "hypothesis": "რჲი ოპაგთ პჲლთჱა ნა ოლდჟმჲბლთ-ნტპთგრა კჲლაგარა 150 მეტრ წინ."
+      },
+      {
+        "item_id": "flores_test_0178",
+        "source": "Springboks için, 5 maçlık bir mağlubiyet serisi sona erdi.",
+        "pivot_english": "For the Springboks, a five-game losing streak is over.",
+        "hypothesis": "ჱა სპრინგბჲკნთრვ, ოჲჟლვეა ოჲჟლვეა ოჲჟლვეა ჱა ოჲჟლვეა."
+      },
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you're aware, but most of the products from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ეა ჱნავქ ლთ, ნჲ ოჲბლვმა ნაოპაგთლწკა ჲრ ჟვრალამჲრკა ჟვ გყპნა ნა ჲეთრკა."
+      },
+      {
+        "item_id": "flores_test_0262",
+        "source": "Bu bana mantıklı gelmedi. Kesinlikle adil olmadığını düşünüyorum.",
+        "pivot_english": "That doesn't make sense to me, and I don't think it's fair at all.",
+        "hypothesis": "რჲგა ნვ ჱნობს რპწბგა ეა დჲ ოპაგთმ."
+      },
+      {
+        "item_id": "flores_test_0653",
+        "source": "Kabuk daha ince olduğundan yan tarafta daha çok maria olabilir. Lav için yer yüzüne çıkmak daha kolaydı.",
+        "pivot_english": "Because the shell is thinner, there might be more maria on the side, so it's easier to get to the ground for lav.",
+        "hypothesis": "ჱაღჲრჲ ქარხანა ვ ოჲჟლვეა, მჲზვ ეა თმა ოჲგვფვ მარია ნა ჟრავა, რპწბგა ეა ჟვ პვკამ ნა ლვვ."
+      },
+      {
+        "item_id": "flores_test_0755",
+        "source": "FIC West mağazasının karşısındaki Stanley'de bulunan adaların tek bankasında döviz bozdura bilirsiniz.",
+        "pivot_english": "You know, the only bank on the islands in Stanley, across from the FIC West store, is a currency swap.",
+        "hypothesis": "ჱნავქ, ოპვრთნარა ბანკარა ნა კუნთალთ სთანლთ, ოპვრთნარა ნა ფსკ ვჟრთნარა, ვ სვჟრთნარა."
+      }
+    ]
+  },
+  "subtitle_nllb600m-direct_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "examples": []
+  },
+  "subtitle_nllb600m-farabi-lora_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "examples": []
+  },
+  "subtitle_nllb600m-pivot_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 8,
+    "rate": 0.5,
+    "references_flagged": 0,
+    "examples": [
+      {
+        "item_id": "sub_tr_01",
+        "source": "Gece yarısı kapıyı çalan kişi, yıllardır aradığımız kardeşim değildi — babamdı.",
+        "pivot_english": "The one who knocked on the door in the middle of the night wasn't my brother we'd been looking for for years. It was my father.",
+        "hypothesis": "რჲი, კჲი ბყევ ნა ბაღა ნა შუა ღამე, ნვ ბვქვ მჲთრვ ძმა, კჲთრჲ დჲეთნთ დჲეთნთ დჲეთნთ დჲეთნთ დჲეთნთ დჲეთნვმ."
+      },
+      {
+        "item_id": "sub_tr_05",
+        "source": "Sayın müdürüm, siz bu sözleşmeyi imzalamadan toplantıyı bitiremeyiz.",
+        "pivot_english": "Principal, we can't close the meeting without you signing this contract.",
+        "hypothesis": "ნვ მჲდავ ეა ჟოპვმ ჟრგჲრა ეა ნვ ჟრთმვქ ჟგჲ£ჲრ გპვმვ."
+      },
+      {
+        "item_id": "sub_tr_07",
+        "source": "Lütfen siz oturun, ben doktoru hemen çağırıp geleyim.",
+        "pivot_english": "Please sit down, I'll call the doctor right away.",
+        "hypothesis": "მჲლწ ეა ჟვ ჟლვექ, ოპვე ეა ჟვ ზვამ ეჲკრჲრ."
+      },
+      {
+        "item_id": "sub_tr_08",
+        "source": "O bugün hastaneden erken çıktı ve kimseye haber vermeden Batum'a doğru yola koyuldu.",
+        "pivot_english": "He got out of the hospital early today and headed for Batum without telling anyone.",
+        "hypothesis": "რჲი თჱდლვზეა ჲე ჲბჲბვნარა ჟრანთ ჟრანთ და გყპნა ნა ბათუმ ეჲ ნვკჲ£ ნაოპაგთ."
+      },
+      {
+        "item_id": "sub_tr_09",
+        "source": "Avukatımız duruşmadan sonra onunla yalnız görüşmek istediğini söyledi.",
+        "pivot_english": "Our lawyer said he wanted to see her alone after the trial.",
+        "hypothesis": "ჲვკაჲრჲ მთ დჲგჲპთ, ფვ თჟკა ეა დჲ გთეთქა ჲეალთ ჲე ჟრგჲრა."
+      },
+      {
+        "item_id": "sub_tr_13",
+        "source": "O içer.",
+        "pivot_english": "He drinks.",
+        "hypothesis": "რჲი სვამ."
+      },
+      {
+        "item_id": "sub_tr_14",
+        "source": "Mührü incelediler.",
+        "pivot_english": "They examined the seal.",
+        "hypothesis": "ჲჟჟჟრთვნ ჟჲპარა."
+      },
+      {
+        "item_id": "sub_tr_16",
+        "source": "On yıl boyunca aradığımız kayıp el yazması uzak bir arşivde değil, tam arkamızdaki kilitli dolaptaymış.",
+        "pivot_english": "The missing manuscript we've been looking for for ten years wasn't in a remote archive, it was in a locked closet right behind us.",
+        "hypothesis": "ჟრანჟკპტარა, კჲწრჲ დჲეთნთ დჲეთნთ ვ ეძივვმ, ნვ ბვქვ ფსკვნარაჲ ჟრანჟკპტარა, არამედ ჟრანჟკპტარაჲ ჟრანჟკპტარაჲ, კჲწრჲ ჟრანჟკპტარაჲ."
+      }
+    ]
+  }
+}
