@@ -50,7 +50,7 @@ judges:
     backend: "openai_compat"
     model: "RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-quantized.w4a16"
     temperature: 0.0
-    enabled: true
+    enabled: false
     role: "core_council"
 
   - id: "gemma3-12b"
@@ -66,7 +66,7 @@ judges:
     backend: "openai_compat"
     model: "microsoft/phi-4"
     temperature: 0.0
-    enabled: false
+    enabled: true
     role: "core_council"
 
   - id: "jev-1.14"
@@ -74,5 +74,5 @@ judges:
     backend: "jev"
     model: "jev-1.14.0"
     confidence_abstention_threshold: 0.70 # tuned on dev, frozen before test
-    enabled: true
+    enabled: false
     role: "specialized_judge"

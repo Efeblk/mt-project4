@@ -1,0 +1,5 @@
+qwen3-32b: ok (Qwen/Qwen3-32B-AWQ)
+facts_graph: ok (Qwen/Qwen3-32B-AWQ)
+gemma3-27b: ok (RedHatAI/gemma-3-27b-it-quantized.w4a16)
+mistral-small-24b: FAILED to serve RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-quantized.w4a16: RuntimeError('vLLM exited early for RedHatAI/Mistral-Small-3.2-24B-Instruct-2506-quantized.w4a16 (rc=1):\nconfig=client_config,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ) as engine_client:\n    ^\n  File "/usr/lib/python3.13/contextlib.py", line 214, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File "/usr/local/lib/python3.13/dist-packages/vllm/entrypoints/launchers/api_server/
+phi4: ok (microsoft/phi-4)

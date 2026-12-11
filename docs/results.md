@@ -53,3 +53,41 @@ Counted by archaic letters ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1–U+10F6), which no F
 | nllb600m_farabi_vs_pivot | ka-tr | 0.7932 [0.7851, 0.8012] | 0.7980 [0.7902, 0.8058] | -0.0048 [-0.0089, -0.0008] * |
 | nllb600m_farabi_vs_pivot | tr-ka | 0.7971 [0.7884, 0.8054] | 0.8031 [0.7948, 0.8112] | -0.0059 [-0.0122, +0.0004] |
 
+## 5. LLM judge panel: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot
+
+200 shared FLORES devtest items per direction. Each round is a fresh, stateless request. A judge's vote counts only if it picks the same system before and after the A/B swap and the reference round shows no material conflict; otherwise the item goes to `review`. Panel = strict majority.
+
+| Direction | Judge | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure |
+|---|---|---|---|---|---|
+| tr-ka | qwen3-32b | 0.187 | 0.53 | 0.67 | 47 / 52 / 4 / 97 / 0 |
+| tr-ka | gemma3-27b | 0.093 | 0.54 | 0.69 | 46 / 55 / 2 / 97 / 0 |
+| tr-ka | phi4 | 0.050 | 0.43 | 0.75 | 22 / 25 / 3 / 99 / 51 |
+| ka-tr | qwen3-32b | -0.106 | 0.41 | 0.77 | 36 / 41 / 3 / 120 / 0 |
+| ka-tr | gemma3-27b | 0.080 | 0.54 | 0.70 | 45 / 58 / 1 / 96 / 0 |
+| ka-tr | phi4 | 0.188 | 0.53 | 0.55 | 27 / 31 / 3 / 114 / 25 |
+
+Pairwise Cohen's κ between judges (final votes):
+
+| Direction | Pair | κ | Agreement | n |
+|---|---|---|---|---|
+| tr-ka | qwen3-32b vs gemma3-27b | 0.343 | 0.58 | 200 |
+| tr-ka | qwen3-32b vs phi4 | 0.112 | 0.46 | 149 |
+| tr-ka | gemma3-27b vs phi4 | 0.149 | 0.49 | 149 |
+| ka-tr | qwen3-32b vs gemma3-27b | 0.281 | 0.56 | 200 |
+| ka-tr | qwen3-32b vs phi4 | 0.117 | 0.51 | 175 |
+| ka-tr | gemma3-27b vs phi4 | 0.190 | 0.51 | 175 |
+
+Panel verdict rates (95% clustered bootstrap CIs):
+
+| Direction | Direct | Pivot | Tie | Review | Net direct − pivot |
+|---|---|---|---|---|---|
+| tr-ka | 0.155 [0.108, 0.207] | 0.185 [0.131, 0.243] | 0.005 [0.000, 0.016] | 0.655 [0.589, 0.719] | -0.030 [-0.112, 0.052] |
+| ka-tr | 0.160 [0.112, 0.212] | 0.185 [0.132, 0.239] | 0.005 [0.000, 0.015] | 0.650 [0.586, 0.712] | -0.025 [-0.106, 0.056] |
+
+## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)
+
+| Direction | Graph BLEU | Plain BLEU | Δ BLEU | Graph chrF++ | Plain chrF++ | Δ chrF++ |
+|---|---|---|---|---|---|---|
+| tr-ka | 17.60 [14.17, 21.08] | 16.88 [12.82, 20.71] | +0.72 [-1.39, +3.26] | 35.53 [32.29, 38.61] | 35.00 [32.33, 37.97] | +0.53 [-1.06, +2.04] |
+| ka-tr | 17.17 [12.72, 21.97] | 19.66 [15.13, 24.45] | -2.49 [-3.73, -0.92] * | 38.28 [35.22, 42.01] | 40.66 [37.31, 44.77] | -2.38 [-3.50, -1.36] * |
+

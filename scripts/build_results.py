@@ -96,6 +96,47 @@ def main() -> None:
                 L.append(f"| {name[:-6]} | {d} | see `{f}` | | |")
         L.append("")
 
+
+    jl = [(d, load(RUNS / f"judge_council_{d}_test_20261211" / "council_summary.json")) for d in DIRS]
+    if all(x for _, x in jl):
+        L += ["## 5. LLM judge panel: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot", "",
+              "200 shared FLORES devtest items per direction. Each round is a fresh, stateless request. A judge's vote counts "
+              "only if it picks the same system before and after the A/B swap and the reference round shows no material "
+              "conflict; otherwise the item goes to `review`. Panel = strict majority.", "",
+              "| Direction | Judge | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure |",
+              "|---|---|---|---|---|---|"]
+        for d, s in jl:
+            for j, v in s["per_judge"].items():
+                sk, pb, fv = v["swap_consistency_kappa"], v["position_bias"], v["final_vote_counts"]
+                L.append(f"| {d} | {j} | {sk['kappa']:.3f} | {sk['raw_agreement']:.2f} | {pb['picked_A_rate']:.2f} | "
+                         f"{fv.get('direct', 0)} / {fv.get('pivot', 0)} / {fv.get('tie', 0)} / {fv.get('review', 0)} / {fv.get('null', 0)} |")
+        L += ["", "Pairwise Cohen's κ between judges (final votes):", "", "| Direction | Pair | κ | Agreement | n |", "|---|---|---|---|---|"]
+        for d, s in jl:
+            for k, v in s["pairwise_judge_kappa"].items():
+                if v.get("kappa") is not None:
+                    L.append(f"| {d} | {k.replace('__vs__', ' vs ')} | {v['kappa']:.3f} | {v['raw_agreement']:.2f} | {v['n_scored']} |")
+        L += ["", "Panel verdict rates (95% clustered bootstrap CIs):", "", "| Direction | Direct | Pivot | Tie | Review | Net direct − pivot |", "|---|---|---|---|---|---|"]
+        for d, s in jl:
+            r, n = s["council_bootstrap"]["rates"], s["council_bootstrap"]["net_direct_minus_pivot"]
+            f = lambda x: f"{x['point']:.3f} [{x['ci_low']:.3f}, {x['ci_high']:.3f}]"
+            L.append(f"| {d} | {f(r['direct'])} | {f(r['pivot'])} | {f(r['tie'])} | {f(r['review'])} | {f(n)} |")
+        hc = [(d, s.get("human_calibration")) for d, s in jl]
+        if any(h for _, h in hc):
+            L += ["", "Human calibration (reviewer vs. judge, source decision):", ""]
+            for d, h in hc:
+                if h:
+                    L.append(f"- {d}: n = {h['n_shared']}, panel vs. human κ = {h['council_vs_human_source'].get('kappa')}")
+        L.append("")
+
+    fg = [(d, load(RUNS / f"score_facts_graph_vs_plain_{d}_test_20261211.json")) for d in DIRS]
+    if all(x for _, x in fg):
+        L += ["## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)", "",
+              "| Direction | Graph BLEU | Plain BLEU | Δ BLEU | Graph chrF++ | Plain chrF++ | Δ chrF++ |", "|---|---|---|---|---|---|---|"]
+        for d, s in fg:
+            b, c = s["paired_bootstrap_bleu"], s["paired_bootstrap_chrf_pp"]
+            L.append(f"| {d} | {ci(b['system_a'])} | {ci(b['system_b'])} | {delta(b)} | {ci(c['system_a'])} | {ci(c['system_b'])} | {delta(c)} |")
+        L.append("")
+
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote", OUT)
 

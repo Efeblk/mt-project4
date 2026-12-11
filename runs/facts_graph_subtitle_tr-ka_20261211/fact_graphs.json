@@ -1,0 +1,853 @@
+[
+  {
+    "item_id": "sub_tr_01",
+    "source": "Gece yarısı kapıyı çalan kişi, yıllardır aradığımız kardeşim değildi — babamdı.",
+    "reference": "",
+    "graph": {
+      "raw_parse_error": "```json\n{\n  \"entities\": [\n    {\"id\": \"E1\", \"text\": \"Gece yarısı kapıyı çalan kişi\", \"type\": \"person\"},\n    {\"id\": \"E2\", \"text\": \"kardeşim\", \"type\": \"person\"},\n    {\"id\": \"E3\", \"text\": \"babamdı\", \"type\": \"person\"},\n    {\"id\": \"E4\", \"text\": \"yıllardır\", \"type\": \"time\"},\n    {\"id\": \"E5\", \"text\": \"kapı\", \"type\": \"object\"},\n    {\"id\": \"E6\", \"text\": \"gece yarısı\", \"type\": \"time\"}\n  ],\n  \"relations\": [\n    {\"subject\": \"E1\", \"predicate\": \"çalmak\", \"object\": \"E5\", \"tense_or_evidentiality\": \"past\"},\n    {\"subject\": \"E1\", \"predicate\": \"olmak\", \"object\": \"E3\", \"tense_or_evidentiality\": \"past\"},\n    {\"subject\": \"E1\", \"predicate\": \"olmak\", \"object\": \"E2\", \"tense_or_evidentiality\": \"past\"},\n    {\"subject\": \"E2\", \"predicate\": \"aramak\", \"object\": \"E1\", \"tense_or_evidentiality\": \"past\"},\n    {\"subject\": \"E2\", \"predicate\": \"olmak\", \"object\": \"E1\", \"tense_or_evidentiality\": \"past\"},\n    {\"subject\": \"E4\", \"predicate\": \"aramak\", \"object\": \"E2\", \"tense_or_evidentiality\": \"past\"}\n  ],\n  \"properties\": [\n    {\"entity\": \"E1\", \"attribute\": \"zaman\", \"value\": \"E6\"},\n    {\"entity\": \"E2\", \"attribute\": \"ilişki\", \"value\": \"kardeş\"},\n    {\"entity\": \"E3\", \"attribute\": \"ilişki\", \"value\": \"baba\"},\n    {\"entity\": \"E4\", \"attribute\": \"süre\", \"value\": \"yıllar\"}\n  ],\n  \"pragmatics\": {\n    \"formality_tv\": \"neutral\",\n    \"pronoun_gender_specified\": false,\n    \"ambiguity_notes\": \"Cümlenin anlamsal sürprizi"
+    },
+    "graph_translation": "ღამე შუა კაცი, რომელმაც დაარტყა კარი, რომელიც წელზე მეტი დრო ჩემი ძმა იყო, მაგრამ ის ჩემი ბაბა იყო.",
+    "plain_translation": "ღამეს შუა კაცი, რომელმაც დარბაზი დაიქირა, არ იყო ძმა, რომელიც წელზე მეტი ვეძებდით — ის ჩემი მამა იყო."
+  },
+  {
+    "item_id": "sub_tr_02",
+    "source": "Masanın altındaki zarfı saklayan kişinin adını sonunda öğrendim: Leyla.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "zarf",
+          "type": "object"
+        },
+        {
+          "id": "E2",
+          "text": "masa",
+          "type": "object"
+        },
+        {
+          "id": "E3",
+          "text": "saklayan kişi",
+          "type": "person"
+        },
+        {
+          "id": "E4",
+          "text": "Leyla",
+          "type": "person"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E3",
+          "predicate": "saklamak",
+          "object": "E1",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E3",
+          "predicate": "olmak",
+          "object": "E4",
+          "tense_or_evidentiality": "present"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E1",
+          "attribute": "konum",
+          "value": "masanın altında"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "Cümlenin anlami net, tekil bir kişi ve nesne ile ilgili."
+      }
+    },
+    "graph_translation": "ბოლოს ვისაც მასალის ქვეშ ფოსტალი დამამალა მისი სახელი ვიცი: ლეილა.",
+    "plain_translation": "ბოლოდ ვისწავლე იმ პირის სახელი, რომელმაც ფორმა მასალას ქვეშ დამარხა: ლეილა."
+  },
+  {
+    "item_id": "sub_tr_03",
+    "source": "Bütün şehri elektriğe boğan arıza fırtınadan değil, içeriden birinin sabotajından çıkmış.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Bütün şehir",
+          "type": "place"
+        },
+        {
+          "id": "E2",
+          "text": "elektrik",
+          "type": "object"
+        },
+        {
+          "id": "E3",
+          "text": "arıza",
+          "type": "object"
+        },
+        {
+          "id": "E4",
+          "text": "fırtına",
+          "type": "object"
+        },
+        {
+          "id": "E5",
+          "text": "içeriden biri",
+          "type": "person"
+        },
+        {
+          "id": "E6",
+          "text": "sabotaj",
+          "type": "object"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E3",
+          "predicate": "boğmak",
+          "object": "E1",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E3",
+          "predicate": "olmak",
+          "object": "E6",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E3",
+          "predicate": "değil",
+          "object": "E4",
+          "tense_or_evidentiality": "none"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E3",
+          "attribute": "neden",
+          "value": "E6"
+        },
+        {
+          "entity": "E3",
+          "attribute": "yok",
+          "value": "E4"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "The phrase 'içeriden birinin sabotajı' is ambiguous in terms of the exact identity of the saboteur."
+      }
+    },
+    "graph_translation": "ქალაქის მთლიანად ელექტრო დამაბნის არა ქარის გამო, არამედ შიდა რაღაც პირის საბოტაჟის გამო მოხდა.",
+    "plain_translation": "ქალაქის მთელი ელექტრო ქსელის განხილვა ქარიშხის გამო არ მოხდა, არამედ შიდა რასამ საბოტაჟის გამო."
+  },
+  {
+    "item_id": "sub_tr_04",
+    "source": "Doktor raporu eline aldığında yüzü bembeyaz kesildi; hasta aslında hiç zehirlenmemişti.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Doktor",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "rapor",
+          "type": "object"
+        },
+        {
+          "id": "E3",
+          "text": "hasta",
+          "type": "person"
+        },
+        {
+          "id": "E4",
+          "text": "zehirlenme",
+          "type": "concept"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "aldı",
+          "object": "E2",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "kesildi",
+          "object": "yüzü",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E3",
+          "predicate": "zehirlenmemişti",
+          "object": "E4",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E2",
+          "attribute": "durum",
+          "value": "elinde"
+        },
+        {
+          "entity": "E1",
+          "attribute": "yüz rengi",
+          "value": "bembeyaz"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "No ambiguity in entity references."
+      }
+    },
+    "graph_translation": "რამდენიმე დრო გავიდა და დოქტორმა რაპორტი ხელში მიიღო, როცა მისი სახე სრულიად თეთრად გახდა; პაციენტი ნამდვილად არ იყო გამოწვეული.",
+    "plain_translation": "როცა მკვლევარმა დაკავშირდა და დაინტერესდა პაციენტის მიმართ, მისი სამკურნალო ანგარიში სრულიად სასიამოვნო იყო; პაციენტი ნამდვილად არ იყო გამოწვეული."
+  },
+  {
+    "item_id": "sub_tr_05",
+    "source": "Sayın müdürüm, siz bu sözleşmeyi imzalamadan toplantıyı bitiremeyiz.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Sayın müdürüm",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "bu sözleşmeyi",
+          "type": "object"
+        },
+        {
+          "id": "E3",
+          "text": "toplantıyı",
+          "type": "object"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "imzalamak",
+          "object": "E2",
+          "tense_or_evidentiality": "present"
+        },
+        {
+          "subject": "E1",
+          "predicate": "bitirmek",
+          "object": "E3",
+          "tense_or_evidentiality": "future"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E1",
+          "attribute": "title",
+          "value": "Sayın müdürüm"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "formal",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "No ambiguity in entity references."
+      }
+    },
+    "graph_translation": "მის უფროს მართველთან ერთად, თქვენ ამ შეთანხმების ხელმოწერას არ გააკეთებდეთ და შეხვდა დასრულდებოდა.",
+    "plain_translation": "მადლობით, ბოსი, ვერ დავასრულებთ შეხვედრას, თუ თქვენ არ დაიხარიბებთ ეს შეთანხმება."
+  },
+  {
+    "item_id": "sub_tr_06",
+    "source": "Sana dün de söyledim, anahtarı masanın üstüne bırakmadan çıkma.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "sen",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "anahtar",
+          "type": "object"
+        },
+        {
+          "id": "E3",
+          "text": "masa",
+          "type": "object"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "çıkma",
+          "object": null,
+          "tense_or_evidentiality": "imperative"
+        },
+        {
+          "subject": "E1",
+          "predicate": "söyledim",
+          "object": null,
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E2",
+          "predicate": "bırakmadan",
+          "object": null,
+          "tense_or_evidentiality": "imperative"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E2",
+          "attribute": "location",
+          "value": "E3"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "informal",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "No significant ambiguity. The imperative is directed at the listener ('sen'), and the instruction is clear."
+      }
+    },
+    "graph_translation": "დამთხვევით გაიხარი, გადა მართვას სადაც კიდევ არ დატოვე ბრუნვას.",
+    "plain_translation": "გარედ არ განადგურო, რომ გასასვლელად გადარჩენილი იყოს სადგურის ზედაპირზე."
+  },
+  {
+    "item_id": "sub_tr_07",
+    "source": "Lütfen siz oturun, ben doktoru hemen çağırıp geleyim.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "siz",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "ben",
+          "type": "person"
+        },
+        {
+          "id": "E3",
+          "text": "doktor",
+          "type": "person"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E2",
+          "predicate": "çağırır",
+          "object": "E3",
+          "tense_or_evidentiality": "future"
+        },
+        {
+          "subject": "E2",
+          "predicate": "gelecek",
+          "object": "E1",
+          "tense_or_evidentiality": "future"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E1",
+          "attribute": "action",
+          "value": "oturun"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "informal",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "No significant ambiguity in the sentence."
+      }
+    },
+    "graph_translation": "გთხოვთ, ჯდე, მე მედიკოსი უკან მოვიპოვებოდე და დაბრუნდები შენთვის.",
+    "plain_translation": "გთხოვთ, ჯიშით ჯიში, მე შემიყვარი დაქონი და დაბრუნდები."
+  },
+  {
+    "item_id": "sub_tr_08",
+    "source": "O bugün hastaneden erken çıktı ve kimseye haber vermeden Batum'a doğru yola koyuldu.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "O",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "hastane",
+          "type": "place"
+        },
+        {
+          "id": "E3",
+          "text": "Batum",
+          "type": "place"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "çıkmak",
+          "object": "E2",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "yola koyulmak",
+          "object": "E3",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E1",
+          "attribute": "çıkış zamanı",
+          "value": "bugün erken"
+        },
+        {
+          "entity": "E1",
+          "attribute": "haber verme",
+          "value": "kimseye haber vermeden"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "Cinsiyet belirtilmemiş; 'O' hem erkek hem kadın olabilir."
+      }
+    },
+    "graph_translation": "ის დღეს ადრე გავიდა საავადმყოფიდან და არავის შესატყობინებლად ბათუმისკენ გაეშვა.",
+    "plain_translation": "ის დღეს იმყოფებოდა საავადმყოფოში და ნებისმიერ ადამიანს არ უთხარის ბათუმისკენ გაემარხა."
+  },
+  {
+    "item_id": "sub_tr_09",
+    "source": "Avukatımız duruşmadan sonra onunla yalnız görüşmek istediğini söyledi.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Avukatımız",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "duruşma",
+          "type": "event"
+        },
+        {
+          "id": "E3",
+          "text": "onunla",
+          "type": "person"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "istediğini söyledi",
+          "object": "yalnız görüşmek",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "sonra",
+          "object": "E2",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "ile",
+          "object": "E3",
+          "tense_or_evidentiality": "none"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E1",
+          "attribute": "possessive",
+          "value": "bizim"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "The gender of 'onunla' is not specified."
+      }
+    },
+    "graph_translation": "ჩვენს აдвოკატმა განმარტველ საპასის შემდეგ ითხოვა, რომ მისთან ერთ-ერთად შეხვდებოდა.",
+    "plain_translation": "ჩვენს აдвოკატმა განაცხადა, რომ სასამართლოს შემდეგ ის სურდა მისთან მხოლოდ მასთან შეხვდებოდა."
+  },
+  {
+    "item_id": "sub_tr_10",
+    "source": "Müze yönetimi tarihi tabloyu belediyeye değil, üniversite vakfına devretti.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Müze yönetimi",
+          "type": "org"
+        },
+        {
+          "id": "E2",
+          "text": "tarihi tabloyu",
+          "type": "object"
+        },
+        {
+          "id": "E3",
+          "text": "belediyeye",
+          "type": "org"
+        },
+        {
+          "id": "E4",
+          "text": "üniversite vakfına",
+          "type": "org"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "devretti",
+          "object": "E4",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "değil",
+          "object": "E3",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E2",
+          "attribute": "possession",
+          "value": "E1"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "The sentence is clear in its contrast between the municipality and the university foundation as recipients."
+      }
+    },
+    "graph_translation": "მუზეუმის მმართველობა ისტორიულ ნახატს ქალაქს არ გადასცა, უნივერსიტეტის ფონდს გადასცა.",
+    "plain_translation": "მუზეუმის მმართველობა ისტორიულ ნახატს მუნიციპალიტეტს არა, უნივერსიტეტის ფონდს გადასცა."
+  },
+  {
+    "item_id": "sub_tr_11",
+    "source": "Gümrük memuru kamyon şoförüne değil, yanındaki tercümana pasaportu geri verdi.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Gümrük memuru",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "kamyon şoförü",
+          "type": "person"
+        },
+        {
+          "id": "E3",
+          "text": "tercüman",
+          "type": "person"
+        },
+        {
+          "id": "E4",
+          "text": "pasaportu",
+          "type": "object"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "geri verdi",
+          "object": "E4",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "değil",
+          "object": "E2",
+          "tense_or_evidentiality": "present"
+        },
+        {
+          "subject": "E1",
+          "predicate": "verdi",
+          "object": "E3",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E4",
+          "attribute": "possession",
+          "value": "E1"
+        },
+        {
+          "entity": "E3",
+          "attribute": "location",
+          "value": "yanında"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "No significant ambiguity in the sentence."
+      }
+    },
+    "graph_translation": "საბანკო მომსახურე არ მისცა პასპორტი ტრამვაის მძღოლს, არამედ მის თანამდებარე თარგმნებს.",
+    "plain_translation": "საბანკო პასპორტი კამიონის მძღოლს არა, არამედ მის მიმდევარ თარგმნავს უბრუნდა."
+  },
+  {
+    "item_id": "sub_tr_12",
+    "source": "Köprü sabahki yağmurda çökmüş, ama ben kendi gözümle görmedim.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Köprü",
+          "type": "object"
+        },
+        {
+          "id": "E2",
+          "text": "sabahki yağmurda",
+          "type": "time"
+        },
+        {
+          "id": "E3",
+          "text": "ben",
+          "type": "person"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "çökmüş",
+          "object": null,
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E3",
+          "predicate": "görmedim",
+          "object": "E1",
+          "tense_or_evidentiality": "present"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E2",
+          "attribute": "description",
+          "value": "sabahki yağmur"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "No significant ambiguity in the sentence."
+      }
+    },
+    "graph_translation": "ხიდი დაიშალა დასავლეთით იმ დროს, როცა საუკუნო იყო, თუმცა მე ვერ ვნახე თავისი თვალით.",
+    "plain_translation": "ხიდი დაირიდა დასავლეთით იქნა და მე ვერა ვხედე თავისი თვალით."
+  },
+  {
+    "item_id": "sub_tr_13",
+    "source": "O içer.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "O",
+          "type": "person"
+        },
+        {
+          "id": "E2",
+          "text": "içer",
+          "type": "object"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "içmek",
+          "object": "E2",
+          "tense_or_evidentiality": "present"
+        }
+      ],
+      "properties": [],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "The pronoun 'O' is gender-neutral and could refer to a person or object. 'içer' is a verb meaning 'drinks' or 'contains', context is ambiguous."
+      }
+    },
+    "graph_translation": "ის ისარგებლებს.",
+    "plain_translation": "ის აკვირდება."
+  },
+  {
+    "item_id": "sub_tr_14",
+    "source": "Mührü incelediler.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Mührü",
+          "type": "object"
+        },
+        {
+          "id": "E2",
+          "text": "onlar",
+          "type": "person"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E2",
+          "predicate": "inceledi",
+          "object": "E1",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "The subject 'onlar' (they) is plural but gender unspecified. 'Mührü' is a definite object with no further context."
+      }
+    },
+    "graph_translation": "მათ მიუხედა მურის ხატის მიხედვით.",
+    "plain_translation": "იმოწმეს ხელმოწერა."
+  },
+  {
+    "item_id": "sub_tr_15",
+    "source": "Yüzü çok solgun görünüyordu ama yine de yarıştan çekilmedi.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "Yüzü",
+          "type": "object"
+        },
+        {
+          "id": "E2",
+          "text": "solgun",
+          "type": "concept"
+        },
+        {
+          "id": "E3",
+          "text": "yarış",
+          "type": "event"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "görünmek",
+          "object": "E2",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "çekilmek",
+          "object": "E3",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "The subject is not explicitly mentioned but implied; 'yüzü' refers to a person's face, but the person is not named."
+      }
+    },
+    "graph_translation": "მისი სახე ძალიან მომავალი გამოჩნდა, თუმცა ის თავისუფლად არ დატოვა სარბენობას.",
+    "plain_translation": "მისი სახე ძალიან მომატებული გამოჰყვნია, თუმცა მაინც ის არ დატოვა საბრძოლი."
+  },
+  {
+    "item_id": "sub_tr_16",
+    "source": "On yıl boyunca aradığımız kayıp el yazması uzak bir arşivde değil, tam arkamızdaki kilitli dolaptaymış.",
+    "reference": "",
+    "graph": {
+      "entities": [
+        {
+          "id": "E1",
+          "text": "kayıp el yazması",
+          "type": "object"
+        },
+        {
+          "id": "E2",
+          "text": "arşiv",
+          "type": "place"
+        },
+        {
+          "id": "E3",
+          "text": "kilitli dolap",
+          "type": "object"
+        },
+        {
+          "id": "E4",
+          "text": "bir yıl",
+          "type": "time"
+        }
+      ],
+      "relations": [
+        {
+          "subject": "E1",
+          "predicate": "aradı",
+          "object": "E2",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E1",
+          "predicate": "bulundu",
+          "object": "E3",
+          "tense_or_evidentiality": "past"
+        },
+        {
+          "subject": "E4",
+          "predicate": "boyunca",
+          "object": "aradığımız",
+          "tense_or_evidentiality": "past"
+        }
+      ],
+      "properties": [
+        {
+          "entity": "E2",
+          "attribute": "konum",
+          "value": "uzak"
+        },
+        {
+          "entity": "E3",
+          "attribute": "konum",
+          "value": "tam arkamızda"
+        }
+      ],
+      "pragmatics": {
+        "formality_tv": "neutral",
+        "pronoun_gender_specified": false,
+        "ambiguity_notes": "None"
+      }
+    },
+    "graph_translation": "წელზე გადამოწმებული არსებების, ურთიერთობების, თვისებების და სინტაქსის გათვალისწინებით თარგმნილი წინადადება არის: წელი გავატარეთ ჩვენ დაკლას მოძებნული სახელმწიფო არქივში, მაგრამ ის საბოლოოდ ჩვენთან უშუალოდ უკან მდებარე დახურულ სანახავარში იმართებოდა.",
+    "plain_translation": "წელზე მეტი დრო გავატარეთ მოძებნილი ელ მანუსკრიპტის ძებნაში დაშორებულ არქივში, მაგრამ ის სამართლით იმართოდა ჩვენს უკან მყოფ დახურულ სანახავებში."
+  }
+]

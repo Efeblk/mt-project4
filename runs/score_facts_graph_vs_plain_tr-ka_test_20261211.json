@@ -1,0 +1,121 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "facts-graph-Qwen3-32B-AWQ",
+  "system_b_id": "plain-llm-Qwen3-32B-AWQ",
+  "corpus_a": {
+    "n": 50,
+    "bleu": 17.60204868180289,
+    "bleu_bp": 0.9827622130735311,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 35.52982748521262,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 50,
+    "bleu": 16.877673167207586,
+    "bleu_bp": 1.0,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 35.00100519950618,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 50,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9894510123643171,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 0,
+    "any_flag_rate": 0.0,
+    "flagged_examples": []
+  },
+  "audit_b": {
+    "n": 50,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9917996770724884,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 2,
+    "any_flag_rate": 0.04,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0006",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 0.9581,
+        "source_script_ratio": 0.0419,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 10.8163,
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "hypothesis": "```json {\"translation\": \"იყო უფასო ვაი-ფაის საშუალებით მუშა და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და და"
+      },
+      {
+        "item_id": "flores_test_0046",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 0.967,
+        "source_script_ratio": 0.033,
+        "source_copy_jaccard": 0.0193,
+        "length_ratio": 3.6806,
+        "source": "Hu, \"GSYİH birimi başına karbondioksit salınımlarını 2020'ye kadar 2005 seviyesine kıyasla önemli ölçüde azaltmak için çaba sarfedeceğiz,\" dedi.",
+        "hypothesis": "```json {\"translation\": \"ის თქვა, რომ განსაკუთრებით მცდელობას უმადლობენ 2020 წელამდე 2005 წელის მონაცემებთან შედარებით ერთ ეროვნულ შემოსავლებში ნახევრად შემცირებული ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევრად ნახევ"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 50,
+    "n_clusters": 15,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 17.60204868180289,
+      "ci_low": 14.165268413076431,
+      "ci_high": 21.077637207490447
+    },
+    "system_b": {
+      "point": 16.877673167207586,
+      "ci_low": 12.824976015704765,
+      "ci_high": 20.71261402555011
+    },
+    "delta_a_minus_b": {
+      "point": 0.7243755145953052,
+      "ci_low": -1.3921320727586528,
+      "ci_high": 3.2585974017572013,
+      "p_a_gt_b": 0.6653,
+      "p_b_gt_a": 0.3347
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 50,
+    "n_clusters": 15,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 35.52982748521262,
+      "ci_low": 32.29270227863851,
+      "ci_high": 38.60990754823437
+    },
+    "system_b": {
+      "point": 35.00100519950618,
+      "ci_low": 32.33370584690529,
+      "ci_high": 37.9652141401942
+    },
+    "delta_a_minus_b": {
+      "point": 0.5288222857064397,
+      "ci_low": -1.0562859555547155,
+      "ci_high": 2.040963029696861,
+      "p_a_gt_b": 0.7432,
+      "p_b_gt_a": 0.2568
+    }
+  }
+}
