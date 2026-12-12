@@ -4,6 +4,8 @@
     "pseudo_georgian_count": 756,
     "rate": 0.7470355731225297,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 673,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "flores_test_0000",
@@ -5304,6 +5306,8 @@
     "pseudo_georgian_count": 640,
     "rate": 0.6324110671936759,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 561,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "flores_test_0000",
@@ -9792,13 +9796,318 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
     "examples": []
+  },
+  "nllb3.3b-farabi-lora_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb3.3b-pivot-noarchaic_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 22,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb3.3b-pivot-rerun_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 39,
+    "rate": 0.038537549407114624,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 35,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0006",
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "pivot_english": "He said he made a WiFi-enabled doorbell.",
+        "hypothesis": "რჲი კაჱა, ფვ ნაოპაგთ ვენჲ-ფაი კარჲგვ.",
+        "decoded_cyrillic": "той каза, че направи едно-чай катове."
+      },
+      {
+        "item_id": "flores_test_0040",
+        "source": "Korsanlar tarafından soyuldu, Tibet'te kuduz bir köpek tarafından saldırıya uğradı, Nepal'de evlilikten kaçtı ve Hindistan'da tutuklandı.",
+        "pivot_english": "Robbed by pirates, attacked by a rabid dog in Tibet, eloped in Nepal and arrested in India.",
+        "hypothesis": "პაეაპარატთ ჟა დჲ ჱაბჲპალთ, ნაოპაგალთ ჟა ბჲლნთ კსგვრვ გ თთბეთ, თჱბწდა გ ნეპალ თ აპვჟრვნ გ ინდთწ.",
+        "decoded_cyrillic": "радаратафи са го заборали, направали са болни кувете в иибди, избяга в ндрал и арестен в йнгия."
+      },
+      {
+        "item_id": "flores_test_0081",
+        "source": "Ulusal Kasırga Merkezi (NHC), Jerry'nin bu noktada kara için herhangi bir tehdit teşkil etmediğini söylüyor.",
+        "pivot_english": "The National Hurricane Center (NHC) says Jerry poses no threat to land at this point.",
+        "hypothesis": "ნვჟვნარა ჳაპვჟკანჟკთწ ჟრჲპ კაჱგა, ფვ ჟვპთ ნვ ოჲჱნსგა ნთკაკგა ოპვმვნკა ჱა ლანდრა.",
+        "decoded_cyrillic": "несената харесканския стор казва, че сери не познува никаква пременка за лангта."
+      },
+      {
+        "item_id": "flores_test_0084",
+        "source": "Su 100 fit genişlikteki bir kesitten setin üzerine dökülüyor.",
+        "pivot_english": "Water pouring over the set from a 100-foot-wide cut.",
+        "hypothesis": "ვ ჟვ გყპნვ გჲეა ჲე ჟრანთრვ ჲრ კაპა ნა 30 ფვრვ.",
+        "decoded_cyrillic": "е се върне вода од станите от кара на 30 чете."
+      },
+      {
+        "item_id": "flores_test_0086",
+        "source": "O [Wales] bize en başından beri yalan söyledi. Önce bu, yasal nedenlerden kaynaklanıyormuş gibi davrandı, sonra da görsellerin silinmesine kadar bizi dinliyormuş gibi yaptı.",
+        "pivot_english": "He's been lying to us from the beginning, pretending it was for legal reasons and then pretending to listen to us until the footage was erased.",
+        "hypothesis": "რჲი ნთ ლყზგა ჲრ ნაფთნარა, ოპვზთჟგაქვ, ფვ ვ ჱა ლეგალნთ ოპთფთნა თ ჟვდა ჟვ ოპვზთჟგაქვ, ფვ ნთ ფსგა, ეჲკარჲ ჟრანალარა ნვ ვ თჱმწპნა.",
+        "decoded_cyrillic": "той ни лъжва от начината, прежисваше, че е за лдвални причина и сега се прежисваше, че ни чува, докато станалата не е измярна."
+      },
+      {
+        "item_id": "flores_test_0103",
+        "source": "Bilim insanları, çarpışmanın çok büyük bir patlamaya neden olduğunu söylüyorlar.",
+        "pivot_english": "Scientists say the impact caused a huge explosion.",
+        "hypothesis": "ჱნამნთრვ კაზაარ, ფვ ჟრპანა ჟა ნაოპაგთლა დჲლვმთნა თჱდლვეწნა.",
+        "decoded_cyrillic": "знамните кажаат, че страна са направила големина изгледяна."
+      },
+      {
+        "item_id": "flores_test_0104",
+        "source": "Hala kazanın ne kadar büyük olduğunu ve Dünyanın nasıl etkileneceğini tespit etmeye çalışıyorlar.",
+        "pivot_english": "They're still trying to determine the extent of the accident and how it will affect Earth.",
+        "hypothesis": "რპწბგა ეა პაჱბვპთმ კჲლკჲ ვ გჟთფკჲ, თ კაკჲ ვ ჟვ ჲოპაგთ ნა ჱვმს.",
+        "decoded_cyrillic": "трябва да разберим колко е всичко, и како е се оправи на зему."
+      },
+      {
+        "item_id": "flores_test_0126",
+        "source": "Hepsi birden, kazanın olduğu yerden geriye doğru koştular.",
+        "pivot_english": "All of a sudden, they ran back from the accident.",
+        "hypothesis": "თჱდლვეაჳა ჟვ ჲე ჟრანვ.",
+        "decoded_cyrillic": "изгледаха се од стане."
+      },
+      {
+        "item_id": "flores_test_0178",
+        "source": "Springboks için, 5 maçlık bir mağlubiyet serisi sona erdi.",
+        "pivot_english": "For the Springboks, a five-game losing streak has come to an end.",
+        "hypothesis": "ჱა ჟპპრნგბჲკჟ, ჟრპვეა ჲრ 5 დპაეთთ ჟა ეჲქალ ნა კპაŠა.",
+        "decoded_cyrillic": "за срртнвбокс, стреда от 5 градии са дошал на краŠа."
+      },
+      {
+        "item_id": "flores_test_0192",
+        "source": "Neticelerin gelmesinin ardından Gingrich, Santorum'a övgüsünü sundu fakat adına Iowa'da Gingrich aleyhine olumsuz kampanya reklamları yayınlanan Romney'e sert laflar etti.",
+        "pivot_english": "After the results came in, Gingrich offered Santorum his praise, but slammed Romney for running negative campaign ads against Gingrich in Iowa.",
+        "hypothesis": "კჲდარჲ ეჲიეარ ნაოპაგთლთრვ, გთნდპთჩ ჟა ოჲკანთ ჟანთჲპმ, ნჲ ნაოპაგთ რჲმნეი ჱა ნეგთვმჲრჲ კამპანთწკა ოპაგჲ გთნდპთჩ გ იჲვ.",
+        "decoded_cyrillic": "когато дойдат направилите, вингриь са покани саниорм, но направи томндй за ндвиемото камранияка право вингриь в йое."
+      },
+      {
+        "item_id": "flores_test_0218",
+        "source": "İlk belirlemelere göre, uçak Urumçi'ye acil iniş talebinin reddedilmesinden sonra yeniden Afganistan'a yönlendi.",
+        "pivot_english": "According to preliminary determinations, the plane headed back to Afghanistan after the emergency landing request to Urumqi was rejected.",
+        "hypothesis": "ჱაპაეთ პაბჲრთრვლნთრვ დსკუთვნთწ, ეთპლვნარა ჟვ გყპნა ნა აფგანთწნა ჟლვე თმვნარა ნა ჟლვევნარა ჟლვევნარა ჟლვევნარა ჟლვევნარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა ჟლვეპანარა",
+        "decoded_cyrillic": "заради работителните гукциения, дирлената се върна на ачванияна след имената на следената следената следената следената следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната следраната"
+      },
+      {
+        "item_id": "flores_test_0253",
+        "source": "Valilik binasının dışında bir bomba patladı.",
+        "pivot_english": "A bomb went off outside the governor's mansion.",
+        "hypothesis": "ბჲმბა ვ თჱდლვეალჲ ჲე გვლთჟკარა ჳჲპარა.",
+        "decoded_cyrillic": "бомба е изгледало од велиската хората."
+      },
+      {
+        "item_id": "flores_test_0254",
+        "source": "Hükumet binalarının çevresinde üç bomba daha iki saat içerisinde patladı.",
+        "pivot_english": "Three more bombs exploded around government buildings in two hours.",
+        "hypothesis": "ოჲჟლვენთრვ 3 ბჲმბთ ჟა თჱდლვეალთ ჲე გპვმნთრვ ჳჲპარა.",
+        "decoded_cyrillic": "последните 3 бомби са изгледали од времните хората."
+      },
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you're aware, but most of the goods from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ეალთ ჟთ ჱნამ, ნჲ ოჲგვფვ ჲრ გვლთრვ ჲრ სნთრალ-ამვპთკარა ეჲიეარ გ ჲგჲ£ა კპა£ა ჟგჲბჲჟნჲ.",
+        "decoded_cyrillic": "не знам дали си знам, но повече от велите от унитал-америката дойдат в ово£а кра£а свобосно."
+      },
+      {
+        "item_id": "flores_test_0262",
+        "source": "Bu bana mantıklı gelmedi. Kesinlikle adil olmadığını düşünüyorum.",
+        "pivot_english": "That doesn't make any sense to me. I think it's totally unfair.",
+        "hypothesis": "მთჟლწ, ფვ რჲა ვ გჟთფკჲ ნვღჲ ლჲჟნჲ.",
+        "decoded_cyrillic": "мисля, че тоа е всичко нещо лосно."
+      },
+      {
+        "item_id": "flores_test_0263",
+        "source": "İnsanlara tek söylediğim şey şu: \"bize bizim size davrandığımız gibi davranın\".",
+        "pivot_english": "All I say to people is, \"treat us the way we treat you\".",
+        "hypothesis": "გჟთფკჲ, კჲვრჲ კაჱგამ ჳჲპა ვ, \"გაპყრვრვ ნთ, კაკრჲ ჟვ ოპაგწმვ ჟ რვბვ\".",
+        "decoded_cyrillic": "всичко, което казвам хора е, \"варътете ни, както се правяме с тебе\"."
+      },
+      {
+        "item_id": "flores_test_0269",
+        "source": "Hayatını kaybedenler 25 yaşındaki Nicholas Alden ve 21 yaşındaki Zachary Cuddeback. Aracı Cuddeback kullanıyordu.",
+        "pivot_english": "The fatalities were 25-year-old Nicholas Alden and 21-year-old Zachary Cuddeback, who were driving the vehicle.",
+        "hypothesis": "ჟგვრალთრვ ჟა 25 დჲეთნთჲრ ნიკოლჲჟ ალდენ თ 21 დჲეთნთჲრ ზაკაპთ კსეეაპკ, კჲირჲვ ნა კჲლა.",
+        "decoded_cyrillic": "светалите са 25 годиниот нйкплос алгдн и 21 годиниот жакари куддарк, койтое на кола."
+      },
+      {
+        "item_id": "flores_test_0279",
+        "source": "Sanıkların isimlerinin Baba Kanjar, Bhutha Kanjar, Rampro Kanjar, Gaza Kanjar ve Vishnu Kanjar olduğu belirtildi.",
+        "pivot_english": "The names of the accused are Baba Kanjar, Bhutha Kanjar, Rampro Kanjar, Gaza Kanjar and Vishnu Kanjar.",
+        "hypothesis": "ვ ჟვ კაჱგამვ ბაბა ქანჟარ, ბსოთა ქანჟარ, რამპჲ ქანჟარ, ქაზა ქანჟარ თ გთჟნუ ქანჟარ.",
+        "decoded_cyrillic": "е се казваме баба шансат, бупиа шансат, тамро шансат, шажа шансат и виснц шансат."
+      },
+      {
+        "item_id": "flores_test_0281",
+        "source": "Araba çarptığında evde üç kişi vardı, ancak hiçbiri zarar görmedi.",
+        "pivot_english": "There were three people in the house when the car hit, but none of them were hurt.",
+        "hypothesis": "კჲდარჲ კჲლარა ჟრაგა, გ კყღარა ბვქვ რპთ ჳჲპა, ნჲ ნთკჲდაქ ნვ ჟა ოჲდლვენალთ.",
+        "decoded_cyrillic": "когато колата става, в къщата беше три хора, но никогаш не са погледнали."
+      },
+      {
+        "item_id": "flores_test_0287",
+        "source": "Gözaltında iddianame ve duruşmayı bekliyor ancak, resmi  yaygın olarak yayımlandığı için görgü tanıklarının sunacağı kanıtların güvenilirliği zedelenebilir.",
+        "pivot_english": "He's in custody awaiting arraignment and trial, but since the photo has been widely circulated, the credibility of the evidence presented by eyewitnesses could be compromised.",
+        "hypothesis": "რჲი ვ გ გპყკ, გჟვ ჲოთრგაგაგა თ ჟლსფაგა, ნჲ ჱაღჲრჲ ჟლსფაგა ვ გჟთფკჲ,",
+        "decoded_cyrillic": "той е в врък, все опитвавава и случава, но защото случава е всичко,"
+      },
+      {
+        "item_id": "flores_test_0311",
+        "source": "Çok sayıda rehine kurtarılırken şimdiye kadar en az altı kişinin hayatını kaybettiği de doğrulandı.",
+        "pivot_english": "At least six people have been confirmed dead in the rescue of numerous hostages so far.",
+        "hypothesis": "ოჲ-ნაკალვნჲ ევლვ ჳჲპარა ჟა ოჲჟვმვნთ ჟ მყპრლთრვ ეჲჟვმჲ გ პვჟრგჲრჲ ნა მნჲდჲ ოაპთ.",
+        "decoded_cyrillic": "по-накалено деле хората са посемени с мъртлите досемо в реството на много пари."
+      },
+      {
+        "item_id": "flores_test_0319",
+        "source": "Güreşçi arkadaşları da Luna'ya saygılarını sundular.",
+        "pivot_english": "His fellow wrestlers also paid their respects to Luna.",
+        "hypothesis": "ნვდჲგარა ჟჲბჲდთკარა ჟჲბჲდთკარა ჟა ნაოპაგალთ რვლვჟრთ ნა ლუნა.",
+        "decoded_cyrillic": "неговата собогиката собогиката са направали телести на лцна."
+      },
+      {
+        "item_id": "flores_test_0327",
+        "source": "Yarışmalarda yasaklı olduklarından acısını dindirmesi için ihtiyacı olan ilaçları alamadı.",
+        "pivot_english": "He couldn't get the medication he needed to ease his pain because it was forbidden in the competitions.",
+        "hypothesis": "ნვ მჲზვქვ ეა ეჲბთვ მწჟრთნარა, კჲწრჲ რპწბგაქვ, ჱა ეა ოჲმჲდნვ ნა ბჲლთრვ, ჱაღჲრჲ რჲა ბვქვ ჱაოჲჱნარჲ ნა კჲმპრთჟანთრვ.",
+        "decoded_cyrillic": "не можеше да добие мястината, която трябваше, за да помогне на болите, защото тоа беше запознато на комртисаните."
+      },
+      {
+        "item_id": "flores_test_0439",
+        "source": "Her yeri saran gücü, kraldan avam tabakaya kadar herkesi etkiledi.",
+        "pivot_english": "Its pervasive power has affected everyone from the king to the commoner.",
+        "hypothesis": "ნვდჲგარა გჟთფკთმჲპნჲჟრ ნაოპაგთ ნა გჟთფკთმ, ჲრ კპაŠა ეჲ რწლჲრჲ.",
+        "decoded_cyrillic": "неговата всичкиморност направи на всичким, от краŠа до тялото."
+      },
+      {
+        "item_id": "flores_test_0473",
+        "source": "İnsan topluluğu Kral ve Kraliçe'yi arabanın pencerelerini açmaya mecbur bıraktı.",
+        "pivot_english": "The human crowd forced the King and Queen to open the car windows.",
+        "hypothesis": "ჳჲპარა ნა კპაŠა თ კპაŠა ჟჲბჲზთ ეა ჲრგჲპსგარ კპაŠთრვ ნა კჲლარა.",
+        "decoded_cyrillic": "хората на краŠа и краŠа собожи да отворуват краŠите на колата."
+      },
+      {
+        "item_id": "flores_test_0478",
+        "source": "Tapınakçıları anlamak için tarikatın yaratılmasına neden olan şartları da anlamak gerekir.",
+        "pivot_english": "To understand the Templars, one must also understand the circumstances that led to the creation of the sect.",
+        "hypothesis": "ეა პაჱბვპვმ ტამპლთრვ, რპწბგა ეა პაჱბვპვმ თ ჟგვრვრთრვ, კჲთრჲ ეჲოაჟა ეჲ ჟრპაენთწ ნა ჟრპაენთწ.",
+        "decoded_cyrillic": "да разберем фамрлите, трябва да разберем и свететите, които допаса до страдния на страдния."
+      },
+      {
+        "item_id": "flores_test_0652",
+        "source": "Maria'nın altında daha ince, dağlık bölgelerde daha kalındır.",
+        "pivot_english": "It's thinner underneath the Maria, thicker in the highlands.",
+        "hypothesis": "ოჲდლვენჲ ვ ოჲე მაპა, თ ოჲდლვენჲ გ დლაგარა.",
+        "decoded_cyrillic": "погледно е под мара, и погледно в главата."
+      },
+      {
+        "item_id": "flores_test_0729",
+        "source": "Hong Kong'un en iyi manzarasını görmek için adayı terk edin ve karşıdaki Kowloon kıyısına gidin.",
+        "pivot_english": "For the best view of Hong Kong, leave the island and go to the coast of Kowloon.",
+        "hypothesis": "ჱარჲა თჟკაქ ნაეჲბპთჲრ გთეჲზ ნა ჳჲნკჲნგ, ჲჟრაგთ ჲჟრპჲგჲრჲ თ ჲეთ ნა ნაეჲჟრპჲგჲრჲ ნა კჲვლჲნ.",
+        "decoded_cyrillic": "затоа искаш надобриот видож на хонконв, остави островото и оди на надостровото на коелон."
+      },
+      {
+        "item_id": "flores_test_0755",
+        "source": "FIC West mağazasının karşısındaki Stanley'de bulunan adaların tek bankasında döviz bozdura bilirsiniz.",
+        "pivot_english": "You know, the only bank in the islands that's located in Stanley, across from the FIC West store, has a currency exchange.",
+        "hypothesis": "ჱნავქ ლთ, ფვ ვეთნჟრგვნარა ბანკა ნა ჲჟრპჲგთრვ, კჲწრჲ ვ ლვჟვნ გ ჟტანლთ, ოპვე ჟრანთრვ ნა ფთკ-ვჟეთ, თმა ოპჲმვნთვ ნა ლვჟრთ.",
+        "decoded_cyrillic": "знаеш ли, че единствената банка на островите, която е лесен в сфанли, пред станите на чик-есди, има промение на лести."
+      },
+      {
+        "item_id": "flores_test_0779",
+        "source": "İçilebilecek epey Fransız şarabı olmasına rağmen Yeni Zelanda ve Avustralya şarapları daha iyi gidebilir.",
+        "pivot_english": "Although there's plenty of French wine to drink, New Zealand and Australian wines might do better.",
+        "hypothesis": "აკჲრჲ თმა მნჲდჲ ფრანვჟკთ ღვინო ჱა სბთვ, ნჲგთრვ ჟელანდთჟკთ თ ოსტრალთჟკთ ღვინოვ მჲზვ ეა ჟა ოჲ-ეჲბპვ.",
+        "decoded_cyrillic": "акото има много чтанески щейнп за убие, новите сдлангиски и пуфталиски щейнпе може да са по-добре."
+      },
+      {
+        "item_id": "flores_test_0794",
+        "source": "Harekete yakın olmayı arzu ediyorsanız, müziğe yakın bir kamp alanı kapmak için önceden gitmeniz lazım.",
+        "pivot_english": "If you wish to be close to the action, you must go in advance to secure a campsite close to the music.",
+        "hypothesis": "აკჲ თჟკაქ ეა ჟთ ეჲბპვ ეჲ ჟრანალთრვ, რპწბგა ეა ჲრთევქ ოპვეთ თ ეა ჟთ ჱაკყმალვქ კამპჟრთნ ეჲბპვ ეჲ მჟთკარა.",
+        "decoded_cyrillic": "ако искаш да си добре до станалите, трябва да отидеш преди и да си закъмалеш камрстин добре до мсиката."
+      },
+      {
+        "item_id": "flores_test_0831",
+        "source": "Gariptir, burada cep telefonu sinyalleri rotanın diğer kısımlarından, mesela Pennyslvania Wilds'dan, daha güçlüdür.",
+        "pivot_english": "Strangely, cell phone signals here are stronger than other parts of the route, like the Pennsylvania Wilds.",
+        "hypothesis": "ჟრპანნჲ, ჟგვნალთრვ ნა მვლთფჲნთრვ რსკ ჟა ოჲ-ეჲბპთ ჲრ ეპსდთრვ ეპსდთრვ ნა რსკარა, კაკჲ პსნვლვჟანთწრა.",
+        "decoded_cyrillic": "странно, свеналите на меличоните тук са по-добри от другите другите на туката, како рунелесанията."
+      },
+      {
+        "item_id": "flores_test_0898",
+        "source": "Piramit ses ve ışık gösterisi, çocuklar için bölgedeki en ilginç şeylerden biridir.",
+        "pivot_english": "The pyramid sound and light show is one of the most interesting things for kids in the area.",
+        "hypothesis": "ჟლსფა£ა ნა ჟლსფა£ა ნა პა£რამ£ა £ვ ვენა ჲრ ნა£ეჲბპთრვ ჳაპვჟკთ ჱა ევუარა გჲ ჲჟრანჲგჲრარა.",
+        "decoded_cyrillic": "случа£а на случа£а на ра£там£а £е една от на£добрите харески за децата во остановотата."
+      },
+      {
+        "item_id": "flores_test_0899",
+        "source": "Piramitleri karanlıkta görebilir ve gösteri başlamadan önce onları sessizce izleyebilirsiniz.",
+        "pivot_english": "You can see the pyramids in the dark and watch them silently before the show starts.",
+        "hypothesis": "მჲზვქ ეა გთეთქ პაირამდთრვ გ ბჲლნჲჟრრა თ ეა დთ ოჲდლვენვქ გ მყფნჲჟრ ოპვეთ ეა ოჲფნწ.",
+        "decoded_cyrillic": "можеш да видиш райтамгите в болността и да ги погледнеш в мъчност преди да почня."
+      },
+      {
+        "item_id": "flores_test_0918",
+        "source": "Takımadalarda ve göllerde bir yat olmazsa olmazınız değildir.",
+        "pivot_english": "It's not like you can't have a yacht on the islands and lakes.",
+        "hypothesis": "ნვ ვ, ფვ ნვ მჲზვქ ეა თმაქ იაუთწ ნა ჲჟრპჲგთრვ თ ლვკთრვ.",
+        "decoded_cyrillic": "не е, че не можеш да имаш йация на островите и леките."
+      },
+      {
+        "item_id": "flores_test_0923",
+        "source": "Bu, geceleri gemiye dönüp uyuyarak tarihi şehri birkaç tam gün gezebileceğiniz manasını taşır.",
+        "pivot_english": "That means you can go back to the ship at night and sleep and explore the historic city for several full days.",
+        "hypothesis": "რჲგა ჱნაფთ, ფვ მჲზვქ ეა ჟვ გყპნვქ ნა კაპთრვ ნა ღაეთარა თ ეა სბთვქ თ ეა ოპჲრთგთქ თმჲპთჲჟნჲრჲ კპაეა ჱა მნჲდჲ ევნთ.",
+        "decoded_cyrillic": "това значи, че можеш да се върнеш на карите на щадиата и да убиеш и да противиш имориосното крада за много дени."
+      },
+      {
+        "item_id": "flores_test_0954",
+        "source": "Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.",
+        "pivot_english": "Don't disrespect them by scratching buildings or writing graffiti.",
+        "hypothesis": "ნვ დლვეა£თ თმ ჟჲ ჟრპაკა£ვ ნაგყპევთ თლთ პაბჲრთგრაფთუთ.",
+        "decoded_cyrillic": "не гледа£и им со страка£е навърдеи или работивтачици."
+      },
+      {
+        "item_id": "flores_test_0961",
+        "source": "Parislilerin sert dış görünüşleri, bazı temel incelikleri gösterdiğinizde hızlıca yok olacaktır.",
+        "pivot_english": "The harsh exterior of the Parisians will quickly disappear once you've demonstrated some basic subtlety.",
+        "hypothesis": "ჟრპნჲჟრრა ნა პაპთჟკთრვ ღვ თჱმწპგა, კჲდარჲ ოჲკაზთქ ნვკჲ£ა ოჲეჲბნჲჟრ.",
+        "decoded_cyrillic": "стрността на рариските ще измярва, когато покажиш неко£а подобност."
+      },
+      {
+        "item_id": "flores_test_0969",
+        "source": "Bu da girişteki yığından ödünç alınabilir ama bu kıyafetler her bir kullanıcıdan sonra yıkanmaz, dolayısıyla bu etekleri giymekten çekinebilirsiniz. Tek beden her erkeğe uyar!",
+        "pivot_english": "This can be borrowed from the stack in the lobby, but these clothes don't wash after each user, so you can feel free to wear these skirts, one size fits all!",
+        "hypothesis": "რჲგა მჲზვ ეა ჟვ ოჲჱჲლჱგა ჲრ ლჲბვჟარა, ნჲ ჲგა პაბჲრა ნვ ჟვ სბწგა ჟლვე გჟთფკთ, ჱარჲა მჲზვქ ეა ჟვ ჟლვეაქ ეა ნჲჟვქ ჲგა პაბჲრა, ვენა მვზეს ვ ჱა გჟთფკთ!",
+        "decoded_cyrillic": "това може да се позолзва от лобесата, но ова работа не се убява след всички, затоа можеш да се следаш да носеш ова работа, една между е за всички!"
+      }
+    ]
   },
   "nllb3.3b-pivot_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 39,
     "rate": 0.038537549407114624,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 36,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "flores_test_0006",
@@ -10080,6 +10389,8 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 1,
+    "references_decoded_bulgarian": 0,
     "examples": []
   },
   "nllb600m-farabi-lora_tr-ka_test_20261211": {
@@ -10087,13 +10398,85 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 1,
+    "references_decoded_bulgarian": 0,
     "examples": []
+  },
+  "nllb600m-pivot-noarchaic_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 2,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb600m-pivot-rerun_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 7,
+    "rate": 0.00691699604743083,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 8,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0006",
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "pivot_english": "He said he made a doorbell that worked with WiFi.",
+        "hypothesis": "კაჱა, ფვ ნაოპაგთ ჟჲბჲნკა, კჲი ოპვრთგა ჟ Wi-Fi-ს.",
+        "decoded_cyrillic": "каза, че направи собонка, кой претива с Wi-Fi-у."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "pivot_english": "He's directed the police to the black Oldsmobile Intrigue brand car 150 meters ahead.",
+        "hypothesis": "რჲი ოპაგთ პჲლთჱა ნა ლვჟჲპარა ნა ოლდმჲბლთ-ნტპთგრა კჲლაგრა 150 მეტრ ჲრ ნაოპაგთლ.",
+        "decoded_cyrillic": "той прави ролиза на лесората на плгмобли-нфривта колавта 150 мдфт от направил."
+      },
+      {
+        "item_id": "flores_test_0178",
+        "source": "Springboks için, 5 maçlık bir mağlubiyet serisi sona erdi.",
+        "pivot_english": "For the Springboks, a five-game losing streak is over.",
+        "hypothesis": "ჱა სპრინგბჲკნთრვ, ოჲჟლვეა ოჲჟლვეა ოჲჟლვეა.",
+        "decoded_cyrillic": "за уртйнвбокните, последа последа последа."
+      },
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you're aware, but most of the products from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ეა ჱნავქ ლთ, ნჲ ოჲბლვმა ნაოპაგთლწკა ჲრ ჟვრალამჲრკა ჟვ გყპნა ნა ჱაპჲსკა.",
+        "decoded_cyrillic": "не знам да знаеш ли, но поблема направиляка от сеталамотка се върна на зароука."
+      },
+      {
+        "item_id": "flores_test_0262",
+        "source": "Bu bana mantıklı gelmedi. Kesinlikle adil olmadığını düşünüyorum.",
+        "pivot_english": "That doesn't make sense to me, and I don't think it's fair at all.",
+        "hypothesis": "რჲგა ნვ ჱნობს რპწბგა ეა დჲ ოპაგთმ.",
+        "decoded_cyrillic": "това не знпбу трябва да го правим."
+      },
+      {
+        "item_id": "flores_test_0653",
+        "source": "Kabuk daha ince olduğundan yan tarafta daha çok maria olabilir. Lav için yer yüzüne çıkmak daha kolaydı.",
+        "pivot_english": "Because the shell is thinner, there might be more maria on the side, so it's easier to get to the ground for lav.",
+        "hypothesis": "ჱაღჲრჲ ქარხანა ვ ოჲჟლვეა, მჲზვ ეა თმა ოჲგვფვ მარია ნა ჟრავა, რპწბგა ეა ჟვ გყპნაქ ნა ლვვ.",
+        "decoded_cyrillic": "защото шатხана е последа, може да има повече матйа на стаеа, трябва да се върнаш на лее."
+      },
+      {
+        "item_id": "flores_test_0755",
+        "source": "FIC West mağazasının karşısındaki Stanley'de bulunan adaların tek bankasında döviz bozdura bilirsiniz.",
+        "pivot_english": "You know, the only bank on the islands in Stanley, across from the FIC West store, is a currency swap.",
+        "hypothesis": "ჱნავქ, ოპვრთნარა ბანკარა ნა კუნთალთრვ სთენლთ, ოპვრთნარა ფსკ ვჟრთნარა, ვ სვანთ ვრანთარა.",
+        "decoded_cyrillic": "знаеш, претината банката на кцниалите уиднли, претината чук естината, е уеани етаниата."
+      }
+    ]
   },
   "nllb600m-pivot_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 7,
     "rate": 0.00691699604743083,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 9,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "flores_test_0006",
@@ -10151,6 +10534,8 @@
     "pseudo_georgian_count": 15,
     "rate": 0.9375,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 13,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "sub_tr_01",
@@ -10264,6 +10649,8 @@
     "pseudo_georgian_count": 14,
     "rate": 0.875,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 14,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "sub_tr_01",
@@ -10370,13 +10757,87 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
     "examples": []
+  },
+  "subtitle_nllb3.3b-farabi-lora_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "subtitle_nllb3.3b-pivot-noarchaic_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 3,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "subtitle_nllb3.3b-pivot-rerun_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 6,
+    "rate": 0.375,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 4,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "sub_tr_05",
+        "source": "Sayın müdürüm, siz bu sözleşmeyi imzalamadan toplantıyı bitiremeyiz.",
+        "pivot_english": "Mr. Director, we can't finish this meeting until you sign this contract.",
+        "hypothesis": "დჲჟოჲეთნ დპვკრჲპ, ნვ მჲზვმ ეა დჲ ჟოპვმვ ეჲკარჲ ნვ ოჲდლვენვქ კჲნტრაკ.",
+        "decoded_cyrillic": "господин гректор, не можем да го спреме докато не погледнеш конфтак."
+      },
+      {
+        "item_id": "sub_tr_07",
+        "source": "Lütfen siz oturun, ben doktoru hemen çağırıp geleyim.",
+        "pivot_english": "Please sit down, and I'll get the doctor right away.",
+        "hypothesis": "მჲლწ გთ ჟვდართ, ა აჱ ღვ ოჲჱვმა დ-ოქრჲპ.",
+        "decoded_cyrillic": "моля ви сегати, а аз ще позема г-пштор."
+      },
+      {
+        "item_id": "sub_tr_08",
+        "source": "O bugün hastaneden erken çıktı ve kimseye haber vermeden Batum'a doğru yola koyuldu.",
+        "pivot_english": "He left the hospital early today and left for Batum without telling anyone.",
+        "hypothesis": "გჟვ ჲჟრაგთლ ჟვ ჲრ ბჲლნთუარა ნა ნაოპაგთლ ევნ თ ჲოთრალა ჱა ბჲტჲმ, ნჲ ნვ კაზალ ნთკჲვ.",
+        "decoded_cyrillic": "все оставил се от болницата на направил ден и опитала за бофом, но не кажал никое."
+      },
+      {
+        "item_id": "sub_tr_09",
+        "source": "Avukatımız duruşmadan sonra onunla yalnız görüşmek istediğini söyledi.",
+        "pivot_english": "Our lawyer said you wanted to talk to him alone after the trial.",
+        "hypothesis": "ნაქარა ადვოკატა კაჱა, ფვ თჟკაქ ეა დჲგჲპთქ ჟ ნვდჲ ჱავენჲ ჟლვე ჟლსქაგა.",
+        "decoded_cyrillic": "нашата агепкафа каза, че искаш да говориш с него заедно след слушава."
+      },
+      {
+        "item_id": "sub_tr_14",
+        "source": "Mührü incelediler.",
+        "pivot_english": "They examined the seal.",
+        "hypothesis": "ჲჟრაგთჳა ოაპკა.",
+        "decoded_cyrillic": "оставиха парка."
+      },
+      {
+        "item_id": "sub_tr_16",
+        "source": "On yıl boyunca aradığımız kayıp el yazması uzak bir arşivde değil, tam arkamızdaki kilitli dolaptaymış.",
+        "pivot_english": "The missing manuscript we've been searching for over a decade isn't in some remote archive, it's in a locked cabinet right behind us.",
+        "hypothesis": "თჱფვჱნანთწ პაბჲრა, კჲწრჲ ბწჳმვ ეყპზთლთ ოჲგვფვ ჲრ 10 დჲეთნთ, ნვ ვ გ ნვკჲ£ა ჲჟრანალნა არქივმა,",
+        "decoded_cyrillic": "изчезнания работа, която бяхме държили повече от 10 години, не е в неко£а останална атшйема,"
+      }
+    ]
   },
   "subtitle_nllb3.3b-pivot_tr-ka_20261211": {
     "n": 16,
     "pseudo_georgian_count": 6,
     "rate": 0.375,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 4,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "sub_tr_05",
@@ -10427,6 +10888,8 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
     "examples": []
   },
   "subtitle_nllb600m-farabi-lora_tr-ka_20261211": {
@@ -10434,13 +10897,92 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
     "examples": []
+  },
+  "subtitle_nllb600m-pivot-noarchaic_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 4,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "subtitle_nllb600m-pivot-rerun_tr-ka_20261211": {
+    "n": 16,
+    "pseudo_georgian_count": 8,
+    "rate": 0.5,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 6,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "sub_tr_01",
+        "source": "Gece yarısı kapıyı çalan kişi, yıllardır aradığımız kardeşim değildi — babamdı.",
+        "pivot_english": "The one who knocked on the door in the middle of the night wasn't my brother we'd been looking for for years. It was my father.",
+        "hypothesis": "რჲი, კჲი ზურგა კარზე შუა ღამით, ნვ ვ ჟრამვ ჟრამვ, კჲთრჲ დჲეთნთ დჲეთნთ ეძივმვ, არამედ ვ მამა.",
+        "decoded_cyrillic": "той, кой жцтва катжд ыца щамйи, не е стаме стаме, които години години дюйеме, атамдг е мама."
+      },
+      {
+        "item_id": "sub_tr_05",
+        "source": "Sayın müdürüm, siz bu sözleşmeyi imzalamadan toplantıyı bitiremeyiz.",
+        "pivot_english": "Principal, we can't close the meeting without you signing this contract.",
+        "hypothesis": "ნვ მჲდავ ეა ჟოპვვმ ჟრგჲრა ეა ნვ ჟრთმამ.",
+        "decoded_cyrillic": "не могае да спреем ствота да не стимам."
+      },
+      {
+        "item_id": "sub_tr_07",
+        "source": "Lütfen siz oturun, ben doktoru hemen çağırıp geleyim.",
+        "pivot_english": "Please sit down, I'll call the doctor right away.",
+        "hypothesis": "მჲლწ ეა ჟვ ჟლვექ, ოპვე ეა ჟვ ზვამ ეჲკრჲრ.",
+        "decoded_cyrillic": "моля да се следш, пред да се жеам доктот."
+      },
+      {
+        "item_id": "sub_tr_08",
+        "source": "O bugün hastaneden erken çıktı ve kimseye haber vermeden Batum'a doğru yola koyuldu.",
+        "pivot_english": "He got out of the hospital early today and headed for Batum without telling anyone.",
+        "hypothesis": "რჲი თჱდლვჱგა ჲე ჲბვნვნარა ჟალთ და გყპნა ნა ბათუმ, ნთკაკჲ ნვ დჲ ნაოპაგთ.",
+        "decoded_cyrillic": "той изглезва од обенената сали га върна на баицм, никако не го направи."
+      },
+      {
+        "item_id": "sub_tr_09",
+        "source": "Avukatımız duruşmadan sonra onunla yalnız görüşmek istediğini söyledi.",
+        "pivot_english": "Our lawyer said he wanted to see her alone after the trial.",
+        "hypothesis": "ჲვკაჲრჲ მთ დჲგჲპთ, ფვ თჟკა ეა დჲ გთეთქა ჲეალთ ჲე ჟრგჲრა.",
+        "decoded_cyrillic": "оекаото ми говори, че иска да го видиша одали од ствота."
+      },
+      {
+        "item_id": "sub_tr_13",
+        "source": "O içer.",
+        "pivot_english": "He drinks.",
+        "hypothesis": "რჲი სვამ.",
+        "decoded_cyrillic": "той уеам."
+      },
+      {
+        "item_id": "sub_tr_14",
+        "source": "Mührü incelediler.",
+        "pivot_english": "They examined the seal.",
+        "hypothesis": "ჲჟჟჟრთვნ ჟჲპარა.",
+        "decoded_cyrillic": "оссстиен сората."
+      },
+      {
+        "item_id": "sub_tr_16",
+        "source": "On yıl boyunca aradığımız kayıp el yazması uzak bir arşivde değil, tam arkamızdaki kilitli dolaptaymış.",
+        "pivot_english": "The missing manuscript we've been looking for for ten years wasn't in a remote archive, it was in a locked closet right behind us.",
+        "hypothesis": "ნაპაგალჲ ნაპაგალჲ, კჲთრჲ ეძიეთ 10 დჲეთნთ, ნვ ბვქვ ფსკვნვნარაჲ არქივჲ, ნაპაგალჲ ეყარა ნა ნაპაგალჲ კარაბჲ.",
+        "decoded_cyrillic": "наравало наравало, които дюйди 10 години, не беше чукененатао атшйео, наравало дъата на наравало катабо."
+      }
+    ]
   },
   "subtitle_nllb600m-pivot_tr-ka_20261211": {
     "n": 16,
     "pseudo_georgian_count": 8,
     "rate": 0.5,
     "references_flagged": 0,
+    "decoded_bulgarian_count": 5,
+    "references_decoded_bulgarian": 0,
     "examples": [
       {
         "item_id": "sub_tr_01",

@@ -1,0 +1,305 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb3.3b-farabi-lora",
+  "system_b_id": "nllb3.3b-direct",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 28.964859284089616,
+    "bleu_bp": 0.9497940813823138,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 44.351243182459974,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 29.53658692447639,
+    "bleu_bp": 0.9456885968484517,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 44.397232486352415,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9907736438344619,
+    "empty_count": 1,
+    "low_target_script_count": 1,
+    "high_source_script_count": 6,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 7,
+    "any_flag_rate": 0.00691699604743083,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7267,
+        "source_script_ratio": 0.2733,
+        "source_copy_jaccard": 0.1621,
+        "length_ratio": 1.0476,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ფილმიდან ორი სიმღერა, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისთვის. სტუდიამ Lionsgate მიიღო 26 ნომინაცია - და ეს ყველა სხვა სტუდიას აღემატება."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6667,
+        "source_script_ratio": 0.3333,
+        "source_copy_jaccard": 0.1545,
+        "length_ratio": 1.0,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა დააფუძნა AstroNet Radio, როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5735,
+        "source_script_ratio": 0.4265,
+        "source_copy_jaccard": 0.2593,
+        "length_ratio": 1.1447,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა გადაცემებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7313,
+        "source_script_ratio": 0.2687,
+        "source_copy_jaccard": 0.1345,
+        "length_ratio": 0.939,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "ლაკჰა სინგჰმა მომღერალ რაჯუ ქანდელვალთან ერთად chhappan bhog bhajan შეასრულა."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7466,
+        "source_script_ratio": 0.2534,
+        "source_copy_jaccard": 0.1078,
+        "length_ratio": 1.071,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "ხუთშაბათს ტოკიოს თამაშების შოუს გახსნის პრეზენტაციაზე Nintendo-ს პრეზიდენტმა Satoru Iwata-მ კომპანიის ახალი Nintendo Revolution კონსოლის კონტროლის დიზაინი გამოავლინა."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7055,
+        "source_script_ratio": 0.2945,
+        "source_copy_jaccard": 0.1825,
+        "length_ratio": 1.044,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS- ს და Sporting Shooters Association of Australia (NSW) Inc- ს ერთობლივი მუშაობით სპორტული ნადირობის გაერთიანების ნადირობის პროგრამის ფარგლებში კვალიფიციური მოხალისეები შეუერთდნენ გუნდს."
+      },
+      {
+        "item_id": "flores_test_0465",
+        "flags": [
+          "empty_output"
+        ],
+        "target_script_ratio": 0.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.0,
+        "source": "Mısır Ölüler Vadisi'ndeki Giza Platosu veya \"Giza Nekropolü\" birkaç tane piramit (büyük piramit en büyüğüdür), birkaç tane küçük mezar, birkaç ibadethane ve büyük Sfenks'i içerir.",
+        "hypothesis": ""
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9916251522449027,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 8,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 10,
+    "any_flag_rate": 0.009881422924901186,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7197,
+        "source_script_ratio": 0.2803,
+        "source_copy_jaccard": 0.164,
+        "length_ratio": 1.0265,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, ნომინირებულია საუკეთესო ორიგინალური სიმღერისთვის. სტუდია Lionsgate-მა მიიღო 26 ნომინაცია - და ეს ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7465,
+        "source_script_ratio": 0.2535,
+        "source_copy_jaccard": 0.1278,
+        "length_ratio": 0.9341,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "მან პოლიციელებს 150 მეტრის მოშორებით მდებარე შავი Oldsmobile Intrigue-ისკენ მიიყვანა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6552,
+        "source_script_ratio": 0.3448,
+        "source_copy_jaccard": 0.156,
+        "length_ratio": 1.0,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet- მა შექმნა AstroNet Radio, როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5972,
+        "source_script_ratio": 0.4028,
+        "source_copy_jaccard": 0.2456,
+        "length_ratio": 1.2105,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა ისეთ გადაცემებზე, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5294,
+        "source_script_ratio": 0.4706,
+        "source_copy_jaccard": 0.2642,
+        "length_ratio": 0.9756,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "ლაკჰა სინგმა იმღერა chhappan bhog bhajan მომღერალ Raju Khandelwal- ის თანხლებით."
+      },
+      {
+        "item_id": "flores_test_0294",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.0651,
+        "source": "Deneme gözlemlenirken ve verimliliği değerlendirilirken tamamlayıcı böcek ilaçlama denemesinde görev alan avcıların korucular tarafından yakından denetlenmesi planlandı.",
+        "hypothesis": "ექსპერიმენტის დაკვირვებისა და ეფექტურობის შეფასების დროს, მტაცებლების მკაცრი კონტროლი დაგეგმილი იყო მფარველების მიერ, რომლებიც მონაწილეობდნენ სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო"
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7055,
+        "source_script_ratio": 0.2945,
+        "source_copy_jaccard": 0.1825,
+        "length_ratio": 1.0385,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS და Sporting Shooters Association of Australia (NSW) Inc-ის ერთობლივი მუშაობით, სპორტული ნადირობის გაერთიანების ნადირობის პროგრამის ფარგლებში, გუნდს კვალიფიციური მოხალისეები შეუერთდნენ."
+      },
+      {
+        "item_id": "flores_test_0753",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7312,
+        "source_script_ratio": 0.2688,
+        "source_copy_jaccard": 0.1465,
+        "length_ratio": 0.9224,
+        "source": "Turnuvalar ve polo maçlarına nereden bilet alınacağı hakkındaki haberler için Asociacion Argentina de Polo'ya bakın.",
+        "hypothesis": "ტურნირებისა და პოლო მატჩების ბილეთების შესახებ ინფორმაციის მისაღებად ეწვიეთ Asociacion Argentina de Polo-ს."
+      },
+      {
+        "item_id": "flores_test_0774",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6911,
+        "source_script_ratio": 0.3089,
+        "source_copy_jaccard": 0.1343,
+        "length_ratio": 1.0741,
+        "source": "North Shore plajları (North Harbour bölgesindeki) Pasifik Okyanusu'ndadır ve kuzeyde bulunan Long Bay'den güneydeki Devonport'a uzanır.",
+        "hypothesis": "North Shore-ის სანაპიროები (North Harbour-ის ტერიტორიაზე) მდებარეობს წყნარ ოკეანეში და გრძელდება ჩრდილოეთით Long Bay-დან სამხრეთით Devonport-მდე."
+      },
+      {
+        "item_id": "flores_test_0833",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.7273,
+        "source": "Yıl boyunca hamur işlerinin içine konularak pişirilen elmalar ve yazın kendini gösteren kirazlar ve erikler ile meyveli hamur işleri yaygındır.",
+        "hypothesis": "ნამცხვარი, რომელიც მთელი წლის განმავლობაში ნამცხვარში შედის, ხილის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვ"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 28.964859284089616,
+      "ci_low": 28.04674309008948,
+      "ci_high": 29.88305127195491
+    },
+    "system_b": {
+      "point": 29.53658692447639,
+      "ci_low": 28.62500234160939,
+      "ci_high": 30.43016842198465
+    },
+    "delta_a_minus_b": {
+      "point": -0.5717276403867722,
+      "ci_low": -1.0575913751409318,
+      "ci_high": -0.08803926685998271,
+      "p_a_gt_b": 0.0106,
+      "p_b_gt_a": 0.9894
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 44.351243182459974,
+      "ci_low": 43.66441617721594,
+      "ci_high": 45.054095400173246
+    },
+    "system_b": {
+      "point": 44.397232486352415,
+      "ci_low": 43.69755326459041,
+      "ci_high": 45.08836589408935
+    },
+    "delta_a_minus_b": {
+      "point": -0.0459893038924406,
+      "ci_low": -0.4569916826706085,
+      "ci_high": 0.37712107689178037,
+      "p_a_gt_b": 0.415,
+      "p_b_gt_a": 0.585
+    }
+  }
+}

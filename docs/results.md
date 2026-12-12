@@ -20,21 +20,37 @@ FLORES-200 devtest, N = 1,012 per direction, 281 article clusters. Beam 4 for ev
 | tr-ka | 25.15 [24.24, 26.02] | 24.57 [23.67, 25.45] | +0.58 [+0.12, +1.03] * | 41.20 [40.48, 41.93] | 40.63 [39.90, 41.36] | +0.57 [+0.14, +1.00] * |
 | ka-tr | 18.99 [18.12, 19.89] | 18.69 [17.77, 19.64] | +0.30 [-0.15, +0.76] | 40.65 [39.92, 41.39] | 39.97 [39.24, 40.70] | +0.67 [+0.30, +1.05] * |
 
+Same adapter recipe on frozen NLLB-3.3B (scale check):
+
+| Direction | LoRA-3.3B BLEU | 3.3B direct BLEU | Δ vs direct | 3.3B pivot BLEU | Δ vs pivot | Δ chrF++ vs direct |
+|---|---|---|---|---|---|---|
+| tr-ka | 28.96 [28.05, 29.88] | 29.54 [28.63, 30.43] | -0.57 [-1.06, -0.09] * | 28.57 [27.51, 29.62] | +0.40 [-0.41, +1.22] | -0.05 [-0.46, +0.38] |
+| ka-tr | 24.84 [23.83, 25.83] | 23.49 [22.49, 24.49] | +1.34 [+0.82, +1.86] * | 24.86 [23.81, 25.91] | -0.02 [-0.79, +0.74] | +1.54 [+1.17, +1.92] * |
+
+3.3B adapter: rank 16, 9,437,184 trainable params (0.2813% of 3,354,300,416); same data, epochs, learning rate and seed as the 600M adapter; train 16 min.
+
 Adapter: rank 16, alpha 16, modules q_proj, v_proj, 2,359,296 trainable params (0.3821% of 617,433,088); 28,290 bidirectional license-clean OPUS examples, 2 epochs, seed 20261209.
 
 ## 3. Output-language audit: Cyrillic text written in Georgian letters (tr→ka)
 
 Counted by archaic letters ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1–U+10F6), which no FLORES reference contains. A Unicode-script check passes these outputs because every character is Georgian-block.
 
-| System | FLORES devtest | Subtitle slice (16) |
-|---|---|---|
-| madlad3b-direct | 756/1012 | 15/16 |
-| madlad3b-pivot | 640/1012 | 14/16 |
-| nllb3.3b-direct | 0/1012 | 0/16 |
-| nllb3.3b-pivot | 39/1012 | 6/16 |
-| nllb600m-direct | 0/1012 | 0/16 |
-| nllb600m-farabi-lora | 0/1012 | 0/16 |
-| nllb600m-pivot | 7/1012 | 8/16 |
+Second column per slice: outputs that decode (by alphabet position) to text dominated by Bulgarian function words, a detector that does not depend on the archaic letters.
+
+| System | FLORES: archaic letters | FLORES: decodes to Bulgarian | Subtitles: archaic | Subtitles: Bulgarian |
+|---|---|---|---|---|
+| madlad3b-direct | 756/1012 | 673/1012 | 15/16 | 13/16 |
+| madlad3b-pivot | 640/1012 | 561/1012 | 14/16 | 14/16 |
+| nllb3.3b-direct | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb3.3b-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb3.3b-pivot | 39/1012 | 36/1012 | 6/16 | 4/16 |
+| nllb3.3b-pivot-noarchaic | 0/1012 | 22/1012 | 0/16 | 3/16 |
+| nllb3.3b-pivot-rerun | 39/1012 | 35/1012 | 6/16 | 4/16 |
+| nllb600m-direct | 0/1012 | 1/1012 | 0/16 | 0/16 |
+| nllb600m-farabi-lora | 0/1012 | 1/1012 | 0/16 | 0/16 |
+| nllb600m-pivot | 7/1012 | 9/1012 | 8/16 | 5/16 |
+| nllb600m-pivot-noarchaic | 0/1012 | 2/1012 | 0/16 | 4/16 |
+| nllb600m-pivot-rerun | 7/1012 | 8/1012 | 8/16 | 6/16 |
 
 ## 4. COMET (Unbabel/wmt22-comet-da)
 
@@ -108,4 +124,15 @@ Council verdict rates (95% clustered bootstrap CIs):
 |---|---|---|---|---|---|---|
 | tr-ka | 17.60 [14.17, 21.08] | 16.88 [12.82, 20.71] | +0.72 [-1.39, +3.26] | 35.53 [32.29, 38.61] | 35.00 [32.33, 37.97] | +0.53 [-1.06, +2.04] |
 | ka-tr | 17.17 [12.72, 21.97] | 19.66 [15.13, 24.45] | -2.49 [-3.73, -0.92] * | 38.28 [35.22, 42.01] | 40.66 [37.31, 44.77] | -2.38 [-3.50, -1.36] * |
+
+## 7. Can decoding fix the pseudo-Georgian? Ban every token with an archaic letter in pivot pass 2
+
+Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_words_ids` = every vocabulary token containing U+10F1–U+10F6. The control re-decodes pass 2 on the same GPU and batch size without the ban, so hardware/bf16 differences are not mistaken for the ban's effect.
+
+| Model | Run | Archaic letters | Decodes to Bulgarian | BLEU | Δ BLEU ban − control | Δ chrF++ |
+|---|---|---|---|---|---|---|
+| nllb600m | control (no ban) | 7/1012 | 8/1012 | 25.89 [24.94, 26.83] |  |  |
+| nllb600m | ban archaic tokens | 0/1012 | 2/1012 | 25.91 [24.96, 26.85] | +0.02 [-0.01, +0.07] | +0.07 [+0.00, +0.18] * |
+| nllb3.3b | control (no ban) | 39/1012 | 35/1012 | 28.63 [27.57, 29.72] |  |  |
+| nllb3.3b | ban archaic tokens | 0/1012 | 22/1012 | 28.84 [27.79, 29.91] | +0.21 [+0.08, +0.35] * | +0.25 [+0.07, +0.45] * |
 

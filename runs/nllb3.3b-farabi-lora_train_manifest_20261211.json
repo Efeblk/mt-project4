@@ -1,0 +1,43 @@
+{
+  "timestamp_utc": "2026-12-12T02:58:58.944769+00:00",
+  "pair_id": "tr_ka",
+  "model_id": "facebook/nllb-200-3.3B",
+  "backbone_kind": "nllb",
+  "lora": {
+    "r": 16,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 9437184,
+    "total_params": 3354300416,
+    "trainable_pct": 0.2813
+  },
+  "hyperparams": {
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "seed": 20261209
+  },
+  "n_train_examples": 28290,
+  "n_dev_examples": 1192,
+  "train_metrics": {
+    "train_runtime": 978.4972,
+    "train_samples_per_second": 57.823,
+    "train_steps_per_second": 1.809,
+    "total_flos": 4.332682598508134e+16,
+    "train_loss": 3.2365568064026915,
+    "epoch": 2.0
+  },
+  "eval_metrics": {
+    "eval_loss": 1.4655861854553223,
+    "eval_runtime": 8.1069,
+    "eval_samples_per_second": 147.036,
+    "eval_steps_per_second": 9.251,
+    "epoch": 2.0
+  },
+  "adapter_dir": "checkpoints/nllb3.3b_farabi_lora_tr_ka/best_adapter"
+}

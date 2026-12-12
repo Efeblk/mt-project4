@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-12-12T03:08:02.513901+00:00",
+  "frozen": true,
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "source_variety": "tr_TR",
+  "target_variety": "ka_GE",
+  "route": "adapted_direct",
+  "system_id": "nllb3.3b-farabi-lora",
+  "model_id": "facebook/nllb-200-3.3B",
+  "model_commit_hash": null,
+  "backbone_kind": "nllb",
+  "adapter_path": "checkpoints/nllb3.3b_farabi_lora_tr_ka/best_adapter",
+  "decoding": {
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 16
+  },
+  "n_items": 16,
+  "elapsed_seconds": 2.71,
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "dtype": "torch.bfloat16"
+  }
+}

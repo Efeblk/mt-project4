@@ -57,6 +57,22 @@ def main() -> None:
             b, c = s["paired_bootstrap_bleu"], s["paired_bootstrap_chrf_pp"]
             L.append(f"| {d} | {ci(b['system_a'])} | {ci(b['system_b'])} | {delta(b)} | "
                      f"{ci(c['system_a'])} | {ci(c['system_b'])} | {delta(c)} |")
+    rows33 = [(d, load(RUNS / f"score_nllb3.3b_farabi_vs_direct_{d}_test_20261211.json"),
+               load(RUNS / f"score_nllb3.3b_farabi_vs_pivot_{d}_test_20261211.json")) for d in DIRS]
+    if any(r[1] for r in rows33):
+        L += ["", "Same adapter recipe on frozen NLLB-3.3B (scale check):", "",
+              "| Direction | LoRA-3.3B BLEU | 3.3B direct BLEU | Δ vs direct | 3.3B pivot BLEU | Δ vs pivot | Δ chrF++ vs direct |",
+              "|---|---|---|---|---|---|---|"]
+        for d, sd, sp in rows33:
+            if sd and sp:
+                b, bp, c = sd["paired_bootstrap_bleu"], sp["paired_bootstrap_bleu"], sd["paired_bootstrap_chrf_pp"]
+                L.append(f"| {d} | {ci(b['system_a'])} | {ci(b['system_b'])} | {delta(b)} | {ci(bp['system_b'])} | {delta(bp)} | {delta(c)} |")
+        m33 = load(RUNS / "nllb3.3b-farabi-lora_train_manifest_20261211.json")
+        if m33:
+            lo = m33["lora"]
+            L += ["", f"3.3B adapter: rank {lo['r']}, {lo['trainable_params']:,} trainable params ({lo['trainable_pct']}% of "
+                      f"{lo['total_params']:,}); same data, epochs, learning rate and seed as the 600M adapter; "
+                      f"train {m33['train_metrics'].get('train_runtime', 0) / 60:.0f} min."]
     man = load(RUNS / "nllb600m-farabi-lora_train_manifest_20261211.json")
     if man:
         lo = man["lora"]
@@ -71,15 +87,18 @@ def main() -> None:
         L += ["## 3. Output-language audit: Cyrillic text written in Georgian letters (tr→ka)", "",
               "Counted by archaic letters ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1–U+10F6), which no FLORES reference contains. "
               "A Unicode-script check passes these outputs because every character is Georgian-block.", "",
-              "| System | FLORES devtest | Subtitle slice (16) |", "|---|---|---|"]
+              "Second column per slice: outputs that decode (by alphabet position) to text dominated by Bulgarian "
+              "function words, a detector that does not depend on the archaic letters.", "",
+              "| System | FLORES: archaic letters | FLORES: decodes to Bulgarian | Subtitles: archaic | Subtitles: Bulgarian |",
+              "|---|---|---|---|---|"]
         systems = sorted({k.replace("subtitle_", "").replace("_tr-ka_test_20261211", "").replace("_tr-ka_20261211", "")
                           for k in aud})
         for sysid in systems:
             f = aud.get(f"{sysid}_tr-ka_test_20261211")
             sub = aud.get(f"subtitle_{sysid}_tr-ka_20261211")
-            fs = f"{f['pseudo_georgian_count']}/{f['n']}" if f else "–"
-            ss = f"{sub['pseudo_georgian_count']}/{sub['n']}" if sub else "–"
-            L.append(f"| {sysid} | {fs} | {ss} |")
+            cnt = lambda x, k: f"{x[k]}/{x['n']}" if x and k in x else "–"
+            L.append(f"| {sysid} | {cnt(f, 'pseudo_georgian_count')} | {cnt(f, 'decoded_bulgarian_count')} | "
+                     f"{cnt(sub, 'pseudo_georgian_count')} | {cnt(sub, 'decoded_bulgarian_count')} |")
         L.append("")
 
     comets = sorted(glob.glob(str(RUNS / "comet_*_test_20261211.json")))
@@ -146,6 +165,26 @@ def main() -> None:
         for d, s in fg:
             b, c = s["paired_bootstrap_bleu"], s["paired_bootstrap_chrf_pp"]
             L.append(f"| {d} | {ci(b['system_a'])} | {ci(b['system_b'])} | {delta(b)} | {ci(c['system_a'])} | {ci(c['system_b'])} | {delta(c)} |")
+        L.append("")
+
+    bans = [(m, load(RUNS / f"score_{m}_pivot_noarchaic_vs_rerun_tr-ka_test_20261211.json")) for m in ("nllb600m", "nllb3.3b")]
+    if aud and any(b for _, b in bans):
+        L += ["## 7. Can decoding fix the pseudo-Georgian? Ban every token with an archaic letter in pivot pass 2", "",
+              "Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_words_ids` = every vocabulary "
+              "token containing U+10F1–U+10F6. The control re-decodes pass 2 on the same GPU and batch size without the "
+              "ban, so hardware/bf16 differences are not mistaken for the ban's effect.", "",
+              "| Model | Run | Archaic letters | Decodes to Bulgarian | BLEU | Δ BLEU ban − control | Δ chrF++ |", "|---|---|---|---|---|---|---|"]
+        for m, sc in bans:
+            if not sc:
+                continue
+            b, c = sc["paired_bootstrap_bleu"], sc["paired_bootstrap_chrf_pp"]
+            for label, key, run in (("control (no ban)", "system_b", f"{m}-pivot-rerun_tr-ka_test_20261211"),
+                                    ("ban archaic tokens", "system_a", f"{m}-pivot-noarchaic_tr-ka_test_20261211")):
+                a = aud.get(run, {})
+                dl = delta(b) if key == "system_a" else ""
+                dc = delta(c) if key == "system_a" else ""
+                L.append(f"| {m} | {label} | {a.get('pseudo_georgian_count', '–')}/1012 | {a.get('decoded_bulgarian_count', '–')}/1012 | "
+                         f"{ci(b[key])} | {dl} | {dc} |")
         L.append("")
 
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")

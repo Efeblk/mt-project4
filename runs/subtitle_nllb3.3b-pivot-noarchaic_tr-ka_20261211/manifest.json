@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-12T02:36:55Z",
+  "frozen": true,
+  "system_id": "nllb3.3b-pivot-noarchaic",
+  "model_id": "facebook/nllb-200-3.3B",
+  "route": "pivot",
+  "pass1": "reused unchanged from runs/subtitle_nllb3.3b-pivot_tr-ka_20261211 (pivot_english)",
+  "pass2": "eng_Latn -> kat_Geor with bad_words_ids = all tokens containing U+10F1-U+10F6",
+  "n_banned_tokens": 37,
+  "decoding": {
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 16
+  },
+  "n_items": 16,
+  "elapsed_seconds": 7.96,
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "dtype": "bfloat16"
+  }
+}

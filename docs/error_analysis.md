@@ -21,12 +21,26 @@ Counts (outputs containing ჱ–ჶ):
 |---|---|
 | madlad3b-direct_tr-ka_test_20261211 | 756 / 1012 |
 | madlad3b-pivot_tr-ka_test_20261211 | 640 / 1012 |
+| nllb3.3b-pivot-rerun_tr-ka_test_20261211 | 39 / 1012 |
 | nllb3.3b-pivot_tr-ka_test_20261211 | 39 / 1012 |
+| nllb600m-pivot-rerun_tr-ka_test_20261211 | 7 / 1012 |
 | nllb600m-pivot_tr-ka_test_20261211 | 7 / 1012 |
 | subtitle_madlad3b-direct_tr-ka_20261211 | 15 / 16 |
 | subtitle_madlad3b-pivot_tr-ka_20261211 | 14 / 16 |
+| subtitle_nllb3.3b-pivot-rerun_tr-ka_20261211 | 6 / 16 |
 | subtitle_nllb3.3b-pivot_tr-ka_20261211 | 6 / 16 |
+| subtitle_nllb600m-pivot-rerun_tr-ka_20261211 | 8 / 16 |
 | subtitle_nllb600m-pivot_tr-ka_20261211 | 8 / 16 |
+
+### A2. Banning the archaic letters hides the tell, not the error (NLLB-3.3B pivot, pass 2 re-decoded)
+
+With every token containing ჱ–ჶ banned, 22 of the 39 flagged outputs are still Bulgarian, now spelled with modern letters only (e.g. каза is now spelled კაზა, with ზ in place of ჱ), so the archaic-letter audit reports 0. Only the decode-and-count-Bulgarian-words detector still sees them. See `docs/results.md` §7.
+
+| Item | Control output (no ban) | With ban | Ban output read back as Cyrillic |
+|---|---|---|---|
+| flores_test_0006 | რჲი კაჱა, ფვ ნაოპაგთ ვენჲ-ფაი კარჲგვ. | კაზა, ფვ ვ ნაოპაგთლ ევრვ-თეაპთ. | кажа, че е направил дете-идари. |
+| flores_test_0040 | პაეაპარატთ ჟა დჲ ჱაბჲპალთ, ნაოპაგალთ ჟა ბჲლნთ კსგვრვ გ თთბეთ, თჱბწდა გ ნეპალ თ აპვჟრვნ გ ინდთწ. | პაეაპარატთ ჟა სბთლთ, ნაოპაგვნ ჟა რანვჟკთ პსკ გ ტიბეთ, ჟა სბთლთ გ ნეპალ თ ჟა აპვჟრვნ გ ინდთ£ა. | радаратафи са убили, направен са танески рук в фйбди, са убили в ндрал и са арестен в йнги£а. |
+| flores_test_0081 | ნვჟვნარა ჳაპვჟკანჟკთწ ჟრჲპ კაჱგა, ფვ ჟვპთ ნვ ოჲჱნსგა ნთკაკგა ოპვმვნკა ჱა ლანდრა. | ნვჟვნარა ქთრანჟკთწ ჟრვნრ (NHC) კაზა, ფვ ჟვპრარა ნვ ოპთჟრთგსგა ნთკაკყგ ოპვჟრთგწრა ნა ლანდრა. | несената шитанския стент (NHC) кажа, че сертата не пристивува никакъв престивята на лангта. |
 
 ## B. What the English intermediate throws away (subtitle slice, NLLB-600M)
 

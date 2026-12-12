@@ -107,7 +107,19 @@ def train_farabi_lora(
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    # 5% linear warmup, as a step count: newer transformers dropped `warmup_ratio`.
+    import inspect
+    import math
+
+    total_steps = math.ceil(math.ceil(len(train_ds) / batch_size) / grad_accum_steps * epochs)
+    warmup_kw = (
+        {"warmup_ratio": 0.05}
+        if "warmup_ratio" in inspect.signature(Seq2SeqTrainingArguments.__init__).parameters
+        else {"warmup_steps": max(1, int(0.05 * total_steps))}
+    )
+
     args = Seq2SeqTrainingArguments(
+        **warmup_kw,
         output_dir=str(out_path / "trainer_state"),
         num_train_epochs=epochs,
         learning_rate=learning_rate,
@@ -127,7 +139,6 @@ def train_farabi_lora(
         logging_steps=25,
         seed=seed,
         report_to="none",
-        warmup_ratio=0.05,
         lr_scheduler_type="cosine",
     )
 

@@ -26,7 +26,9 @@ M33 = "facebook/nllb-200-3.3B"
 M600 = "facebook/nllb-200-distilled-600M"
 ADAPTER_DIR = "checkpoints/nllb3.3b_farabi_lora_tr_ka"
 NEW_PREFIXES = ("nllb600m-pivot-noarchaic", "nllb3.3b-pivot-noarchaic", "subtitle_nllb600m-pivot-noarchaic",
-                "subtitle_nllb3.3b-pivot-noarchaic", "nllb3.3b-farabi-lora", "subtitle_nllb3.3b-farabi-lora")
+                "subtitle_nllb3.3b-pivot-noarchaic", "nllb3.3b-farabi-lora", "subtitle_nllb3.3b-farabi-lora",
+                "nllb600m-pivot-rerun", "nllb3.3b-pivot-rerun", "subtitle_nllb600m-pivot-rerun",
+                "subtitle_nllb3.3b-pivot-rerun")
 
 os.environ.setdefault("USE_TF", "0")
 os.environ.setdefault("TRANSFORMERS_NO_TF", "1")
@@ -64,21 +66,22 @@ def setup() -> None:
     sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
 
 
-def ban_step(model_id: str, tag: str) -> None:
+def ban_step(model_id: str, tag: str, ban: bool = True) -> None:
     """Re-run ONLY pivot pass 2 (eng_Latn -> kat_Geor) from the saved English strings, banning every
     vocabulary token that contains a non-modern Georgian letter (U+10F1-U+10F6). Pass 1 is unchanged."""
     import torch
     import transformers
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-    jobs = [(f"runs/{tag}-pivot_tr-ka_test_{TS}", f"runs/{tag}-pivot-noarchaic_tr-ka_test_{TS}"),
-            (f"runs/subtitle_{tag}-pivot_tr-ka_{TS}", f"runs/subtitle_{tag}-pivot-noarchaic_tr-ka_{TS}")]
+    suffix = "noarchaic" if ban else "rerun"  # rerun = same hardware/batching, no ban (control)
+    jobs = [(f"runs/{tag}-pivot_tr-ka_test_{TS}", f"runs/{tag}-pivot-{suffix}_tr-ka_test_{TS}"),
+            (f"runs/subtitle_{tag}-pivot_tr-ka_{TS}", f"runs/subtitle_{tag}-pivot-{suffix}_tr-ka_{TS}")]
     if all((WORK / out / "predictions.jsonl").exists() for _, out in jobs):
         return
     tok = AutoTokenizer.from_pretrained(model_id)
     model = AutoModelForSeq2SeqLM.from_pretrained(model_id, torch_dtype=torch.bfloat16).to("cuda").eval()
     banned_chars = {chr(c) for c in range(0x10F1, 0x10F7)}
-    banned = [[i] for t, i in tok.get_vocab().items() if any(ch in banned_chars for ch in t)]
+    banned = [[i] for t, i in tok.get_vocab().items() if any(ch in banned_chars for ch in t)] if ban else []
     print(f"{tag}: banning {len(banned)} vocabulary tokens", flush=True)
     tok.src_lang = "eng_Latn"
     bos = tok.convert_tokens_to_ids("kat_Geor")
@@ -91,20 +94,21 @@ def ban_step(model_id: str, tag: str) -> None:
             enc = tok(en, return_tensors="pt", padding=True, truncation=True, max_length=512).to("cuda")
             with torch.inference_mode():
                 out = model.generate(**enc, forced_bos_token_id=bos, num_beams=4, max_new_tokens=256,
-                                     do_sample=False, bad_words_ids=banned)
+                                     do_sample=False, **({"bad_words_ids": banned} if banned else {}))
             hyps += [s.strip() for s in tok.batch_decode(out, skip_special_tokens=True)]
         el = time.perf_counter() - t0
         od = WORK / out_dir
         od.mkdir(parents=True, exist_ok=True)
         with (od / "predictions.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
             for r, h in zip(rows, hyps):
-                r = dict(r, hypothesis=h, system_id=f"{tag}-pivot-noarchaic", latency_ms=round(1000 * el / len(rows), 2))
+                r = dict(r, hypothesis=h, system_id=f"{tag}-pivot-{suffix}", latency_ms=round(1000 * el / len(rows), 2))
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
         (od / "manifest.json").write_text(json.dumps({
             "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "frozen": True,
-            "system_id": f"{tag}-pivot-noarchaic", "model_id": model_id, "route": "pivot",
+            "system_id": f"{tag}-pivot-{suffix}", "model_id": model_id, "route": "pivot",
             "pass1": f"reused unchanged from {src_dir} (pivot_english)",
-            "pass2": "eng_Latn -> kat_Geor with bad_words_ids = all tokens containing U+10F1-U+10F6",
+            "pass2": ("eng_Latn -> kat_Geor with bad_words_ids = all tokens containing U+10F1-U+10F6" if ban
+                      else "eng_Latn -> kat_Geor, no ban (control: same GPU and batching as the ban run)"),
             "n_banned_tokens": len(banned),
             "decoding": {"num_beams": 4, "max_new_tokens": 256, "do_sample": False, "batch_size": 16},
             "n_items": len(rows), "elapsed_seconds": round(el, 2),
@@ -152,6 +156,10 @@ def main() -> None:
         ("train33", train_step, lambda: (WORK / ADAPTER_DIR / "best_adapter").exists()),
         ("translate33", adapted_translate_step,
          lambda: (WORK / f"runs/subtitle_nllb3.3b-farabi-lora_tr-ka_{TS}/predictions.jsonl").exists()),
+        ("ctrl600m", lambda: ban_step(M600, "nllb600m", ban=False),
+         lambda: (WORK / f"runs/subtitle_nllb600m-pivot-rerun_tr-ka_{TS}/predictions.jsonl").exists()),
+        ("ctrl33", lambda: ban_step(M33, "nllb3.3b", ban=False),
+         lambda: (WORK / f"runs/subtitle_nllb3.3b-pivot-rerun_tr-ka_{TS}/predictions.jsonl").exists()),
     ]
     for name, run, done in steps:
         if done():

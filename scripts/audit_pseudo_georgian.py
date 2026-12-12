@@ -31,6 +31,20 @@ def decode_pseudo_georgian(text: str) -> str:
     return "".join(_DECODE.get(c, c) for c in text)
 
 
+# Second detector that does not rely on archaic letters: decode by alphabet position and count
+# Bulgarian function words. Real Georgian decodes to noise (max 0.14 on all 1012 FLORES references).
+BULGARIAN_FUNCTION_WORDS = set(
+    "и на да се че за не той е от в с по са ще това как кой която които който беше бъде може много".split()
+)
+
+
+def is_decoded_bulgarian(text: str, min_share: float = 0.2) -> bool:
+    import re
+
+    words = re.findall(r"[а-я]+", decode_pseudo_georgian(text).lower())
+    return len(words) >= 2 and sum(w in BULGARIAN_FUNCTION_WORDS for w in words) / len(words) >= min_share
+
+
 def is_pseudo_georgian(text: str) -> bool:
     return any(c in ARCHAIC for c in text)
 
@@ -52,6 +66,8 @@ def main() -> None:
             "pseudo_georgian_count": len(bad),
             "rate": len(bad) / len(rows) if rows else 0.0,
             "references_flagged": sum(is_pseudo_georgian(r.get("reference") or "") for r in rows),
+            "decoded_bulgarian_count": sum(is_decoded_bulgarian(r["hypothesis"]) for r in rows),
+            "references_decoded_bulgarian": sum(is_decoded_bulgarian(r.get("reference") or "") for r in rows),
             "examples": [
                 {
                     "item_id": r["item_id"],
@@ -63,7 +79,7 @@ def main() -> None:
                 for r in bad
             ],
         }
-        print(f"{Path(f).parent.name:50s} {len(bad):4d}/{len(rows)}")
+        print(f"{Path(f).parent.name:50s} {len(bad):4d}/{len(rows)}  bulgarian={report[Path(f).parent.name]['decoded_bulgarian_count']}")
     Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("wrote", args.out)
 

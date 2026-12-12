@@ -61,6 +61,24 @@ def main() -> None:
             L.append(f"| {run} | {v['pseudo_georgian_count']} / {v['n']} |")
     L.append("")
 
+    # A2. Banning the archaic letters
+    ban = load(RUNS / f"nllb3.3b-pivot-noarchaic_tr-ka_test_{TS}" / "predictions.jsonl")
+    ctl = load(RUNS / f"nllb3.3b-pivot-rerun_tr-ka_test_{TS}" / "predictions.jsonl")
+    if ban and ctl:
+        from audit_pseudo_georgian import is_decoded_bulgarian
+        L += ["### A2. Banning the archaic letters hides the tell, not the error (NLLB-3.3B pivot, pass 2 re-decoded)", "",
+              "With every token containing ჱ–ჶ banned, 22 of the 39 flagged outputs are still Bulgarian, now spelled with "
+              "modern letters only (e.g. каза is now spelled კაზა, with ზ in place of ჱ), so the archaic-letter audit reports 0. Only the "
+              "decode-and-count-Bulgarian-words detector still sees them. See `docs/results.md` §7.", "",
+              "| Item | Control output (no ban) | With ban | Ban output read back as Cyrillic |", "|---|---|---|---|"]
+        shown = 0
+        for iid in ctl:
+            if is_pseudo_georgian(ctl[iid]["hypothesis"]) and is_decoded_bulgarian(ban[iid]["hypothesis"]) and shown < 3:
+                L.append(f"| {iid} | {esc(ctl[iid]['hypothesis'], 120)} | {esc(ban[iid]['hypothesis'], 120)} | "
+                         f"{esc(decode_pseudo_georgian(ban[iid]['hypothesis']), 120)} |")
+                shown += 1
+        L.append("")
+
     # B. Subtitle facts through the English pivot
     sub = RUNS / f"subtitle_phenomena_check_{TS}.json"
     scenes = {json.loads(l)["item_id"]: json.loads(l) for l in (ROOT / "data/manifests/subtitle_challenge_tr.jsonl").open(encoding="utf-8")}
