@@ -53,36 +53,54 @@ Counted by archaic letters ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1–U+10F6), which no F
 | nllb600m_farabi_vs_pivot | ka-tr | 0.7932 [0.7851, 0.8012] | 0.7980 [0.7902, 0.8058] | -0.0048 [-0.0089, -0.0008] * |
 | nllb600m_farabi_vs_pivot | tr-ka | 0.7971 [0.7884, 0.8054] | 0.8031 [0.7948, 0.8112] | -0.0059 [-0.0122, +0.0004] |
 
-## 5. LLM judge panel: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot
+## 5. LLM judges: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot
 
-200 shared FLORES devtest items per direction. Each round is a fresh, stateless request. A judge's vote counts only if it picks the same system before and after the A/B swap and the reference round shows no material conflict; otherwise the item goes to `review`. Panel = strict majority.
+200 shared FLORES devtest items per direction. Each round is a fresh, stateless request; the A/B order is balanced per item and the swap round flips it. A judge's vote counts only if it picks the same system before and after the swap and the reference round shows no material conflict; otherwise `review`. Main LLM judge = gemini-3.8-flash. Jev (TypeSafe, jev-1.14.0) is reported next to it and abstains to `review` when its top probability is below 0.67; it does not vote in the council. Council = strict majority of the LLM judges.
 
-| Direction | Judge | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure |
-|---|---|---|---|---|---|
-| tr-ka | qwen3-32b | 0.187 | 0.53 | 0.67 | 47 / 52 / 4 / 97 / 0 |
-| tr-ka | gemma3-27b | 0.093 | 0.54 | 0.69 | 46 / 55 / 2 / 97 / 0 |
-| tr-ka | phi4 | 0.050 | 0.43 | 0.75 | 22 / 25 / 3 / 99 / 51 |
-| ka-tr | qwen3-32b | -0.106 | 0.41 | 0.77 | 36 / 41 / 3 / 120 / 0 |
-| ka-tr | gemma3-27b | 0.080 | 0.54 | 0.70 | 45 / 58 / 1 / 96 / 0 |
-| ka-tr | phi4 | 0.188 | 0.53 | 0.55 | 27 / 31 / 3 / 114 / 25 |
+| Direction | Judge | Items voted | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure | Net direct − pivot (95% CI) |
+|---|---|---|---|---|---|---|---|
+| tr-ka | gemini-3.8-flash | 200 | 0.725 | 0.835 | 0.539 | 51 / 64 / 6 / 79 / 0 | -0.065 [-0.164, 0.036] |
+| tr-ka | qwen3-32b | 200 | 0.187 | 0.530 | 0.675 | 47 / 52 / 4 / 97 / 0 | -0.025 [-0.123, 0.072] |
+| tr-ka | gemma3-27b | 200 | 0.093 | 0.535 | 0.691 | 46 / 55 / 2 / 97 / 0 | -0.045 [-0.141, 0.054] |
+| tr-ka | phi4 | 149 | 0.050 | 0.430 | 0.749 | 22 / 25 / 3 / 99 / 51 | -0.020 [-0.111, 0.068] |
+| tr-ka | jev-1.14 | 200 | 0.598 | 0.730 | 0.463 | 21 / 22 / 0 / 157 / 0 | -0.005 [-0.069, 0.062] |
+| ka-tr | gemini-3.8-flash | 190 | 0.702 | 0.816 | 0.544 | 32 / 46 / 8 / 104 / 6 | -0.074 [-0.164, 0.015] |
+| ka-tr | qwen3-32b | 200 | -0.106 | 0.405 | 0.773 | 36 / 41 / 3 / 120 / 0 | -0.025 [-0.109, 0.060] |
+| ka-tr | gemma3-27b | 200 | 0.080 | 0.535 | 0.703 | 45 / 58 / 1 / 96 / 0 | -0.065 [-0.165, 0.036] |
+| ka-tr | phi4 | 175 | 0.188 | 0.526 | 0.553 | 27 / 31 / 3 / 114 / 25 | -0.023 [-0.110, 0.060] |
+| ka-tr | jev-1.14 | 200 | 0.538 | 0.710 | 0.474 | 12 / 20 / 1 / 167 / 0 | -0.040 [-0.095, 0.014] |
 
-Pairwise Cohen's κ between judges (final votes):
+Pairwise Cohen's κ between judges (final votes, items both judges voted on):
 
 | Direction | Pair | κ | Agreement | n |
 |---|---|---|---|---|
+| tr-ka | gemini-3.8-flash vs qwen3-32b | 0.150 | 0.43 | 200 |
+| tr-ka | gemini-3.8-flash vs gemma3-27b | 0.259 | 0.51 | 200 |
+| tr-ka | gemini-3.8-flash vs phi4 | 0.050 | 0.38 | 149 |
+| tr-ka | gemini-3.8-flash vs jev-1.14 | 0.220 | 0.51 | 200 |
 | tr-ka | qwen3-32b vs gemma3-27b | 0.343 | 0.58 | 200 |
 | tr-ka | qwen3-32b vs phi4 | 0.112 | 0.46 | 149 |
+| tr-ka | qwen3-32b vs jev-1.14 | 0.108 | 0.49 | 200 |
 | tr-ka | gemma3-27b vs phi4 | 0.149 | 0.49 | 149 |
+| tr-ka | gemma3-27b vs jev-1.14 | 0.133 | 0.51 | 200 |
+| tr-ka | phi4 vs jev-1.14 | 0.049 | 0.58 | 149 |
+| ka-tr | gemini-3.8-flash vs qwen3-32b | 0.234 | 0.55 | 190 |
+| ka-tr | gemini-3.8-flash vs gemma3-27b | 0.152 | 0.47 | 190 |
+| ka-tr | gemini-3.8-flash vs phi4 | 0.277 | 0.59 | 165 |
+| ka-tr | gemini-3.8-flash vs jev-1.14 | 0.231 | 0.61 | 190 |
 | ka-tr | qwen3-32b vs gemma3-27b | 0.281 | 0.56 | 200 |
 | ka-tr | qwen3-32b vs phi4 | 0.117 | 0.51 | 175 |
+| ka-tr | qwen3-32b vs jev-1.14 | 0.230 | 0.64 | 200 |
 | ka-tr | gemma3-27b vs phi4 | 0.190 | 0.51 | 175 |
+| ka-tr | gemma3-27b vs jev-1.14 | 0.102 | 0.50 | 200 |
+| ka-tr | phi4 vs jev-1.14 | 0.154 | 0.63 | 175 |
 
-Panel verdict rates (95% clustered bootstrap CIs):
+Council verdict rates (95% clustered bootstrap CIs):
 
-| Direction | Direct | Pivot | Tie | Review | Net direct − pivot |
-|---|---|---|---|---|---|
-| tr-ka | 0.155 [0.108, 0.207] | 0.185 [0.131, 0.243] | 0.005 [0.000, 0.016] | 0.655 [0.589, 0.719] | -0.030 [-0.112, 0.052] |
-| ka-tr | 0.160 [0.112, 0.212] | 0.185 [0.132, 0.239] | 0.005 [0.000, 0.015] | 0.650 [0.586, 0.712] | -0.025 [-0.106, 0.056] |
+| Direction | Council | Direct | Pivot | Tie | Review | Net direct − pivot |
+|---|---|---|---|---|---|---|
+| tr-ka | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.105 [0.065, 0.149] | 0.140 [0.091, 0.192] | 0.005 [0.000, 0.016] | 0.750 [0.687, 0.809] | -0.035 [-0.107, 0.036] |
+| ka-tr | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.090 [0.052, 0.132] | 0.115 [0.073, 0.161] | 0.005 [0.000, 0.015] | 0.790 [0.732, 0.846] | -0.025 [-0.088, 0.037] |
 
 ## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)
 

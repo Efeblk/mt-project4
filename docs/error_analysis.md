@@ -78,12 +78,12 @@ Each row is one judge on one item. 'Blind' and 'swap' are separate fresh request
 
 | Direction | Item | Judge | Blind pick | Swap pick | Judge's evidence (blind round) |
 |---|---|---|---|---|---|
-| tr-ka | flores_test_0008 | qwen3-32b | A = pivot | A = direct | Both candidates accurately convey the time (2017's end), the subject (Siminoff), and the action (appeared/appeared on QVC, a shopping channel). Candidate A uses 'გამოჩნდა' (appeared), which is more n… |
-| tr-ka | flores_test_0008 | gemini-3.8-flash | B = direct | A = direct | Candidate B is much more natural and idiomatic in its noun-phrase structure ("სავაჭრო სატელევიზიო არხ QVC-ზე"). In contrast, Candidate A uses an awkward, unnatural calque ("სავაჭრო თემაზე ტელევიზიის … |
-| tr-ka | flores_test_0010 | qwen3-32b | A = direct | A = pivot | Both candidates convey the main idea accurately, but Candidate A uses more natural and fluent Georgian phrasing, such as 'ჯერჯერობით არ არსებობს მტკიცებული პრეპარატი' which is more idiomatic. Candida… |
-| tr-ka | flores_test_0010 | gemini-3.8-flash | A = direct | tie = tie | Candidate B contains a serious grammatical error in the first clause ('ვაქცინა აჩვენა' lacks ergative marking) and misattaches the modifier 'var olan' (existing) to the drug rather than the infection… |
-| tr-ka | flores_test_0026 | qwen3-32b | A = pivot | A = direct | Both candidates accurately convey that Turkey will take responsibility for the protection of captured ISIS fighters and that European countries rejected their repatriation. Candidate A uses more form… |
-| tr-ka | flores_test_0026 | gemini-3.8-flash | A = pivot | B = pivot | Candidate B has a critical mistranslation, rendering 'üstlenecektir' (will undertake) as 'გადააჭარბებს' (will exceed), alongside a severe case error ('დაბრუნება უარი განაცხადეს'). Candidate A conveys… |
+| ka-tr | flores_test_0008 | qwen3-32b | A = pivot | A = direct | Candidate A uses the verb 'başlatıldı' (was launched), which is more precise and formal, aligning with the context of a TV channel launch. Candidate B uses 'yayınlandı' (was broadcast), which is less… |
+| ka-tr | flores_test_0008 | gemini-3.8-flash | B = direct | A = direct | The source states that Siminoff appeared on the TV shopping channel QVC at the end of 2017. Candidate A completely distorts the syntax by turning 'Siminoff TV shop' into the subject and mistranslatin… |
+| ka-tr | flores_test_0010 | qwen3-32b | A = direct | A = pivot | Both candidates convey the main idea that an experimental vaccine may reduce Ebola mortality, but no drug has been deemed suitable for treating existing infections. Candidate A uses more formal and p… |
+| ka-tr | flores_test_0010 | gemini-3.8-flash | B = pivot | A = pivot | Candidate A severely distorts the meaning and grammar of the second clause ('hiçbir ilaç ... uygun olmadığını açıkça göstermiştir'). Candidate B correctly conveys that no medicine has been deemed sui… |
+| ka-tr | flores_test_0020 | qwen3-32b | A = pivot | A = direct | Both candidates accurately convey that the film starring Ryan Gosling and Emma Stone received nominations in all major categories. Candidate A uses 'adaylar aldı,' which is more natural in Turkish fo… |
+| ka-tr | flores_test_0020 | gemini-3.8-flash | A = pivot | A = direct | Candidate A renders the role naturally with 'başrolündeki film', whereas Candidate B uses the awkward phrasing 'oyunculuğu olan film'. Candidate B also uses the unidiomatic loanword 'nominasyon' inst… |
 
 Qwen3-32B picks the same letter (position) both times, so its system choice flips. That is position bias, not a judgment. See `docs/results.md` §5 for swap κ and first-position rates of every judge.
 
