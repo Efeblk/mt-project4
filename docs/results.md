@@ -46,11 +46,14 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | nllb3.3b-pivot | 39/1012 | 36/1012 | 6/16 | 4/16 |
 | nllb3.3b-pivot-noarchaic | 0/1012 | 22/1012 | 0/16 | 3/16 |
 | nllb3.3b-pivot-rerun | 39/1012 | 35/1012 | 6/16 | 4/16 |
-| nllb600m-direct | 0/1012 | 1/1012 | 0/16 | 0/16 |
-| nllb600m-farabi-lora | 0/1012 | 1/1012 | 0/16 | 0/16 |
-| nllb600m-pivot | 7/1012 | 9/1012 | 8/16 | 5/16 |
-| nllb600m-pivot-noarchaic | 0/1012 | 2/1012 | 0/16 | 4/16 |
-| nllb600m-pivot-rerun | 7/1012 | 8/1012 | 8/16 | 6/16 |
+| nllb600m-direct | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb600m-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb600m-oracle-pivot_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-pivot | 7/1012 | 7/1012 | 8/16 | 5/16 |
+| nllb600m-pivot-aze_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-pivot-noarchaic | 0/1012 | 1/1012 | 0/16 | 4/16 |
+| nllb600m-pivot-rerun | 7/1012 | 6/1012 | 8/16 | 6/16 |
+| nllb600m-pivot-rus_tr-ka_test_20261213 | – | – | – | – |
 
 ## 4. COMET (Unbabel/wmt22-comet-da)
 
@@ -131,8 +134,42 @@ Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_w
 
 | Model | Run | Archaic letters | Decodes to Bulgarian | BLEU | Δ BLEU ban − control | Δ chrF++ |
 |---|---|---|---|---|---|---|
-| nllb600m | control (no ban) | 7/1012 | 8/1012 | 25.89 [24.94, 26.83] |  |  |
-| nllb600m | ban archaic tokens | 0/1012 | 2/1012 | 25.91 [24.96, 26.85] | +0.02 [-0.01, +0.07] | +0.07 [+0.00, +0.18] * |
+| nllb600m | control (no ban) | 7/1012 | 6/1012 | 25.89 [24.94, 26.83] |  |  |
+| nllb600m | ban archaic tokens | 0/1012 | 1/1012 | 25.91 [24.96, 26.85] | +0.02 [-0.01, +0.07] | +0.07 [+0.00, +0.18] * |
 | nllb3.3b | control (no ban) | 39/1012 | 35/1012 | 28.63 [27.57, 29.72] |  |  |
 | nllb3.3b | ban archaic tokens | 0/1012 | 22/1012 | 28.84 [27.79, 29.91] | +0.21 [+0.08, +0.35] * | +0.25 [+0.07, +0.45] * |
+
+## 8. Where does the pivot lose? Oracle pivot and other pivot languages
+
+*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output, so the gap oracle − pivot is the price of pass-1 errors. *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or `azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot.
+
+| Model | Direction | Route | Pass-1 BLEU vs human pivot text | BLEU | Δ BLEU vs English pivot | Δ chrF++ | Δ COMET | Archaic letters | Decodes to Bulgarian |
+|---|---|---|---|---|---|---|---|---|---|
+| nllb600m | tr-ka | direct |  | 24.57 [23.67, 25.45] | -1.35 [-1.95, -0.76] * | -1.10 [-1.66, -0.55] * | -0.0061 [-0.0121, +0.0001] | 0/1012 | 0/1012 |
+| nllb600m | tr-ka | English pivot (official) | 39.99 | 25.92 [24.96, 26.86] |  |  |  | 7/1012 | 7/1012 |
+| nllb600m | tr-ka | oracle pivot (human English) | (human) | 30.82 [29.88, 31.75] | +4.90 [+4.26, +5.54] * | +5.00 [+4.47, +5.55] * | – | 4/1012 | 4/1012 |
+| nllb600m | tr-ka | Russian pivot | 25.55 | 25.07 [24.10, 26.04] | -0.85 [-1.47, -0.25] * | -0.56 [-1.06, -0.06] * | – | 0/1012 | 0/1012 |
+| nllb600m | tr-ka | Azerbaijani pivot | 19.03 | 22.92 [22.03, 23.81] | -3.00 [-3.61, -2.39] * | -2.66 [-3.17, -2.14] * | – | 0/1012 | 0/1012 |
+| nllb600m | ka-tr | direct |  | 18.69 [17.77, 19.64] | -1.15 [-1.76, -0.53] * | -0.80 [-1.32, -0.29] * | -0.0089 [-0.0128, -0.0050] * |  |  |
+| nllb600m | ka-tr | English pivot (official) | 29.14 | 19.84 [18.88, 20.82] |  |  |  |  |  |
+| nllb600m | ka-tr | oracle pivot (human English) | (human) | 33.35 [32.20, 34.50] | +13.51 [+12.58, +14.45] * | +11.94 [+11.18, +12.68] * | – |  |  |
+| nllb600m | ka-tr | Russian pivot | 23.02 | 17.52 [16.60, 18.51] | -2.32 [-2.94, -1.69] * | -2.05 [-2.56, -1.54] * | – |  |  |
+| nllb600m | ka-tr | Azerbaijani pivot | 16.18 | 16.92 [16.01, 17.84] | -2.92 [-3.59, -2.25] * | -2.87 [-3.46, -2.30] * | – |  |  |
+| nllb3.3b | tr-ka | direct |  | 29.54 [28.63, 30.43] | +0.97 [+0.21, +1.75] * | +1.61 [+0.89, +2.38] * | +0.0400 [+0.0306, +0.0498] * | 0/1012 | 0/1012 |
+| nllb3.3b | tr-ka | English pivot (official) | 44.85 | 28.57 [27.51, 29.62] |  |  |  | 39/1012 | 36/1012 |
+| nllb3.3b | ka-tr | direct |  | 23.49 [22.49, 24.49] | -1.36 [-2.09, -0.64] * | -1.28 [-1.87, -0.70] * | -0.0027 [-0.0066, +0.0009] |  |  |
+| nllb3.3b | ka-tr | English pivot (official) | 33.42 | 24.86 [23.81, 25.91] |  |  |  |  |  |
+
+Δ for the *direct* row is direct − English pivot (the §1 comparison). Caveat for the oracle row: FLORES-200 was translated *from* English, so the human English is the original that both the Turkish and the Georgian references were made from. The oracle gain is therefore an upper bound on what a perfect pass 1 would buy, not a pure measure of pass-1 error. The pseudo-Georgian columns are the cleaner evidence: the oracle pivot still writes Bulgarian in Georgian letters, so the bug lives in the English→Georgian pass itself.
+
+### 8b. Does the route winner depend on beam size? (NLLB-600M)
+
+| Direction | Beam | Direct BLEU | Pivot BLEU | Δ BLEU (D−P) | Δ chrF++ (D−P) |
+|---|---|---|---|---|---|
+| tr-ka | 1 | 22.29 [21.38, 23.19] | 23.41 [22.41, 24.38] | -1.12 [-1.73, -0.52] * | -0.22 [-0.83, +0.43] |
+| tr-ka | 4 (official) | 24.57 [23.67, 25.45] | 25.92 [24.96, 26.86] | -1.35 [-1.95, -0.76] * | -1.10 [-1.66, -0.55] * |
+| tr-ka | 8 | 25.11 [24.21, 25.99] | 26.17 [25.20, 27.10] | -1.06 [-1.71, -0.42] * | -0.91 [-1.50, -0.35] * |
+| ka-tr | 1 | 16.79 [15.95, 17.63] | 18.02 [17.10, 18.99] | -1.23 [-1.90, -0.58] * | -0.43 [-1.00, +0.12] |
+| ka-tr | 4 (official) | 18.69 [17.77, 19.64] | 19.84 [18.88, 20.82] | -1.15 [-1.76, -0.53] * | -0.80 [-1.32, -0.29] * |
+| ka-tr | 8 | 18.92 [18.01, 19.84] | 20.06 [19.08, 21.05] | -1.14 [-1.80, -0.51] * | -0.95 [-1.53, -0.37] * |
 

@@ -1,0 +1,404 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb600m-direct-beam8",
+  "system_b_id": "nllb600m-pivot-beam8",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 25.105797479994575,
+    "bleu_bp": 0.9420858761482092,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.9897123889216,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 26.165972129497003,
+    "bleu_bp": 0.9312476257088487,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 41.90456034908015,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9887012094344105,
+    "empty_count": 0,
+    "low_target_script_count": 4,
+    "high_source_script_count": 10,
+    "source_copy_count": 0,
+    "length_anomaly_count": 3,
+    "any_flag_count": 13,
+    "any_flag_rate": 0.012845849802371542,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7124,
+        "source_script_ratio": 0.2876,
+        "source_copy_jaccard": 0.1694,
+        "length_ratio": 1.0,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ფილმიდან ორი სიმღერა, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა 26 ნომინაცია მიიღო - რაც ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7097,
+        "source_script_ratio": 0.2903,
+        "source_copy_jaccard": 0.1371,
+        "length_ratio": 0.8352,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "პოლიციამ 150 მეტრის წინ მდებარე შავი Oldsmobile Intrigue-ის მანქანა დააყენა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6226,
+        "source_script_ratio": 0.3774,
+        "source_copy_jaccard": 0.1667,
+        "length_ratio": 0.8816,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა AstroNet Radio შექმნა გვერდითი სადგურად."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5735,
+        "source_script_ratio": 0.4265,
+        "source_copy_jaccard": 0.2593,
+        "length_ratio": 1.1447,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა გადაცემებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6479,
+        "source_script_ratio": 0.3521,
+        "source_copy_jaccard": 0.1629,
+        "length_ratio": 1.071,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "ხუთშაბათს, Tokyo Game Show-ის გახსნის პრეზენტაციაზე, Nintendo-ს პრეზიდენტმა, Satoru Iwata-მ კომპანიის ახალი Nintendo Revolution კონსოლის კონტროლის დიზაინი გამოაცხადა."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7,
+        "source_script_ratio": 0.3,
+        "source_copy_jaccard": 0.184,
+        "length_ratio": 1.0275,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS-ის და Sporting Shooters Association of Australia (NSW) Inc-ის ერთობლივი მუშაობით, სპორტული ნადირობის ასოციაციის ნადირობის პროგრამის ფარგლებში, კვალიფიციური მოხალისეების გუნდი ჩაერთო."
+      },
+      {
+        "item_id": "flores_test_0308",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7065,
+        "source_script_ratio": 0.2935,
+        "source_copy_jaccard": 0.0408,
+        "length_ratio": 1.3293,
+        "source": "Ayrıca Pasifik Tsunami Uyarı Merkezi hiçbir Tsunami göstergesi olmadığını söyledi.",
+        "hypothesis": "გარდა ამისა, წყნარი ოკეანის Tsunami Warning Center აცხადებს, რომ Tsunami-ის არანაირი მაჩვენებელი არ არსებობს."
+      },
+      {
+        "item_id": "flores_test_0342",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.885,
+        "source": "Örülüp bükülebilen ince kablo haline getirilebilir. Levha haline gelecek şekilde dövülebilir veya haddelenebilir.",
+        "hypothesis": "შეიძლება გახმოვანდეს და გახმოვანდეს თხელი კაბელი, რომელიც შეიძლება გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს და გახმოვანდეს."
+      },
+      {
+        "item_id": "flores_test_0578",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.2632,
+        "source": "İkili sayı, 0 ve 1 değerlerinden yalnızca birine sahip olabilir. Bunlara bilişim teknolojileri alanında bit denir.",
+        "hypothesis": "ორმაგი რიცხვი შეიძლება შეიცავდეს მხოლოდ ერთ ნულოვან და ერთ ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვანებს."
+      },
+      {
+        "item_id": "flores_test_0581",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.7816,
+        "source": "Söz konusu zehir için özel ilk yardım talimatlarını görmek amacıyla etiketi kontrol et.",
+        "hypothesis": "შეამოწმეთ ეტიკეტი იმისათვის, რომ ნახოთ კონკრეტული პირველი დახმარების ინსტრუქცია ამ საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო."
+      },
+      {
+        "item_id": "flores_test_0776",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6937,
+        "source_script_ratio": 0.3063,
+        "source_copy_jaccard": 0.1443,
+        "length_ratio": 0.8973,
+        "source": "Tamaki Drive plajları; Waitemata Limanı, Mission Bay'in lüks banliyöleri ve Central Auckland'daki St Heliers arasında kalan bölgede bulunmaktadır.",
+        "hypothesis": "ტამაკის დრივის სანაპიროები; ვაიტემატას პორტი, Mission Bay-ს ფუფუნებრივი გარეუბნები და Central Auckland-ის St Heliers-ის ტერიტორიაა."
+      },
+      {
+        "item_id": "flores_test_0908",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7212,
+        "source_script_ratio": 0.2788,
+        "source_copy_jaccard": 0.0881,
+        "length_ratio": 0.9021,
+        "source": "Kuzey kısım, ya da Sentinel Dağları, Antarktika'nın en yüksek dağları olan Vinson Masifi'ni içerir ve zirve noktası 4892 m'lik Vinson Dağı'dır.",
+        "hypothesis": "ჩრდილოეთი ნაწილი, ან Sentinel Mountains, მოიცავს ანტარქტიდის უმაღლეს მთებს, Vinson Massif-ს, რომლის უმაღლესი სიმაღლეა 4892 მეტრი."
+      },
+      {
+        "item_id": "flores_test_0949",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6364,
+        "source_script_ratio": 0.3636,
+        "source_copy_jaccard": 0.1462,
+        "length_ratio": 0.8842,
+        "source": "403 numaralı Scotturb Otobüsü, oldukça sık bir şekilde Cabo da Roca'da durarak Sintra'ya gider.",
+        "hypothesis": "403 Scotturb-ის ავტობუსი საკმაოდ ხშირად ჩერდება Cabo da Roca-ში და მიდის Sintra-მდე."
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9886006649194887,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 8,
+    "source_copy_count": 0,
+    "length_anomaly_count": 4,
+    "any_flag_count": 12,
+    "any_flag_rate": 0.011857707509881422,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7197,
+        "source_script_ratio": 0.2803,
+        "source_copy_jaccard": 0.1673,
+        "length_ratio": 1.0265,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა მიიღო 26 ნომინაცია - მეტი, ვიდრე ნებისმიერი სხვა სტუდია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7143,
+        "source_script_ratio": 0.2857,
+        "source_copy_jaccard": 0.1393,
+        "length_ratio": 0.8352,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "მან პოლიცია 150 მეტრამდე შავ Oldsmobile Intrigue მარკის მანქანასთან მიმართა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6296,
+        "source_script_ratio": 0.3704,
+        "source_copy_jaccard": 0.1635,
+        "length_ratio": 0.9079,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet-მა დააარსა AstroNet Radio გვერდითი სადგურად."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5797,
+        "source_script_ratio": 0.4203,
+        "source_copy_jaccard": 0.2569,
+        "length_ratio": 1.1711,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა ისეთი შოუებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0224",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7188,
+        "source_script_ratio": 0.2812,
+        "source_copy_jaccard": 0.0933,
+        "length_ratio": 0.6271,
+        "source": "Aerosmith, turnesindeki geriye kalan konserleri iptal etti.",
+        "hypothesis": "Aerosmith-მა დანარჩენი ტურნე გააუქმა."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6923,
+        "source_script_ratio": 0.3077,
+        "source_copy_jaccard": 0.1847,
+        "length_ratio": 0.989,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "თანამშრომლობით NPWS და Sporting Shooters Association of Australia (NSW) Inc., კვალიფიციური მოხალისეები შეუერთდნენ გუნდს სპორტული ნადირობის ასოციაციის ნადირობის პროგრამის ფარგლებში."
+      },
+      {
+        "item_id": "flores_test_0320",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7273,
+        "source_script_ratio": 0.2727,
+        "source_copy_jaccard": 0.0945,
+        "length_ratio": 0.8092,
+        "source": "Tommy Dreamer, \"Luna Extreme'in ilk Kraliçesiydi. İlk menajerim Luna iki ayın olduğu bir gecede öldü. Tıpkı onun gibi oldukça eşsiz. Güçlü kadın.\" dedi.",
+        "hypothesis": "Tommy Dreamer თქვა, \"Luna იყო პირველი დედოფალი Extreme, და ჩემი პირველი მენეჯერი, Luna, გარდაიცვალა ერთი ღამე ორი თვის წინ."
+      },
+      {
+        "item_id": "flores_test_0341",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.5455,
+        "source": "Altın her biçime ve şekle sokulabilir. Yuvarlanarak küçük şekiller haline getirilebilir.",
+        "hypothesis": "ოქრო შეიძლება იყოს ნებისმიერი ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა, ფორმა."
+      },
+      {
+        "item_id": "flores_test_0529",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.7477,
+        "source": "Üstelik, bunu yapmamanın büyüme depresyonu, eksik beslenme ve nihayetinde ölüm gibi ciddi sonuçları vardır.",
+        "hypothesis": "• რა უნდა გავაკეთოთ იმისთვის, რომ ვიზრუნოთ იმაზე, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ, თუ როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ და როგორ უნდა მოვიქცეთ?"
+      },
+      {
+        "item_id": "flores_test_0694",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.8036,
+        "source": "Tüm bunlar ve dahası, Ontario'nun yabancılar tarafından özbeöz Kanadalı olarak nitelendirilmesinin altını çizer.",
+        "hypothesis": "ეს ყველაფერი და მეტი ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმობს კანადის დამოუკიდებლობას."
+      },
+      {
+        "item_id": "flores_test_0741",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6967,
+        "source_script_ratio": 0.3033,
+        "source_copy_jaccard": 0.1216,
+        "length_ratio": 0.7553,
+        "source": "Oyapock Nehri Köprüsü kablo destekli bir köprüdür. Brezilya'daki Oiapoque şehri ile Fransız Gine'sindeki Siant-Georges de l'Oyapock şehirlerini bağlayacak şekilde Oyapock Nehrini kat eder.",
+        "hypothesis": "Oyapock მდინარე ხიდი არის კაბელური ხიდი, რომელიც აკავშირებს ქალაქი Oiapoque ბრაზილიაში ქალაქი Siant-Georges de l'Oyapock საფრანგეთის გვინეაში."
+      },
+      {
+        "item_id": "flores_test_0800",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2132,
+        "source": "Misafirleri iyi bir ruh halinde tutmak ve hoşnut etmek için genellikle özel olarak hazırlanan yiyecek, içecek ve eğlence ikramları olur.",
+        "hypothesis": "საჭმელი, სასმელი და გასართობი"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 25.105797479994575,
+      "ci_low": 24.213516057914074,
+      "ci_high": 25.988571672177766
+    },
+    "system_b": {
+      "point": 26.165972129497003,
+      "ci_low": 25.202323178324832,
+      "ci_high": 27.09898780254953
+    },
+    "delta_a_minus_b": {
+      "point": -1.0601746495024287,
+      "ci_low": -1.7091470141825411,
+      "ci_high": -0.41710130649074245,
+      "p_a_gt_b": 0.0008,
+      "p_b_gt_a": 0.9992
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 40.9897123889216,
+      "ci_low": 40.24998566006507,
+      "ci_high": 41.7212137928364
+    },
+    "system_b": {
+      "point": 41.90456034908015,
+      "ci_low": 41.11851520548615,
+      "ci_high": 42.664498665489745
+    },
+    "delta_a_minus_b": {
+      "point": -0.9148479601585464,
+      "ci_low": -1.4961166844609735,
+      "ci_high": -0.34658217662407004,
+      "p_a_gt_b": 0.0012,
+      "p_b_gt_a": 0.9988
+    }
+  }
+}

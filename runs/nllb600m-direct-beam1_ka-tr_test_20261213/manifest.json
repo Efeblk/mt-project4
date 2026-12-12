@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-12T21:19:00.673958+00:00",
+  "frozen": true,
+  "direction": "ka-tr",
+  "route": "direct",
+  "system_id": "nllb600m-direct-beam1",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "model_commit_hash": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "pivot_lang": null,
+  "decoding": {
+    "num_beams": 1,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "batch_size": 16
+  },
+  "n_items": 1012,
+  "elapsed_seconds": 45.01,
+  "environment": {
+    "python": "3.12.11",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4070 SUPER",
+    "dtype": "torch.bfloat16"
+  }
+}

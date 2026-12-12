@@ -168,8 +168,9 @@ def cmd_train_lora(args: argparse.Namespace) -> None:
         batch_size=args.batch_size,
         grad_accum_steps=args.grad_accum_steps,
         max_train_samples=args.max_train_samples,
+        full_finetune=args.full_finetune,
     )
-    print(f"Saved best LoRA adapter to {adapter_dir}")
+    print(f"Saved best {'model' if args.full_finetune else 'LoRA adapter'} to {adapter_dir}")
 
 
 def cmd_score(args: argparse.Namespace) -> None:
@@ -459,6 +460,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lora.add_argument("--batch-size", type=int, default=16)
     p_lora.add_argument("--grad-accum-steps", type=int, default=2)
     p_lora.add_argument("--max-train-samples", type=int, default=None)
+    p_lora.add_argument("--full-finetune", action="store_true", help="Train every weight instead of a LoRA adapter")
     p_lora.set_defaults(func=cmd_train_lora)
 
     p_sc = sub.add_parser("score", help="Compute BLEU/chrF++/Slide-18 audit + cluster paired bootstrap CIs")

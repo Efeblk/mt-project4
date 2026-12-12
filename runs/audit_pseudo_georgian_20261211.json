@@ -10389,7 +10389,7 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
-    "decoded_bulgarian_count": 1,
+    "decoded_bulgarian_count": 0,
     "references_decoded_bulgarian": 0,
     "examples": []
   },
@@ -10398,7 +10398,54 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
-    "decoded_bulgarian_count": 1,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb600m-oracle-pivot_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 4,
+    "rate": 0.003952569169960474,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 4,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you realize it or not, but most of the goods from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ჱნავქ ლთ, ფვ ნვ, ნჲ ოჲბლვმთჟრჲ ნაპაქრჲრჲრჲ ჲრ ჟვდაპალამჲრკა ჟა ჟა ჟა ჟსპვნვნ ჲე ჲე ჲეჟრანთ ჟაჟრთნ.",
+        "decoded_cyrillic": "не знам знаеш ли, че не, но поблемисто нараштотото от сегараламотка са са са суренен од од одстани састин."
+      },
+      {
+        "item_id": "flores_test_0263",
+        "source": "İnsanlara tek söylediğim şey şu: \"bize bizim size davrandığımız gibi davranın\".",
+        "pivot_english": "All I say to people is you treat us the way we treat you.",
+        "hypothesis": "ჟამჲ კაჱაჳ ჳჲპა ეა ჟვ ოპვჟრანთ კაკრჲ ჟვ ოპვჟრანთმვ თ რვბ.",
+        "decoded_cyrillic": "само казах хора да се престани както се престаниме и теб."
+      },
+      {
+        "item_id": "flores_test_0473",
+        "source": "İnsan topluluğu Kral ve Kraliçe'yi arabanın pencerelerini açmaya mecbur bıraktı.",
+        "pivot_english": "The mob of people forced the King And Queen to have their carriage windows wide open.",
+        "hypothesis": "ჟჲბჲპარაჲ ნა ნაოპაგთ ნა კპაჟა და კპაჟა ეა ოპვრთნან ფანდარა ნა ჟჲბჲპარაჲ.",
+        "decoded_cyrillic": "соборатао на направи на краса га краса да претинан чангата на соборатао."
+      },
+      {
+        "item_id": "flores_test_0947",
+        "source": "İlgi çekici köyde dolaşmak için yarım saatinizi ayırmaya değer.",
+        "pivot_english": "It's worth half an hour to stroll about the intriguing village.",
+        "hypothesis": "ჱაღჲრჲ ჟვ ჟრპვქა ეა ჟვ ჲრთევქ გჟთფკჲ ჱა ვენტპთგვნჲ გლჲქა.",
+        "decoded_cyrillic": "защото се стреша да се отидеш всичко за еднфривено влоша."
+      }
+    ]
+  },
+  "nllb600m-pivot-aze_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
     "references_decoded_bulgarian": 0,
     "examples": []
   },
@@ -10407,7 +10454,7 @@
     "pseudo_georgian_count": 0,
     "rate": 0.0,
     "references_flagged": 0,
-    "decoded_bulgarian_count": 2,
+    "decoded_bulgarian_count": 1,
     "references_decoded_bulgarian": 0,
     "examples": []
   },
@@ -10416,7 +10463,7 @@
     "pseudo_georgian_count": 7,
     "rate": 0.00691699604743083,
     "references_flagged": 0,
-    "decoded_bulgarian_count": 8,
+    "decoded_bulgarian_count": 6,
     "references_decoded_bulgarian": 0,
     "examples": [
       {
@@ -10470,12 +10517,21 @@
       }
     ]
   },
+  "nllb600m-pivot-rus_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
   "nllb600m-pivot_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 7,
     "rate": 0.00691699604743083,
     "references_flagged": 0,
-    "decoded_bulgarian_count": 9,
+    "decoded_bulgarian_count": 7,
     "references_decoded_bulgarian": 0,
     "examples": [
       {

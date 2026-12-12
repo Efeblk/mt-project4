@@ -23,6 +23,7 @@ Counts (outputs containing ჱ–ჶ):
 | madlad3b-pivot_tr-ka_test_20261211 | 640 / 1012 |
 | nllb3.3b-pivot-rerun_tr-ka_test_20261211 | 39 / 1012 |
 | nllb3.3b-pivot_tr-ka_test_20261211 | 39 / 1012 |
+| nllb600m-oracle-pivot_tr-ka_test_20261213 | 4 / 1012 |
 | nllb600m-pivot-rerun_tr-ka_test_20261211 | 7 / 1012 |
 | nllb600m-pivot_tr-ka_test_20261211 | 7 / 1012 |
 | subtitle_madlad3b-direct_tr-ka_20261211 | 15 / 16 |
@@ -41,6 +42,17 @@ With every token containing ჱ–ჶ banned, 22 of the 39 flagged outputs are s
 | flores_test_0006 | რჲი კაჱა, ფვ ნაოპაგთ ვენჲ-ფაი კარჲგვ. | კაზა, ფვ ვ ნაოპაგთლ ევრვ-თეაპთ. | кажа, че е направил дете-идари. |
 | flores_test_0040 | პაეაპარატთ ჟა დჲ ჱაბჲპალთ, ნაოპაგალთ ჟა ბჲლნთ კსგვრვ გ თთბეთ, თჱბწდა გ ნეპალ თ აპვჟრვნ გ ინდთწ. | პაეაპარატთ ჟა სბთლთ, ნაოპაგვნ ჟა რანვჟკთ პსკ გ ტიბეთ, ჟა სბთლთ გ ნეპალ თ ჟა აპვჟრვნ გ ინდთ£ა. | радаратафи са убили, направен са танески рук в фйбди, са убили в ндрал и са арестен в йнги£а. |
 | flores_test_0081 | ნვჟვნარა ჳაპვჟკანჟკთწ ჟრჲპ კაჱგა, ფვ ჟვპთ ნვ ოჲჱნსგა ნთკაკგა ოპვმვნკა ჱა ლანდრა. | ნვჟვნარა ქთრანჟკთწ ჟრვნრ (NHC) კაზა, ფვ ჟვპრარა ნვ ოპთჟრთგსგა ნთკაკყგ ოპვჟრთგწრა ნა ლანდრა. | несената шитанския стент (NHC) кажа, че сертата не пристивува никакъв престивята на лангта. |
+
+### A3. Root cause: the English→Georgian pass does it even from human English (NLLB-600M)
+
+Feeding pass 2 the human FLORES English (no pass-1 error at all) still gives pseudo-Georgian on 4 items; the real pivot gives it on 7, and only 1 of them overlap. The trigger is the exact English wording (often informal speech or quotations), not a pass-1 mistake. The same Turkish sentences routed through Russian (`rus_Cyrl`) give real Georgian: 0/1012 flagged. See `docs/results.md` §8.
+
+| Item | Human English (oracle pass-1) | Oracle pivot output, read back as Cyrillic | Same item via Russian pivot | What happened? |
+|---|---|---|---|---|
+| flores_test_0260 | I don't know if you realize it or not, but most of the goods from Central America came into this country duty-free. | не знам знаеш ли, че не, но поблемисто нараштотото от сегараламотка са са са суренен од од одстани састин. | არ ვიცი, გესმით თუ არა, მაგრამ ცენტრალური ამერიკის საქონლის უმეტესობა ამ ქვეყანაში საბაჟო გადასახადების გარეშე შემოდის. | Bulgarian in Georgian letters from a correct English input; the Russian route writes Georgian. |
+| flores_test_0263 | All I say to people is you treat us the way we treat you. | само казах хора да се престани както се престаниме и теб. | მე ვამბობ ადამიანებს: "ჩვენთან ისევე მოიქეცით, როგორც ჩვენ თქვენთან". | Bulgarian in Georgian letters from a correct English input; the Russian route writes Georgian. |
+| flores_test_0473 | The mob of people forced the King And Queen to have their carriage windows wide open. | соборатао на направи на краса га краса да претинан чангата на соборатао. | საზოგადოებამ მეფესა და დედოფალს ფანჯრები გაუხსნა. | Bulgarian in Georgian letters from a correct English input; the Russian route writes Georgian. |
+| flores_test_0947 | It's worth half an hour to stroll about the intriguing village. | защото се стреша да се отидеш всичко за еднфривено влоша. | ნახევარი საათი ღირს საინტერესო სოფელში გასეირნება. | Bulgarian in Georgian letters from a correct English input; the Russian route writes Georgian. |
 
 ## B. What the English intermediate throws away (subtitle slice, NLLB-600M)
 

@@ -1,0 +1,30 @@
+# Main judge + Jev only (2026-12-13): used to judge systems beyond the official NLLB-600M pair (e.g. NLLB-3.3B direct vs pivot).
+protocol:
+  rubric_language: "en"
+  rounds:
+    - "blind"
+    - "swap"
+    - "reference"
+  canonical_labels: ["direct", "pivot", "tie", "review"]
+  display_labels: ["A", "B", "tie", "review"]
+  require_swap_agreement: true
+  veto_on_reference_conflict: true
+  council_aggregation: "strict_majority"
+  balance_first_position_seed: 20261209
+
+judges:
+  - id: "gemini-3.8-flash"
+    family: "google-gemini"
+    backend: "gemini"
+    model: "gemini-3.8-flash"
+    temperature: 0.0
+    enabled: true
+    role: "main_judge"
+
+  - id: "jev-1.14"
+    family: "typesafe-jev"
+    backend: "jev"
+    model: "jev-1.14.0"
+    confidence_abstention_threshold: 0.67
+    enabled: true
+    role: "specialized_judge"

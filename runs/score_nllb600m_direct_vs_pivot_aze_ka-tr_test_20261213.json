@@ -1,0 +1,133 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-direct",
+  "system_b_id": "nllb600m-pivot-aze",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 18.686579937403664,
+    "bleu_bp": 0.9357625994976742,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 39.97322925740468,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 16.919732478243112,
+    "bleu_bp": 0.9010632170105909,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 37.897768748310526,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9999427163888411,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 0,
+    "any_flag_rate": 0.0,
+    "flagged_examples": []
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 3,
+    "any_flag_count": 3,
+    "any_flag_rate": 0.0029644268774703555,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0065",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0056,
+        "length_ratio": 4.7826,
+        "source": "რობინ უთაპამ ინინგის უმაღლესი ქულა მოიპოვა, 70 გარბენი 41 ბურთის, მათ შორის 11 ოთხიანის და 2 ექვსიანების ჩაწოდებით.",
+        "hypothesis": "Robin Utapma ilk inningsinde en yüksek puan aldı, 70 gol attı ve 41 toptan 11 tıpkı dört ve 2 tıpkı altmış tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı tıpkı"
+      },
+      {
+        "item_id": "flores_test_0648",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.4811,
+        "source": "ძალიან მძიმე ურიკის გორაზე აგორებას მოგაგონებთ. ბირთვი კვლავ იშლება და შემდეგ ამ ენერგიის ნაწილს გამოყოფს.",
+        "hypothesis": "Yani çok ağır bir nükleer depo, nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer"
+      },
+      {
+        "item_id": "flores_test_0738",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 10.2323,
+        "source": "რადგან სარაიონთაშორისო ავტობუსები ხშირად გადავსებულია, გირჩევთ შეიძინოთ ბილეთი რამდენიმე დღით ადრე.",
+        "hypothesis": "Otobüsler sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık sık"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 18.686579937403664,
+      "ci_low": 17.76751527917004,
+      "ci_high": 19.63519015805562
+    },
+    "system_b": {
+      "point": 16.919732478243112,
+      "ci_low": 16.012978806079715,
+      "ci_high": 17.841616580607248
+    },
+    "delta_a_minus_b": {
+      "point": 1.7668474591605516,
+      "ci_low": 1.2184714731467825,
+      "ci_high": 2.309230318332628,
+      "p_a_gt_b": 1.0,
+      "p_b_gt_a": 0.0
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 39.97322925740468,
+      "ci_low": 39.23999480416613,
+      "ci_high": 40.70491106810788
+    },
+    "system_b": {
+      "point": 37.897768748310526,
+      "ci_low": 37.10308576146416,
+      "ci_high": 38.681777590209514
+    },
+    "delta_a_minus_b": {
+      "point": 2.0754605090941567,
+      "ci_low": 1.5839226283880155,
+      "ci_high": 2.584414070831959,
+      "p_a_gt_b": 1.0,
+      "p_b_gt_a": 0.0
+    }
+  }
+}

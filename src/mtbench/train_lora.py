@@ -27,8 +27,13 @@ def train_farabi_lora(
     max_target_len: int = 256,
     seed: int = 20261209,
     max_train_samples: int | None = None,
+    full_finetune: bool = False,
 ) -> Path:
-    """FARABI-inspired training: freeze multilingual backbone + train shared bidirectional LoRA adapter."""
+    """FARABI-inspired training: freeze multilingual backbone + train shared bidirectional LoRA adapter.
+
+    With full_finetune=True every weight is trained instead (fp32 master weights, bf16 autocast,
+    Adafactor to fit a 12 GB GPU); this is the "fine-tune a many-to-many model with tags" option.
+    """
     import torch
     from datasets import Dataset, concatenate_datasets
     from peft import LoraConfig, TaskType, get_peft_model
@@ -47,19 +52,23 @@ def train_farabi_lora(
 
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     dtype = torch.bfloat16 if (torch.cuda.is_available() and torch.cuda.is_bf16_supported()) else torch.float16
-    base_model = AutoModelForSeq2SeqLM.from_pretrained(model_id, torch_dtype=dtype)
-
-    # Freeze entire base model and attach lightweight attention LoRA controller
     target_modules = ["q", "v"] if backbone_kind == "madlad" else ["q_proj", "v_proj"]
-    lora_cfg = LoraConfig(
-        task_type=TaskType.SEQ_2_SEQ_LM,
-        r=lora_r,
-        lora_alpha=lora_alpha,
-        lora_dropout=lora_dropout,
-        target_modules=target_modules,
-    )
-    model = get_peft_model(base_model, lora_cfg)
-    trainable_params, total_params = model.get_nb_trainable_parameters()
+    if full_finetune:
+        model = AutoModelForSeq2SeqLM.from_pretrained(model_id, torch_dtype=torch.float32)
+        total_params = sum(p.numel() for p in model.parameters())
+        trainable_params = total_params
+    else:
+        base_model = AutoModelForSeq2SeqLM.from_pretrained(model_id, torch_dtype=dtype)
+        # Freeze entire base model and attach lightweight attention LoRA controller
+        lora_cfg = LoraConfig(
+            task_type=TaskType.SEQ_2_SEQ_LM,
+            r=lora_r,
+            lora_alpha=lora_alpha,
+            lora_dropout=lora_dropout,
+            target_modules=target_modules,
+        )
+        model = get_peft_model(base_model, lora_cfg)
+        trainable_params, total_params = model.get_nb_trainable_parameters()
 
     def to_hf_dataset(items: list[ParallelItem]) -> Dataset:
         if backbone_kind == "madlad":
@@ -140,6 +149,7 @@ def train_farabi_lora(
         seed=seed,
         report_to="none",
         lr_scheduler_type="cosine",
+        **({"optim": "adafactor", "gradient_checkpointing": True} if full_finetune else {}),
     )
 
     trainer = Seq2SeqTrainer(
@@ -154,8 +164,12 @@ def train_farabi_lora(
     train_result = trainer.train()
     eval_metrics = trainer.evaluate()
 
-    adapter_dir = out_path / "best_adapter"
-    model.save_pretrained(str(adapter_dir))
+    adapter_dir = out_path / ("best_model" if full_finetune else "best_adapter")
+    if full_finetune:
+        model = model.to(torch.bfloat16)
+        model.save_pretrained(str(adapter_dir), safe_serialization=True)
+    else:
+        model.save_pretrained(str(adapter_dir))
     tokenizer.save_pretrained(str(adapter_dir))
 
     manifest = {
@@ -163,15 +177,18 @@ def train_farabi_lora(
         "pair_id": pair.pair_id,
         "model_id": model_id,
         "backbone_kind": backbone_kind,
-        "lora": {
+        "mode": "full_finetune" if full_finetune else "lora",
+        "lora": None if full_finetune else {
             "r": lora_r,
             "alpha": lora_alpha,
             "dropout": lora_dropout,
             "target_modules": target_modules,
             "trainable_params": trainable_params,
             "total_params": total_params,
-            "trainable_pct": round(100.0 * trainable_params / max(total_params, 1), 4),
         },
+        "trainable_params": trainable_params,
+        "total_params": total_params,
+        "trainable_pct": round(100.0 * trainable_params / max(total_params, 1), 4),
         "hyperparams": {
             "epochs": epochs,
             "learning_rate": learning_rate,

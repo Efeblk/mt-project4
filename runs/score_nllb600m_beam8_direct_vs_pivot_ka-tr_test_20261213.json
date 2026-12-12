@@ -1,0 +1,134 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-direct-beam8",
+  "system_b_id": "nllb600m-pivot-beam8",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 18.91839262951152,
+    "bleu_bp": 0.9599592418695784,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 39.97294366372778,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 20.059788724099576,
+    "bleu_bp": 0.8866674414679854,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.919241740192334,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9999591113534142,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 2,
+    "any_flag_rate": 0.001976284584980237,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0647",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.3784,
+        "source": "ატომური ბომბის მუშაობის პრინციპი გამოიხატება მიღებული ენერგიით ბირთვის აწყობა უამრავი პროტონითა და ნეიტრონებით.",
+        "hypothesis": "Bir atom bombasının işleyiş prensibi, nükleer nükleerden elde edilen enerjiden elde edilen nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer n"
+      },
+      {
+        "item_id": "flores_test_0648",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.5,
+        "source": "ძალიან მძიმე ურიკის გორაზე აგორებას მოგაგონებთ. ბირთვი კვლავ იშლება და შემდეგ ამ ენერგიის ნაწილს გამოყოფს.",
+        "hypothesis": "Çok ağır bir yürik kütlesinin üzerine çökmek, nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nükleer nük"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0352",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2195,
+        "source": "ასევე ძველ ეგვიპტეში, სპარსეთსა და ჩინეთში არსებობდა საპირფარეშოები. რომაულ ცივილიზაციაში საპირფარეშოები ზოგჯერ საზოგადოებრივი აბანოების ნაწილს წარმოადგენდა, რითაც მამაკაცები და ქალები ერთად სარგებლობდნენ.",
+        "hypothesis": "Eski Mısır, Pers ve Çin'de de banyolar vardı."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 18.91839262951152,
+      "ci_low": 18.012417195672807,
+      "ci_high": 19.835221125284843
+    },
+    "system_b": {
+      "point": 20.059788724099576,
+      "ci_low": 19.075318560249187,
+      "ci_high": 21.050559756278762
+    },
+    "delta_a_minus_b": {
+      "point": -1.1413960945880568,
+      "ci_low": -1.7969901327763254,
+      "ci_high": -0.5126251199504475,
+      "p_a_gt_b": 0.0004,
+      "p_b_gt_a": 0.9996
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 39.97294366372778,
+      "ci_low": 39.20799871099302,
+      "ci_high": 40.73729011148467
+    },
+    "system_b": {
+      "point": 40.919241740192334,
+      "ci_low": 40.14105458417218,
+      "ci_high": 41.71643324645223
+    },
+    "delta_a_minus_b": {
+      "point": -0.9462980764645508,
+      "ci_low": -1.5266826683743664,
+      "ci_high": -0.3737286734858962,
+      "p_a_gt_b": 0.0005,
+      "p_b_gt_a": 0.9995
+    }
+  }
+}

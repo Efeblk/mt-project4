@@ -1,0 +1,499 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb600m-direct-beam1",
+  "system_b_id": "nllb600m-pivot-beam1",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 22.291082540529455,
+    "bleu_bp": 0.8890288686918869,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 39.137276117297816,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 23.41495133105294,
+    "bleu_bp": 0.9006960691829816,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 39.35318057261137,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9913241363358151,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 8,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 8,
+    "any_flag_rate": 0.007905138339920948,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7105,
+        "source_script_ratio": 0.2895,
+        "source_copy_jaccard": 0.17,
+        "length_ratio": 0.9947,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა 26 ნომინაცია მიიღო - ეს ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6538,
+        "source_script_ratio": 0.3462,
+        "source_copy_jaccard": 0.1491,
+        "length_ratio": 0.7033,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "პოლიციამ 150 მეტრში შავი Oldsmobile Intrigue-ის მანქანა დააყენა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6296,
+        "source_script_ratio": 0.3704,
+        "source_copy_jaccard": 0.1619,
+        "length_ratio": 0.9211,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet-მა AstroNet Radio-ს შექმნა გვერდითი სადგურად."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5857,
+        "source_script_ratio": 0.4143,
+        "source_copy_jaccard": 0.2523,
+        "length_ratio": 1.1842,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980 წელს ის მუშაობდა ისეთი გადაცემებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0224",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6667,
+        "source_script_ratio": 0.3333,
+        "source_copy_jaccard": 0.1,
+        "length_ratio": 0.5424,
+        "source": "Aerosmith, turnesindeki geriye kalan konserleri iptal etti.",
+        "hypothesis": "Aerosmith-მა გააუქმა მისი ტურნე."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6903,
+        "source_script_ratio": 0.3097,
+        "source_copy_jaccard": 0.184,
+        "length_ratio": 1.0,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS და Sporting Shooters Association of Australia (NSW) Inc. -ის თანამშრომლობით, სპორტული ნადირობის კავშირის ნადირობის პროგრამის ფარგლებში, კვალიფიციური მოხალისეები ჩაერთნენ გუნდში."
+      },
+      {
+        "item_id": "flores_test_0448",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7429,
+        "source_script_ratio": 0.2571,
+        "source_copy_jaccard": 0.1006,
+        "length_ratio": 0.728,
+        "source": "1884'te Tesla, New York Şehrinde bulunan Edison Company'deki bir işi kabul etmek için Amerika Birleşik Devletleri'ne taşındı.",
+        "hypothesis": "1884 წელს Tesla გადავიდა აშშ-ში, რათა მიიღოს სამუშაო Edison Company-ში, ნიუ-იორკის ქალაქში."
+      },
+      {
+        "item_id": "flores_test_0908",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6587,
+        "source_script_ratio": 0.3413,
+        "source_copy_jaccard": 0.0813,
+        "length_ratio": 1.0769,
+        "source": "Kuzey kısım, ya da Sentinel Dağları, Antarktika'nın en yüksek dağları olan Vinson Masifi'ni içerir ve zirve noktası 4892 m'lik Vinson Dağı'dır.",
+        "hypothesis": "ჩრდილოეთ ნაწილში, ან Sentinel Mountains, არის Vinson Massif, ანტარქტიდის ყველაზე მაღალი მთები, რომლის უმაღლესი წერტილი არის 4892 მეტრიანი Vinson Mountain."
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9923733294195992,
+    "empty_count": 0,
+    "low_target_script_count": 3,
+    "high_source_script_count": 7,
+    "source_copy_count": 0,
+    "length_anomaly_count": 18,
+    "any_flag_count": 25,
+    "any_flag_rate": 0.024703557312252964,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7465,
+        "source_script_ratio": 0.2535,
+        "source_copy_jaccard": 0.1382,
+        "length_ratio": 0.9365,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, აუდიცია (The Fools Who Dream) და City of Stars, ნომინირდნენ საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა მიიღო 26 ნომინაცია - მეტი, ვიდრე სხვა სტუდია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7353,
+        "source_script_ratio": 0.2647,
+        "source_copy_jaccard": 0.1382,
+        "length_ratio": 0.8901,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "პოლიციამ პოლიციას 150 მეტრში შავი Oldsmobile Intrigue მარკის მანქანისკენ მიმართა."
+      },
+      {
+        "item_id": "flores_test_0136",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.3571,
+        "source": "İtfaiye ekipleri sonunda yangını gece 11:35'te söndürdü.",
+        "hypothesis": "ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ ჟრანთვ"
+      },
+      {
+        "item_id": "flores_test_0142",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.0508,
+        "source": "Tsunami tehlikesi olmamasına rağmen, bölgede yaşayanlar paniğe kapıldı ve işyerlerini ve evlerini terk etmeye başladı.",
+        "hypothesis": "ტუნამი"
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6226,
+        "source_script_ratio": 0.3774,
+        "source_copy_jaccard": 0.1635,
+        "length_ratio": 0.9079,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet-მა AstroNet Radio-ს გვერდითი სადგური შექმნა."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5797,
+        "source_script_ratio": 0.4203,
+        "source_copy_jaccard": 0.2569,
+        "length_ratio": 1.1711,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა ისეთი შოუებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0248",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2288,
+        "source": "Kız kardeşimi ve arkadaşını kaybettim. Yolda, insanların üzerlerinden atlayıp itip kaktığı tekerlekli sandalyeli iki engelli vardı.\" dedi Armand Versace.",
+        "hypothesis": "\"რა თქმა უნდა, ეს ძალიან კარგი იყო."
+      },
+      {
+        "item_id": "flores_test_0261",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.402,
+        "source": "Ürünlerimizin yüzde seksenlik bir bölümü Orta Amerika ülkelerindeki oranlar üzerinden vergilendirildi.",
+        "hypothesis": "ჩვენი პროდუქციის 80%-ს გადასახადები გადასახადით გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად გადასახადებად"
+      },
+      {
+        "item_id": "flores_test_0292",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.155,
+        "source": "Kapsanan diğer konular arasında, iki ulus için de kutsal olan gelecekteki Kudüs eyaleti sorunu ve Ürdün Vadisi sorunu yer alıyor.",
+        "hypothesis": "\"დავითი\" - \"მთავარი\""
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5542,
+        "source_script_ratio": 0.4458,
+        "source_copy_jaccard": 0.1862,
+        "length_ratio": 1.0604,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS-ის და Sporting Shooters Association of Australia (NSW) Inc.-ის ერთობლივი კვლევაში მონაწილეობა მიიღეს კვალიფიციური მოხალისეები Sporting Hunting Association-ის ნადირობის პროგრამის ფარგლებში."
+      },
+      {
+        "item_id": "flores_test_0310",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 8.9412,
+        "source": "Rolando Mendoza M16 tüfeğiyle turistlere ateş açtı.",
+        "hypothesis": "როლანდო მენდუზა მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან მფრთოვან"
+      },
+      {
+        "item_id": "flores_test_0319",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.7115,
+        "source": "Güreşçi arkadaşları da Luna'ya saygılarını sundular.",
+        "hypothesis": "რჲი ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა."
+      },
+      {
+        "item_id": "flores_test_0385",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.0698,
+        "source": "Onların yediklerinin birçoğuna aşina olduğumuz halde, Romalılar, yaban domuzu, tavus kuşu, salyangoz ve fındık faresi adı verilen bir tür kemirgen gibi garip ya da alışılmadık ziyafet öğelerinden paylarını almıştır.",
+        "hypothesis": "რა უნდა ვჭამოთ?"
+      },
+      {
+        "item_id": "flores_test_0394",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2373,
+        "source": "Orta Doğu'nun sıcak ikliminde ev o kadar da önemli değildi.",
+        "hypothesis": "მზიანი კლიმატი"
+      },
+      {
+        "item_id": "flores_test_0404",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2275,
+        "source": "Bunu yazanın kim olduğunu hiçkimsenin tam olarak bilmemesine karşın, yaşamının başlangıcında, büyük parşömen dökümanın (29¾ inçe 24½ inç ölçülerinde) saklanmak amacıyla sarıldığı biliniyor.",
+        "hypothesis": "თუ ვინ დაწერა ეს წიგნი, ეს არ არის ცნობილი."
+      },
+      {
+        "item_id": "flores_test_0415",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.2539,
+        "source": "Kongrenin vergilendirme yetkisi yoktu ve ulusal düzeyde yürütme veya yargı olmadığı için, tüm fiillerini uygulamaya sokmak için sıklıkla işbirliğine yanaşmayan devlet yetkililerine güveniyordu.",
+        "hypothesis": "კონგრესს არ ჰქონდა გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის გადასახადის"
+      },
+      {
+        "item_id": "flores_test_0788",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1479,
+        "source": "Önceden rezervasyon yapmak, gidecekleri yere vardıklarında uyuyabilecekleri bir yer olduğunu bilerek gezginlerin içinin rahat olmasını sağlar.",
+        "hypothesis": "საცხოვრებელი ადგილები"
+      },
+      {
+        "item_id": "flores_test_0800",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1103,
+        "source": "Misafirleri iyi bir ruh halinde tutmak ve hoşnut etmek için genellikle özel olarak hazırlanan yiyecek, içecek ve eğlence ikramları olur.",
+        "hypothesis": "\"სამეფო საღამო\""
+      },
+      {
+        "item_id": "flores_test_0821",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1138,
+        "source": "Bazı bölgelerde suyu bir dakika kaynatmak yeterlidir, diğer bölgelerde ise suyun kaynaması için birkaç dakika daha gerekir.",
+        "hypothesis": "წყლის ამზადება"
+      },
+      {
+        "item_id": "flores_test_0897",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1237,
+        "source": "İnsanlar, ülkeye dönen yolculara karşı sabırlı ve anlayışlı olmaları gerektiğini öngöremeyebilir.",
+        "hypothesis": "\"სამსახურში\""
+      },
+      {
+        "item_id": "flores_test_0904",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7105,
+        "source_script_ratio": 0.2895,
+        "source_copy_jaccard": 0.1196,
+        "length_ratio": 1.0775,
+        "source": "Takımada, yarımadanın 120 km kuzeyinde bulunmaktadır. En büyüğü Villa Las Estrellas yerleşiminin bulunduğu King George Adası'dır.",
+        "hypothesis": "გუნდი მდებარეობს ნახევარკუნძულის ჩრდილოეთით 120 კმ-ში, ყველაზე დიდი კუნძული კი King George Island-ია, სადაც Villa Las Estrellas მდებარეობს."
+      },
+      {
+        "item_id": "flores_test_0905",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7396,
+        "source_script_ratio": 0.2604,
+        "source_copy_jaccard": 0.0773,
+        "length_ratio": 0.7273,
+        "source": "Diğerleri arasında Livingston Adası ve hala aktif olan bir volkanın su basmış kalderasının muhteşem bir doğal limana sebep olduğu Deception bulunmaktadır.",
+        "hypothesis": "სხვა სახეობებისგან, Livingston Island და Deception, რომელიც კვლავაც აქტიურია, შექმნეს ულამაზესი ბუნებრივი პორტი."
+      },
+      {
+        "item_id": "flores_test_0913",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2062,
+        "source": "Boş bir yıl planlayanlar için giderek daha popüler olan bir seçenek seyahat etmek ve öğrenmektir.",
+        "hypothesis": "მოგზაურობა და სწავლა"
+      },
+      {
+        "item_id": "flores_test_0928",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1553,
+        "source": "Bazıları için, uçağın nasıl çalıştığıyla ve bir uçuş sırasında neler olduğuyla ilgili bir şeyleri anlamak, bilinmeyene veya kontrolde olmamaya dayalı bir korkunun üstesinden gelmeye yardımcı olabilmektedir.",
+        "hypothesis": "როგორ უნდა მოიქცეს თვითმფრინავი?"
+      },
+      {
+        "item_id": "flores_test_0981",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2342,
+        "source": "Ancak, biraz İspanyolca bilenler bile ayrıca Portekizce çalışmaya gerek kalmayacak kadar kısa bir sürede İspanyolcaya yakın bir dil olduğu sonucuna varabilir.",
+        "hypothesis": "ესპანური ენის შესწავლა არ არის საჭირო"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 22.291082540529455,
+      "ci_low": 21.37957958204137,
+      "ci_high": 23.1940540854196
+    },
+    "system_b": {
+      "point": 23.41495133105294,
+      "ci_low": 22.409831902372144,
+      "ci_high": 24.38063676069642
+    },
+    "delta_a_minus_b": {
+      "point": -1.1238687905234848,
+      "ci_low": -1.7326815912457483,
+      "ci_high": -0.5154970043358454,
+      "p_a_gt_b": 0.0001,
+      "p_b_gt_a": 0.9999
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 39.137276117297816,
+      "ci_low": 38.402707189950114,
+      "ci_high": 39.864759850919626
+    },
+    "system_b": {
+      "point": 39.35318057261137,
+      "ci_low": 38.46054668747471,
+      "ci_high": 40.21358450527364
+    },
+    "delta_a_minus_b": {
+      "point": -0.21590445531355584,
+      "ci_low": -0.8344831120345255,
+      "ci_high": 0.4256002569340379,
+      "p_a_gt_b": 0.249,
+      "p_b_gt_a": 0.751
+    }
+  }
+}

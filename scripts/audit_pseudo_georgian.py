@@ -32,7 +32,9 @@ def decode_pseudo_georgian(text: str) -> str:
 
 
 # Second detector that does not rely on archaic letters: decode by alphabet position and count
-# Bulgarian function words. Real Georgian decodes to noise (max 0.14 on all 1012 FLORES references).
+# Bulgarian function words. Real Georgian decodes to noise (max 0.056 on all 1012 FLORES references).
+# Georgian letters with no Cyrillic counterpart (ხ, ჯ, ...) stay inside the word: splitting on them
+# created spurious one-letter words such as "и" (fixed 2026-12-13; removed 1-2 false positives per system).
 BULGARIAN_FUNCTION_WORDS = set(
     "и на да се че за не той е от в с по са ще това как кой която които който беше бъде може много".split()
 )
@@ -41,7 +43,7 @@ BULGARIAN_FUNCTION_WORDS = set(
 def is_decoded_bulgarian(text: str, min_share: float = 0.2) -> bool:
     import re
 
-    words = re.findall(r"[а-я]+", decode_pseudo_georgian(text).lower())
+    words = re.findall(r"[а-яა-ჿ]+", decode_pseudo_georgian(text).lower())
     return len(words) >= 2 and sum(w in BULGARIAN_FUNCTION_WORDS for w in words) / len(words) >= min_share
 
 

@@ -1,0 +1,133 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-direct-beam1",
+  "system_b_id": "nllb600m-pivot-beam1",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 16.789383742781986,
+    "bleu_bp": 0.9138743324002571,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 38.55891443296555,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 18.01746160572772,
+    "bleu_bp": 0.8590831742225511,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 38.99335988379985,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 0,
+    "any_flag_rate": 0.0,
+    "flagged_examples": []
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 3,
+    "any_flag_count": 3,
+    "any_flag_rate": 0.0029644268774703555,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0161",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2246,
+        "source": "„მათი თერმული ქცევა არ არის დედამიწაზე არსებული დიდი გამოქვაბულების მსგავსი, რომლებიც სავსებით მუდმივ ტემპერატურას ინარჩუნებენ მაგრამ მდგრადია რადგან ღრმად არიან მიწაში.“ განაცხადა აშშ-ის გეოლოგიური სამსახურის (USGS) ასტროგეოლოგიის გუნდის და არიზონაში, ფლაგსტაფში მდებარე Northern Arizona University-ის წევრმა, გლენ კუშინგმა.",
+        "hypothesis": "Bu nedenle, bu tür bir sıcaklık, yeryüzü gibi büyük patlamalara benzemez."
+      },
+      {
+        "item_id": "flores_test_0210",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.241,
+        "source": "პაციენტი ნიგერიაში იმყოფებოდა, სადაც ებოლას ვირუსის რამდენიმე შემთხვევა დაფიქსირდა.",
+        "hypothesis": "Hasta Nijerya'daydı."
+      },
+      {
+        "item_id": "flores_test_0352",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2195,
+        "source": "ასევე ძველ ეგვიპტეში, სპარსეთსა და ჩინეთში არსებობდა საპირფარეშოები. რომაულ ცივილიზაციაში საპირფარეშოები ზოგჯერ საზოგადოებრივი აბანოების ნაწილს წარმოადგენდა, რითაც მამაკაცები და ქალები ერთად სარგებლობდნენ.",
+        "hypothesis": "Eski Mısır, Pers ve Çin'de de banyolar vardı."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 16.789383742781986,
+      "ci_low": 15.948574601246849,
+      "ci_high": 17.626573083517545
+    },
+    "system_b": {
+      "point": 18.01746160572772,
+      "ci_low": 17.099319949275536,
+      "ci_high": 18.98723390232447
+    },
+    "delta_a_minus_b": {
+      "point": -1.2280778629457352,
+      "ci_low": -1.9015507111342922,
+      "ci_high": -0.5770067379793002,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 38.55891443296555,
+      "ci_low": 37.846567490606546,
+      "ci_high": 39.271902186163224
+    },
+    "system_b": {
+      "point": 38.99335988379985,
+      "ci_low": 38.17805640822126,
+      "ci_high": 39.811203067919635
+    },
+    "delta_a_minus_b": {
+      "point": -0.4344454508342963,
+      "ci_low": -0.9970662111788137,
+      "ci_high": 0.1207189728103825,
+      "p_a_gt_b": 0.0649,
+      "p_b_gt_a": 0.9351
+    }
+  }
+}

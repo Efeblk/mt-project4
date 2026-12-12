@@ -101,12 +101,12 @@ def main() -> None:
                      f"{cnt(sub, 'pseudo_georgian_count')} | {cnt(sub, 'decoded_bulgarian_count')} |")
         L.append("")
 
-    comets = sorted(glob.glob(str(RUNS / "comet_*_test_20261211.json")))
+    comets = sorted(glob.glob(str(RUNS / "comet_*_test_2026121[13].json")))
     if comets:
         L += ["## 4. COMET (Unbabel/wmt22-comet-da)", "", "| Comparison | Direction | A | B | Δ (A−B) |", "|---|---|---|---|---|"]
         for f in comets:
             s = load(Path(f))
-            name = Path(f).stem.replace("comet_", "").replace("_test_20261211", "")
+            name = Path(f).stem.replace("comet_", "").replace("_test_20261211", "").replace("_test_20261213", "")
             d = "tr-ka" if name.endswith("tr-ka") else "ka-tr"
             boot = s.get("paired_bootstrap") or s
             try:
@@ -187,8 +187,130 @@ def main() -> None:
                          f"{ci(b[key])} | {dl} | {dc} |")
         L.append("")
 
+    L += section_8(aud)
+    L += section_9()
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote", OUT)
+
+
+def sc(tag: str, d: str) -> dict | None:
+    return load(RUNS / f"score_{tag}_{d}_test_20261213.json")
+
+
+def comet_delta(tag: str, d: str) -> str:
+    c = load(RUNS / f"comet_{tag}_{d}_test_20261213.json") or load(RUNS / f"comet_{tag}_{d}_test_20261211.json")
+    return delta(c, 4) if c else "–"
+
+
+def section_8(aud: dict | None) -> list[str]:
+    aud = aud or {}
+    summ = load(RUNS / "ablations_summary_20261213.json") or {}
+    iq = summ.get("intermediate_quality", {})
+    L = ["## 8. Where does the pivot lose? Oracle pivot and other pivot languages", "",
+         "*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output, so the gap oracle − pivot is "
+         "the price of pass-1 errors. *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or "
+         "`azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in "
+         "that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot.", "",
+         "| Model | Direction | Route | Pass-1 BLEU vs human pivot text | BLEU | Δ BLEU vs English pivot | Δ chrF++ | Δ COMET | Archaic letters | Decodes to Bulgarian |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for m in ("nllb600m", "nllb3.3b"):
+        for d in DIRS:
+            base = load(RUNS / f"score_{m}_direct_vs_pivot_{d}_test_20261211.json")
+            if not base:
+                continue
+            rows = [("direct", f"{m}-direct", "20261211", None), ("English pivot (official)", f"{m}-pivot", "20261211", None)]
+            rows += [(lbl, f"{m}-{v}", "20261213", f"{m}_{v.replace('-', '_')}_vs_pivot")
+                     for lbl, v in (("oracle pivot (human English)", "oracle-pivot"), ("Russian pivot", "pivot-rus"),
+                                    ("Azerbaijani pivot", "pivot-aze"))]
+            for lbl, sysid, date, tag in rows:
+                if tag and not sc(tag, d):
+                    continue
+                if tag:
+                    s = sc(tag, d)
+                    bleu, db, dc = ci(s["paired_bootstrap_bleu"]["system_a"]), delta(s["paired_bootstrap_bleu"]), delta(s["paired_bootstrap_chrf_pp"])
+                    dcm = comet_delta(tag, d)
+                else:
+                    key = "system_a" if lbl == "direct" else "system_b"
+                    bleu = ci(base["paired_bootstrap_bleu"][key])
+                    db = delta(base["paired_bootstrap_bleu"]) if lbl == "direct" else ""
+                    dc = delta(base["paired_bootstrap_chrf_pp"]) if lbl == "direct" else ""
+                    dcm = comet_delta(f"{m}_direct_vs_pivot", d) if lbl == "direct" else ""
+                q = iq.get(f"{sysid}|{d}")
+                p1 = f"{q['bleu']:.2f}" if q else ("(human)" if "oracle" in sysid else "")
+                a = aud.get(f"{sysid}_{d}_test_{date}", {}) if d == "tr-ka" else {}
+                ar = f"{a['pseudo_georgian_count']}/1012" if "pseudo_georgian_count" in a else ""
+                bg = f"{a['decoded_bulgarian_count']}/1012" if "decoded_bulgarian_count" in a else ""
+                L.append(f"| {m} | {d} | {lbl} | {p1} | {bleu} | {db} | {dc} | {dcm} | {ar} | {bg} |")
+    L += ["", "Δ for the *direct* row is direct − English pivot (the §1 comparison). Caveat for the oracle row: FLORES-200 "
+          "was translated *from* English, so the human English is the original that both the Turkish and the Georgian "
+          "references were made from. The oracle gain is therefore an upper bound on what a perfect pass 1 would buy, "
+          "not a pure measure of pass-1 error. The pseudo-Georgian columns are the cleaner evidence: the oracle pivot "
+          "still writes Bulgarian in Georgian letters, so the bug lives in the English→Georgian pass itself.", ""]
+
+    L += ["### 8b. Does the route winner depend on beam size? (NLLB-600M)", "",
+          "| Direction | Beam | Direct BLEU | Pivot BLEU | Δ BLEU (D−P) | Δ chrF++ (D−P) |", "|---|---|---|---|---|---|"]
+    for d in DIRS:
+        for k in (1, 4, 8):
+            s = load(RUNS / f"score_nllb600m_direct_vs_pivot_{d}_test_20261211.json") if k == 4 else sc(f"nllb600m_beam{k}_direct_vs_pivot", d)
+            if s:
+                b, c = s["paired_bootstrap_bleu"], s["paired_bootstrap_chrf_pp"]
+                L.append(f"| {d} | {k}{' (official)' if k == 4 else ''} | {ci(b['system_a'])} | {ci(b['system_b'])} | {delta(b)} | {delta(c)} |")
+    L.append("")
+    return L
+
+
+def section_9() -> list[str]:
+    man = load(RUNS / "nllb600m-fullft_train_manifest_20261213.json")
+    rows = [(d, sc("nllb600m_fullft_vs_direct", d), sc("nllb600m_fullft_vs_lora", d), sc("nllb600m_fullft_vs_pivot", d)) for d in DIRS]
+    if not any(r[1] for r in rows):
+        return []
+    L = ["## 9. Full fine-tune vs. LoRA adapter on NLLB-600M (Bonus #2), and what tuning does to the English pivot", "",
+         "Same training data (license-clean OPUS tr↔ka, 28,290 pairs, both directions with NLLB source/target tags), same "
+         "2 epochs and dev-loss checkpoint selection. Full fine-tune: every weight trained (fp32 master weights, bf16 "
+         "autocast, Adafactor, lr 5e-5). " + (f"{man['trainable_params'] / 1e6:.0f}M trainable parameters, best dev loss "
+                                               f"{man['eval_metrics']['eval_loss']:.3f} (LoRA: 1.895)." if man else ""), "",
+         "| Direction | Full-FT BLEU | Δ vs base direct | Δ vs LoRA | Δ vs English pivot | Δ COMET vs base direct |", "|---|---|---|---|---|---|"]
+    for d, a, b, c in rows:
+        if a:
+            L.append(f"| {d} | {ci(a['paired_bootstrap_bleu']['system_a'])} | {delta(a['paired_bootstrap_bleu'])} | "
+                     f"{delta(b['paired_bootstrap_bleu']) if b else '–'} | {delta(c['paired_bootstrap_bleu']) if c else '–'} | "
+                     f"{comet_delta('nllb600m_fullft_vs_direct', d)} |")
+    iq = (load(RUNS / "ablations_summary_20261213.json") or {}).get("intermediate_quality", {})
+    L += ["", "Forgetting check: the tuned models run the *English pivot* route too. Pass 1 (X→English) is scored against "
+          "the human FLORES English; the pivot BLEU is the final target.", "",
+          "| Direction | Model | Pass-1 BLEU (X→English) | Pivot-route BLEU | Δ pivot BLEU vs base pivot |", "|---|---|---|---|---|"]
+    for d in DIRS:
+        base = load(RUNS / f"score_nllb600m_direct_vs_pivot_{d}_test_20261211.json")
+        for lbl, sysid, tag in (("base", "nllb600m-pivot", None), ("LoRA adapter", "nllb600m-farabi-lora-pivot", "nllb600m_lora_pivot_vs_pivot"),
+                                ("full fine-tune", "nllb600m-fullft-pivot", "nllb600m_fullft_pivot_vs_pivot")):
+            q = iq.get(f"{sysid}|{d}")
+            s = sc(tag, d) if tag else None
+            if tag and not s:
+                continue
+            pb = ci(s["paired_bootstrap_bleu"]["system_a"]) if s else ci(base["paired_bootstrap_bleu"]["system_b"])
+            L.append(f"| {d} | {lbl} | {q['bleu']:.2f} | {pb} | {delta(s['paired_bootstrap_bleu']) if s else ''} |" if q else
+                     f"| {d} | {lbl} | – | {pb} | |")
+    L.append("")
+
+    j = [(d, load(RUNS / f"judge_main_nllb3.3b_{d}_test_20261213" / "council_summary.json")) for d in DIRS]
+    if any(s for _, s in j):
+        f = lambda x: f"{x['point']:.3f} [{x['ci_low']:.3f}, {x['ci_high']:.3f}]"
+        f3 = lambda x: (f"{x:.3f}" if isinstance(x, (int, float)) else "n/a")
+        L += ["## 10. Main judge on NLLB-3.3B direct vs. pivot (same 200 items, same 3-round protocol)", "",
+              "| Direction | Judge | Items voted | Swap κ | Picks first position | Votes: direct / pivot / tie / review | Net direct − pivot (95% CI) |",
+              "|---|---|---|---|---|---|---|"]
+        for d, s in j:
+            if not s:
+                continue
+            for jid, v in s["per_judge"].items():
+                if not v.get("n_items_with_vote"):
+                    continue
+                fv = v["final_vote_counts"]
+                L.append(f"| {d} | {jid} | {v['n_items_with_vote']} | {f3(v['swap_consistency_kappa'].get('kappa'))} | "
+                         f"{f3(v['position_bias'].get('picked_A_rate'))} | {fv.get('direct', 0)} / {fv.get('pivot', 0)} / "
+                         f"{fv.get('tie', 0)} / {fv.get('review', 0)} | {f(v['bootstrap']['net_direct_minus_pivot']) if v.get('bootstrap') else 'n/a'} |")
+        L.append("")
+    return L
 
 
 if __name__ == "__main__":

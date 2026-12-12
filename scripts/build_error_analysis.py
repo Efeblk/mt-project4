@@ -79,6 +79,28 @@ def main() -> None:
                 shown += 1
         L.append("")
 
+    # A3. Root cause: human English in, Bulgarian out
+    orc = load(RUNS / "nllb600m-oracle-pivot_tr-ka_test_20261213" / "predictions.jsonl")
+    rus = load(RUNS / "nllb600m-pivot-rus_tr-ka_test_20261213" / "predictions.jsonl")
+    piv = load(RUNS / f"nllb600m-pivot_tr-ka_test_{TS}" / "predictions.jsonl")
+    if orc and rus:
+        from audit_pseudo_georgian import is_decoded_bulgarian
+        bad = lambda h: is_pseudo_georgian(h) or is_decoded_bulgarian(h)
+        bo = sorted(k for k in orc if bad(orc[k]["hypothesis"]))
+        bp = sorted(k for k in piv if bad(piv[k]["hypothesis"]))
+        L += ["### A3. Root cause: the English→Georgian pass does it even from human English (NLLB-600M)", "",
+              f"Feeding pass 2 the human FLORES English (no pass-1 error at all) still gives pseudo-Georgian on {len(bo)} items; "
+              f"the real pivot gives it on {len(bp)}, and only {len(set(bo) & set(bp))} of them overlap. The trigger is the "
+              "exact English wording (often informal speech or quotations), not a pass-1 mistake. The same Turkish sentences "
+              f"routed through Russian (`rus_Cyrl`) give real Georgian: "
+              f"{sum(bad(rus[k]['hypothesis']) for k in rus)}/1012 flagged. See `docs/results.md` §8.", "",
+              "| Item | Human English (oracle pass-1) | Oracle pivot output, read back as Cyrillic | Same item via Russian pivot | What happened? |",
+              "|---|---|---|---|---|"]
+        for k in bo[:4]:
+            L.append(f"| {k} | {esc(orc[k]['pivot_english'], 140)} | {esc(decode_pseudo_georgian(orc[k]['hypothesis']), 140)} | "
+                     f"{esc(rus[k]['hypothesis'], 120)} | Bulgarian in Georgian letters from a correct English input; the Russian route writes Georgian. |")
+        L.append("")
+
     # B. Subtitle facts through the English pivot
     sub = RUNS / f"subtitle_phenomena_check_{TS}.json"
     scenes = {json.loads(l)["item_id"]: json.loads(l) for l in (ROOT / "data/manifests/subtitle_challenge_tr.jsonl").open(encoding="utf-8")}

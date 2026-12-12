@@ -1,0 +1,417 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb600m-direct",
+  "system_b_id": "nllb600m-oracle-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 24.566055869938754,
+    "bleu_bp": 0.9291061218876926,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.629773126825434,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 30.821384114612943,
+    "bleu_bp": 0.9281213487798804,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 46.732174085112256,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9893078422542156,
+    "empty_count": 0,
+    "low_target_script_count": 3,
+    "high_source_script_count": 11,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 13,
+    "any_flag_rate": 0.012845849802371542,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7124,
+        "source_script_ratio": 0.2876,
+        "source_copy_jaccard": 0.1694,
+        "length_ratio": 1.0,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ფილმიდან ორი სიმღერა, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა 26 ნომინაცია მიიღო - რაც ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6538,
+        "source_script_ratio": 0.3462,
+        "source_copy_jaccard": 0.1491,
+        "length_ratio": 0.7033,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "პოლიციამ 150 მეტრში შავი Oldsmobile Intrigue-ის მანქანა დააყენა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6226,
+        "source_script_ratio": 0.3774,
+        "source_copy_jaccard": 0.1667,
+        "length_ratio": 0.8816,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა AstroNet Radio შექმნა გვერდითი სადგურად."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5735,
+        "source_script_ratio": 0.4265,
+        "source_copy_jaccard": 0.2593,
+        "length_ratio": 1.1447,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა გადაცემებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6528,
+        "source_script_ratio": 0.3472,
+        "source_copy_jaccard": 0.1629,
+        "length_ratio": 1.0903,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "ხუთშაბათს, Tokyo Game Show-ის გახსნის პრეზენტაციაზე, Nintendo-ს პრეზიდენტმა, Satoru Iwata-მ კომპანიის ახალი Nintendo Revolution-ის კონსოლის კონტროლის დიზაინი გამოაცხადა."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7,
+        "source_script_ratio": 0.3,
+        "source_copy_jaccard": 0.184,
+        "length_ratio": 1.0275,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS-ის და Sporting Shooters Association of Australia (NSW) Inc-ის ერთობლივი მუშაობით, სპორტული ნადირობის ასოციაციის ნადირობის პროგრამის ფარგლებში, კვალიფიციური მოხალისეების გუნდი ჩაერთო."
+      },
+      {
+        "item_id": "flores_test_0308",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7065,
+        "source_script_ratio": 0.2935,
+        "source_copy_jaccard": 0.0408,
+        "length_ratio": 1.3293,
+        "source": "Ayrıca Pasifik Tsunami Uyarı Merkezi hiçbir Tsunami göstergesi olmadığını söyledi.",
+        "hypothesis": "გარდა ამისა, წყნარი ოკეანის Tsunami Warning Center აცხადებს, რომ Tsunami-ის არანაირი მაჩვენებელი არ არსებობს."
+      },
+      {
+        "item_id": "flores_test_0448",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7429,
+        "source_script_ratio": 0.2571,
+        "source_copy_jaccard": 0.1006,
+        "length_ratio": 0.728,
+        "source": "1884'te Tesla, New York Şehrinde bulunan Edison Company'deki bir işi kabul etmek için Amerika Birleşik Devletleri'ne taşındı.",
+        "hypothesis": "1884 წელს Tesla გადავიდა აშშ-ში, რათა მიიღოს სამუშაო Edison Company-ში, ნიუ-იორკის ქალაქში."
+      },
+      {
+        "item_id": "flores_test_0578",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.2368,
+        "source": "İkili sayı, 0 ve 1 değerlerinden yalnızca birine sahip olabilir. Bunlara bilişim teknolojileri alanında bit denir.",
+        "hypothesis": "ორმაგი რიცხვი შეიძლება შეიცავდეს მხოლოდ ერთ-ერთ ნულოვან და ერთ-ერთ ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან ნულოვან."
+      },
+      {
+        "item_id": "flores_test_0581",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.8851,
+        "source": "Söz konusu zehir için özel ilk yardım talimatlarını görmek amacıyla etiketi kontrol et.",
+        "hypothesis": "შეამოწმეთ ეტიკეტი, რათა ნახოთ კონკრეტული პირველადი დახმარების ინსტრუქციები ამ საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო საწინააღმდეგო."
+      },
+      {
+        "item_id": "flores_test_0741",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5956,
+        "source_script_ratio": 0.4044,
+        "source_copy_jaccard": 0.1139,
+        "length_ratio": 0.8777,
+        "source": "Oyapock Nehri Köprüsü kablo destekli bir köprüdür. Brezilya'daki Oiapoque şehri ile Fransız Gine'sindeki Siant-Georges de l'Oyapock şehirlerini bağlayacak şekilde Oyapock Nehrini kat eder.",
+        "hypothesis": "Oyapock River Bridge არის საკაბელო ხიდი, რომელიც უკავშირდება მდინარე Oyapock-ს, ბრაზილიაში, ქალაქ Oiapoque-ს და ქალაქ Siant-Georges de l'Oyapock-ს, ფრანგულ გვინეაში."
+      },
+      {
+        "item_id": "flores_test_0828",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7095,
+        "source_script_ratio": 0.2905,
+        "source_copy_jaccard": 0.126,
+        "length_ratio": 1.1299,
+        "source": "Point Marlon ve Fairmont arasındaki arazi, sık sık tenha, geri kalmış bölgelerden geçen Buffalo-Pittsburgh Otoyolu'nun en zorlu sürüş koşullarını sunuyor.",
+        "hypothesis": "Point Marlon-სა და Fairmont-ს შორის არსებული მიწის ნაკვეთი ყველაზე რთულ პირობებს ქმნის Buffalo-Pittsburgh Highway-სთვის, რომელიც ხშირად უსახლკარო, უსახლკარო რეგიონებში გადის."
+      },
+      {
+        "item_id": "flores_test_0908",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7041,
+        "source_script_ratio": 0.2959,
+        "source_copy_jaccard": 0.0914,
+        "length_ratio": 0.8392,
+        "source": "Kuzey kısım, ya da Sentinel Dağları, Antarktika'nın en yüksek dağları olan Vinson Masifi'ni içerir ve zirve noktası 4892 m'lik Vinson Dağı'dır.",
+        "hypothesis": "ჩრდილოეთ ნაწილში, ან Sentinel Mountains, ანტარქტიდის უმაღლესი მთებია Vinson Massif, რომლის უმაღლესი წერტილი 4892 მეტრია."
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9881855615718012,
+    "empty_count": 0,
+    "low_target_script_count": 4,
+    "high_source_script_count": 10,
+    "source_copy_count": 0,
+    "length_anomaly_count": 3,
+    "any_flag_count": 13,
+    "any_flag_rate": 0.012845849802371542,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7124,
+        "source_script_ratio": 0.2876,
+        "source_copy_jaccard": 0.178,
+        "length_ratio": 0.9894,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, მიიღეს ნომინაცია საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate სტუდიამ მიიღო 26 ნომინაცია მეტი, ვიდრე სხვა სტუდიამ."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6721,
+        "source_script_ratio": 0.3279,
+        "source_copy_jaccard": 0.1545,
+        "length_ratio": 1.0132,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet-მა AstroNet Radio დააფუძნა როგორც შვილობილი სადგური."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6,
+        "source_script_ratio": 0.4,
+        "source_copy_jaccard": 0.2174,
+        "length_ratio": 1.1974,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში ის მუშაობდა ისეთი შოუებზე, როგორიცაა Taxi, Cheers და The Tracy Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6712,
+        "source_script_ratio": 0.3288,
+        "source_copy_jaccard": 0.1626,
+        "length_ratio": 1.0732,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "ლაქა სინგმა ჩაპან bhog bhajan ასევე წარადგინა. მომღერალი, Raju Khandelwal მას თან ახლდა."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7483,
+        "source_script_ratio": 0.2517,
+        "source_copy_jaccard": 0.1059,
+        "length_ratio": 1.0774,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "ხუთშაბათს ტოკიოს თამაშების შოუს მთავარ პრეზენტაციაზე Nintendo-ს პრეზიდენტმა Satoru Iwata-მ კომპანიის ახალი Nintendo Revolution კონსოლის კონტროლერის დიზაინი გამოავლინა."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6735,
+        "source_script_ratio": 0.3265,
+        "source_copy_jaccard": 0.1885,
+        "length_ratio": 0.956,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS- ის და Sporting Shooters Association of Australia (NSW) Inc- ის პარტნიორობით, სპორტული სროლის ასოციაციის ნადირობის პროგრამის ფარგლებში, კვალიფიციური მოხალისეები შეიქმნა."
+      },
+      {
+        "item_id": "flores_test_0308",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6447,
+        "source_script_ratio": 0.3553,
+        "source_copy_jaccard": 0.0455,
+        "length_ratio": 1.1098,
+        "source": "Ayrıca Pasifik Tsunami Uyarı Merkezi hiçbir Tsunami göstergesi olmadığını söyledi.",
+        "hypothesis": "გარდა ამისა, წყნარი ოკეანის Tsunami Warning Center თქვა, რომ Tsunami არ არსებობს მინიშნება."
+      },
+      {
+        "item_id": "flores_test_0564",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7431,
+        "source_script_ratio": 0.2569,
+        "source_copy_jaccard": 0.1008,
+        "length_ratio": 0.9072,
+        "source": "İki ayağın kullanılmaya başladığı dönemler 4,2-3,9 milyon yıl öncesine ait Australopitek fosillerinde görülür. Buna rağmen Sahelanthropus yedi milyon yıl önce iki ayak üzerinde yürümüş olabilir.",
+        "hypothesis": "Bipedal სპეციალიზაციები ნაპოვნია Australopithecus ფოსილები 4,2-3,9 მილიონი წლის წინ, მიუხედავად იმისა, რომ Sahelanthropus შეიძლება ორ ფეხზე ადრე, როგორც შვიდი მილიონი წლის წინ."
+      },
+      {
+        "item_id": "flores_test_0643",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2278,
+        "source": "Kısacası, kurşun kalem, ilk çıktığında pek çok insan için iyi bir arkadaş oldu.",
+        "hypothesis": "რა უნდა გავაკეთოთ?"
+      },
+      {
+        "item_id": "flores_test_0741",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6259,
+        "source_script_ratio": 0.3741,
+        "source_copy_jaccard": 0.0956,
+        "length_ratio": 0.9149,
+        "source": "Oyapock Nehri Köprüsü kablo destekli bir köprüdür. Brezilya'daki Oiapoque şehri ile Fransız Gine'sindeki Siant-Georges de l'Oyapock şehirlerini bağlayacak şekilde Oyapock Nehrini kat eder.",
+        "hypothesis": "Oyapock River Bridge არის კაბელური ხიდი. ის ვრცელდება Oyapock მდინარეზე, რომელიც უკავშირებს ქალაქებს Oiapoque ბრაზილიაში და Saint-Georges de l'Oyapock საფრანგეთის გვიანაში."
+      },
+      {
+        "item_id": "flores_test_0776",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.4404,
+        "source_script_ratio": 0.5596,
+        "source_copy_jaccard": 0.2419,
+        "length_ratio": 0.911,
+        "source": "Tamaki Drive plajları; Waitemata Limanı, Mission Bay'in lüks banliyöleri ve Central Auckland'daki St Heliers arasında kalan bölgede bulunmaktadır.",
+        "hypothesis": "Tamaki Drive სანაპიროები არის Waitemata Harbour- ში, Mission Bay- ის და Central Auckland- ის St Heliers- ის მაღალფასიანი გარეუბნებში."
+      },
+      {
+        "item_id": "flores_test_0784",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2202,
+        "source": "Buna rağmen yetkili makamlara danışın, bütün işaretlere uyun ve güvenlik uyarılarına oldukça dikkat gösterin.",
+        "hypothesis": "როგორ უნდა მოახდინოთ ეს?"
+      },
+      {
+        "item_id": "flores_test_0981",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.1646,
+        "source": "Ancak, biraz İspanyolca bilenler bile ayrıca Portekizce çalışmaya gerek kalmayacak kadar kısa bir sürede İspanyolcaya yakın bir dil olduğu sonucuna varabilir.",
+        "hypothesis": "პორტუგალიური ენის შესწავლა"
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 24.566055869938754,
+      "ci_low": 23.666524532070152,
+      "ci_high": 25.45343404699887
+    },
+    "system_b": {
+      "point": 30.821384114612943,
+      "ci_low": 29.875143441846234,
+      "ci_high": 31.74793954161404
+    },
+    "delta_a_minus_b": {
+      "point": -6.255328244674189,
+      "ci_low": -6.957022514442859,
+      "ci_high": -5.54635153979607,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 40.629773126825434,
+      "ci_low": 39.901453187566965,
+      "ci_high": 41.356758640280596
+    },
+    "system_b": {
+      "point": 46.732174085112256,
+      "ci_low": 46.008142916012275,
+      "ci_high": 47.4466937936922
+    },
+    "delta_a_minus_b": {
+      "point": -6.102400958286822,
+      "ci_low": -6.733921386204171,
+      "ci_high": -5.472306161652608,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  }
+}

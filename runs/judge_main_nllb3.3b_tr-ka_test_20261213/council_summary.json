@@ -1,0 +1,244 @@
+{
+  "n_items": 200,
+  "scheduled_judges": [
+    "gemini-3.8-flash",
+    "jev-1.14"
+  ],
+  "council_judges": [
+    "gemini-3.8-flash"
+  ],
+  "per_judge": {
+    "gemini-3.8-flash": {
+      "n_items_with_vote": 200,
+      "swap_consistency_kappa": {
+        "n_total": 200,
+        "n_scored": 200,
+        "n_missing": 0,
+        "kappa": 0.7967737838181126,
+        "undefined_reason": null,
+        "raw_agreement": 0.88,
+        "counts_rater1": {
+          "pivot": 93,
+          "direct": 84,
+          "tie": 23
+        },
+        "counts_rater2": {
+          "tie": 20,
+          "direct": 91,
+          "pivot": 89
+        },
+        "coverage_rater1": 1.0,
+        "coverage_rater2": 1.0,
+        "secondary_mutually_decisive": {
+          "n": 200,
+          "kappa": 0.7967737838181126,
+          "raw_agreement": 0.88,
+          "undefined_reason": null
+        }
+      },
+      "position_bias": {
+        "n_items": 200,
+        "swap_consistency_rate": 0.88,
+        "n_ab_decisions": 357,
+        "picked_A_count": 188,
+        "picked_B_count": 169,
+        "picked_A_rate": 0.5266106442577031,
+        "first_position_bias": 0.05322128851540616
+      },
+      "final_vote_counts": {
+        "review": 64,
+        "direct": 62,
+        "pivot": 62,
+        "tie": 12
+      },
+      "bootstrap": {
+        "n_items": 200,
+        "n_clusters": 159,
+        "num_resamples": 10000,
+        "rates": {
+          "direct": {
+            "count": 62,
+            "point": 0.31,
+            "ci_low": 0.25,
+            "ci_high": 0.37373737373737376
+          },
+          "pivot": {
+            "count": 62,
+            "point": 0.31,
+            "ci_low": 0.2474747474747475,
+            "ci_high": 0.37368553960659223
+          },
+          "tie": {
+            "count": 12,
+            "point": 0.06,
+            "ci_low": 0.02631578947368421,
+            "ci_high": 0.09743902439024386
+          },
+          "review": {
+            "count": 64,
+            "point": 0.32,
+            "ci_low": 0.25372952311612673,
+            "ci_high": 0.3877551020408163
+          }
+        },
+        "net_direct_minus_pivot": {
+          "point": 0.0,
+          "ci_low": -0.10194174757281554,
+          "ci_high": 0.10416666666666669,
+          "p_direct_gt_pivot": 0.4955
+        }
+      }
+    },
+    "jev-1.14": {
+      "n_items_with_vote": 200,
+      "swap_consistency_kappa": {
+        "n_total": 200,
+        "n_scored": 200,
+        "n_missing": 0,
+        "kappa": 0.6052020436600093,
+        "undefined_reason": null,
+        "raw_agreement": 0.745,
+        "counts_rater1": {
+          "direct": 61,
+          "review": 92,
+          "pivot": 43,
+          "tie": 4
+        },
+        "counts_rater2": {
+          "review": 95,
+          "direct": 57,
+          "pivot": 45,
+          "tie": 3
+        },
+        "coverage_rater1": 0.54,
+        "coverage_rater2": 0.525,
+        "secondary_mutually_decisive": {
+          "n": 81,
+          "kappa": 1.0,
+          "raw_agreement": 1.0,
+          "undefined_reason": null
+        }
+      },
+      "position_bias": {
+        "n_items": 200,
+        "swap_consistency_rate": 0.745,
+        "n_ab_decisions": 206,
+        "picked_A_count": 94,
+        "picked_B_count": 112,
+        "picked_A_rate": 0.4563106796116505,
+        "first_position_bias": -0.08737864077669903
+      },
+      "final_vote_counts": {
+        "review": 149,
+        "direct": 29,
+        "pivot": 19,
+        "tie": 3
+      },
+      "bootstrap": {
+        "n_items": 200,
+        "n_clusters": 159,
+        "num_resamples": 10000,
+        "rates": {
+          "direct": {
+            "count": 29,
+            "point": 0.145,
+            "ci_low": 0.09661406606341504,
+            "ci_high": 0.19895287958115182
+          },
+          "pivot": {
+            "count": 19,
+            "point": 0.095,
+            "ci_low": 0.054187192118226604,
+            "ci_high": 0.1414141414141414
+          },
+          "tie": {
+            "count": 3,
+            "point": 0.015,
+            "ci_low": 0.0,
+            "ci_high": 0.033496848546190595
+          },
+          "review": {
+            "count": 149,
+            "point": 0.745,
+            "ci_low": 0.6829268292682927,
+            "ci_high": 0.8041237113402062
+          }
+        },
+        "net_direct_minus_pivot": {
+          "point": 0.04999999999999999,
+          "ci_low": -0.020100502512562804,
+          "ci_high": 0.12182741116751268,
+          "p_direct_gt_pivot": 0.9019
+        }
+      }
+    }
+  },
+  "pairwise_judge_kappa": {
+    "gemini-3.8-flash__vs__jev-1.14": {
+      "n_total": 200,
+      "n_scored": 200,
+      "n_missing": 0,
+      "kappa": 0.21317208217980466,
+      "undefined_reason": null,
+      "raw_agreement": 0.46,
+      "counts_rater1": {
+        "review": 64,
+        "direct": 62,
+        "pivot": 62,
+        "tie": 12
+      },
+      "counts_rater2": {
+        "review": 149,
+        "direct": 29,
+        "pivot": 19,
+        "tie": 3
+      },
+      "coverage_rater1": 0.68,
+      "coverage_rater2": 0.255,
+      "secondary_mutually_decisive": {
+        "n": 41,
+        "kappa": 0.8617977528089887,
+        "raw_agreement": 0.926829268292683,
+        "undefined_reason": null
+      }
+    }
+  },
+  "council_bootstrap": {
+    "n_items": 200,
+    "n_clusters": 159,
+    "num_resamples": 10000,
+    "rates": {
+      "direct": {
+        "count": 62,
+        "point": 0.31,
+        "ci_low": 0.25,
+        "ci_high": 0.37373737373737376
+      },
+      "pivot": {
+        "count": 62,
+        "point": 0.31,
+        "ci_low": 0.2474747474747475,
+        "ci_high": 0.37368553960659223
+      },
+      "tie": {
+        "count": 12,
+        "point": 0.06,
+        "ci_low": 0.02631578947368421,
+        "ci_high": 0.09743902439024386
+      },
+      "review": {
+        "count": 64,
+        "point": 0.32,
+        "ci_low": 0.25372952311612673,
+        "ci_high": 0.3877551020408163
+      }
+    },
+    "net_direct_minus_pivot": {
+      "point": 0.0,
+      "ci_low": -0.10194174757281554,
+      "ci_high": 0.10416666666666669,
+      "p_direct_gt_pivot": 0.4955
+    }
+  },
+  "human_calibration": null
+}
