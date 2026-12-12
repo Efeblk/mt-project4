@@ -103,6 +103,25 @@ def main() -> None:
               "| System | Gemini: fact kept | Jev: fact kept | Gemini: real Georgian |", "|---|---|---|---|"]
         for sysid, v in s["summary"].items():
             L.append(f"| {sysid} | {v['gemini_fact_preserved']}/{v['n']} | {v['jev_fact_preserved_p_gt_0.5']}/{v['n']} | {v['gemini_is_georgian']}/{v['n']} |")
+        from math import comb
+        L += ["", "Paired direct vs. pivot on the same 16 scenes (Gemini fact check; exact McNemar test on discordant scenes):", "",
+              "| Model | Direct kept, pivot lost | Pivot kept, direct lost | Exact McNemar p |", "|---|---|---|---|"]
+        for m in ("nllb600m", "nllb3.3b"):
+            b = c = 0
+            for sid in scenes:
+                rd, rp = checks.get(f"{m}-direct::{sid}"), checks.get(f"{m}-pivot::{sid}")
+                if not rd or not rp or "error" in rd["gemini"] or "error" in rp["gemini"]:
+                    continue
+                fd, fp = rd["gemini"]["fact_preserved"], rp["gemini"]["fact_preserved"]
+                b += fd and not fp
+                c += fp and not fd
+            n_ = b + c
+            pval = min(1.0, 2 * sum(comb(n_, k) for k in range(0, min(b, c) + 1)) / 2 ** n_) if n_ else 1.0
+            L.append(f"| {m} | {b} | {c} | {pval:.3f} |")
+        L += ["", "Evidentiality (scenes 03, 12, 16) is lost on both routes: no NLLB system used the Georgian evidential "
+              "perfect (e.g. ჩამონგრეულა for çökmüş); all produced the plain aorist ჩამოინგრა. The only kept case is "
+              "NLLB-600M direct on scene 16, lexically, with აღმოჩნდა ('turned out'). The pivot cannot keep it at all; the "
+              "direct route could but mostly does not."]
         a = s["checker_agreement"]
         L += ["", f"Checker agreement (Gemini vs. Jev, n = {a['n']}): fact κ = {a['fact_preserved_kappa']:.3f}, "
               f"real-Georgian κ = {a['is_georgian_kappa']:.3f}."]

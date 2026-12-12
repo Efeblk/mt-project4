@@ -64,7 +64,7 @@ Counted by archaic letters ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1–U+10F6), which no F
 | tr-ka | gemma3-27b | 200 | 0.093 | 0.535 | 0.691 | 46 / 55 / 2 / 97 / 0 | -0.045 [-0.141, 0.054] |
 | tr-ka | phi4 | 149 | 0.050 | 0.430 | 0.749 | 22 / 25 / 3 / 99 / 51 | -0.020 [-0.111, 0.068] |
 | tr-ka | jev-1.14 | 200 | 0.598 | 0.730 | 0.463 | 21 / 22 / 0 / 157 / 0 | -0.005 [-0.069, 0.062] |
-| ka-tr | gemini-3.8-flash | 190 | 0.702 | 0.816 | 0.544 | 32 / 46 / 8 / 104 / 6 | -0.074 [-0.164, 0.015] |
+| ka-tr | gemini-3.8-flash | 200 | 0.708 | 0.820 | 0.545 | 35 / 49 / 8 / 108 / 0 | -0.070 [-0.160, 0.020] |
 | ka-tr | qwen3-32b | 200 | -0.106 | 0.405 | 0.773 | 36 / 41 / 3 / 120 / 0 | -0.025 [-0.109, 0.060] |
 | ka-tr | gemma3-27b | 200 | 0.080 | 0.535 | 0.703 | 45 / 58 / 1 / 96 / 0 | -0.065 [-0.165, 0.036] |
 | ka-tr | phi4 | 175 | 0.188 | 0.526 | 0.553 | 27 / 31 / 3 / 114 / 25 | -0.023 [-0.110, 0.060] |
@@ -84,10 +84,10 @@ Pairwise Cohen's κ between judges (final votes, items both judges voted on):
 | tr-ka | gemma3-27b vs phi4 | 0.149 | 0.49 | 149 |
 | tr-ka | gemma3-27b vs jev-1.14 | 0.133 | 0.51 | 200 |
 | tr-ka | phi4 vs jev-1.14 | 0.049 | 0.58 | 149 |
-| ka-tr | gemini-3.8-flash vs qwen3-32b | 0.234 | 0.55 | 190 |
-| ka-tr | gemini-3.8-flash vs gemma3-27b | 0.152 | 0.47 | 190 |
-| ka-tr | gemini-3.8-flash vs phi4 | 0.277 | 0.59 | 165 |
-| ka-tr | gemini-3.8-flash vs jev-1.14 | 0.231 | 0.61 | 190 |
+| ka-tr | gemini-3.8-flash vs qwen3-32b | 0.242 | 0.55 | 200 |
+| ka-tr | gemini-3.8-flash vs gemma3-27b | 0.183 | 0.48 | 200 |
+| ka-tr | gemini-3.8-flash vs phi4 | 0.263 | 0.57 | 175 |
+| ka-tr | gemini-3.8-flash vs jev-1.14 | 0.231 | 0.60 | 200 |
 | ka-tr | qwen3-32b vs gemma3-27b | 0.281 | 0.56 | 200 |
 | ka-tr | qwen3-32b vs phi4 | 0.117 | 0.51 | 175 |
 | ka-tr | qwen3-32b vs jev-1.14 | 0.230 | 0.64 | 200 |
@@ -100,7 +100,7 @@ Council verdict rates (95% clustered bootstrap CIs):
 | Direction | Council | Direct | Pivot | Tie | Review | Net direct − pivot |
 |---|---|---|---|---|---|---|
 | tr-ka | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.105 [0.065, 0.149] | 0.140 [0.091, 0.192] | 0.005 [0.000, 0.016] | 0.750 [0.687, 0.809] | -0.035 [-0.107, 0.036] |
-| ka-tr | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.090 [0.052, 0.132] | 0.115 [0.073, 0.161] | 0.005 [0.000, 0.015] | 0.790 [0.732, 0.846] | -0.025 [-0.088, 0.037] |
+| ka-tr | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.100 [0.060, 0.144] | 0.120 [0.076, 0.167] | 0.005 [0.000, 0.015] | 0.775 [0.716, 0.832] | -0.020 [-0.085, 0.044] |
 
 ## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)
 

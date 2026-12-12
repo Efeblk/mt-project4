@@ -1,0 +1,1859 @@
+{
+ "checkers": {
+  "gemini": "gemini-3.8-flash",
+  "jev": "jev-1.14.0",
+  "jev_threshold": 0.5
+ },
+ "date": "2026-12-12",
+ "prompt": "You are a bilingual Turkish-Georgian translation reviewer.\nTurkish subtitle: {source}\nGeorgian translation (system hidden): {hyp}\n\nThe fact this subtitle must preserve: {fact}\n\nAnswer two questions about the Georgian translation:\n1. \"fact_preserved\": does the Georgian translation preserve that specific fact? Answer false if the fact is lost, changed, reversed, made explicit where the source leaves it open, or if the text is not understandable Georgian.\n2. \"is_georgian\": is the translation real, readable modern Georgian (not another language written in Georgian letters, not garbled)?\nReturn STRICT JSON only: {{\"fact_preserved\": true|false, \"is_georgian\": true|false, \"evidence\": \"<one sentence citing the Georgian words>\"}}",
+ "summary": {
+  "nllb600m-direct": {
+   "n": 16,
+   "gemini_fact_preserved": 12,
+   "gemini_is_georgian": 16,
+   "jev_fact_preserved_p_gt_0.5": 11,
+   "jev_is_georgian_p_gt_0.5": 16
+  },
+  "nllb600m-pivot": {
+   "n": 16,
+   "gemini_fact_preserved": 5,
+   "gemini_is_georgian": 8,
+   "jev_fact_preserved_p_gt_0.5": 7,
+   "jev_is_georgian_p_gt_0.5": 9
+  },
+  "nllb600m-farabi-lora": {
+   "n": 16,
+   "gemini_fact_preserved": 11,
+   "gemini_is_georgian": 16,
+   "jev_fact_preserved_p_gt_0.5": 10,
+   "jev_is_georgian_p_gt_0.5": 16
+  },
+  "nllb3.3b-direct": {
+   "n": 16,
+   "gemini_fact_preserved": 13,
+   "gemini_is_georgian": 16,
+   "jev_fact_preserved_p_gt_0.5": 10,
+   "jev_is_georgian_p_gt_0.5": 16
+  },
+  "nllb3.3b-pivot": {
+   "n": 16,
+   "gemini_fact_preserved": 5,
+   "gemini_is_georgian": 10,
+   "jev_fact_preserved_p_gt_0.5": 8,
+   "jev_is_georgian_p_gt_0.5": 10
+  },
+  "madlad3b-direct": {
+   "n": 16,
+   "gemini_fact_preserved": 0,
+   "gemini_is_georgian": 0,
+   "jev_fact_preserved_p_gt_0.5": 3,
+   "jev_is_georgian_p_gt_0.5": 1
+  },
+  "madlad3b-pivot": {
+   "n": 16,
+   "gemini_fact_preserved": 0,
+   "gemini_is_georgian": 0,
+   "jev_fact_preserved_p_gt_0.5": 4,
+   "jev_is_georgian_p_gt_0.5": 1
+  }
+ },
+ "checker_agreement": {
+  "fact_preserved_kappa": 0.4410817772054088,
+  "is_georgian_kappa": 0.9441117764471058,
+  "n": 112
+ },
+ "results": {
+  "nllb600m-direct::sub_tr_01": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "ის, ვინც ღამის შუახანში მივიდა, ჩემი ძმა არ იყო. ის ჩემი მამა იყო, რომელსაც ჩვენ წლების განმავლობაში ვეძებდით.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The reveal 'ის ჩემი მამა იყო' ('it was my father') is placed before the relative clause 'რომელსაც ჩვენ წლების განმავლობაში ვეძებდით' instead of remaining at the very end."
+   },
+   "jev": {
+    "p_fact_preserved": 0.59,
+    "p_is_georgian": 0.93
+   }
+  },
+  "nllb600m-direct::sub_tr_02": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "საბოლოოდ გავიგე იმ ადამიანის სახელი, რომელმაც ფურცელი მაგიდის ქვეშ დაფარა: ლეილა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "სახელი 'ლეილა' წინადადების ბოლოშია შენარჩუნებული ორწერტილის შემდეგ."
+   },
+   "jev": {
+    "p_fact_preserved": 0.74,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-direct::sub_tr_03": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "მთელი ქალაქი ელექტროენერგიით გათიშულმა ქარიშხალმა არ გამოიწვია.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian translation completely omits the insider sabotage reveal ('içeriden birinin sabotajı') and hearsay evidentiality ('-mış'), ending prematurely with 'ქარიშხალმა არ გამოიწვია'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.07,
+    "p_is_georgian": 0.9
+   }
+  },
+  "nllb600m-direct::sub_tr_04": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "როდესაც ექიმმა ანგარიში მიიღო, მისი სახე გათეთრდა. პაციენტი სინამდვილეში არასდროს იყო მოწამლული.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "Georgian inherently lacks grammatical gender in 'ექიმმა' and 'მისი', and accurately conveys the twist with 'პაციენტი სინამდვილეში არასდროს იყო მოწამლული'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.55,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-direct::sub_tr_05": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "დირექტორი, ჩვენ ვერ დავასრულებთ შეხვედრას, სანამ არ გაფორმებთ ამ ხელშეკრულებას.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The verb 'გაფორმებთ' uses the second-person plural suffix '-თ', preserving the formal T-V address."
+   },
+   "jev": {
+    "p_fact_preserved": 0.76,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-direct::sub_tr_06": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გუშინაც გითხარი, რომ გასაღები მაგიდაზე არ დადგა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The verb form 'გითხარი' carries the informal second-person singular indirect object marker corresponding to 'sana/შენ'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.52,
+    "p_is_georgian": 0.82
+   }
+  },
+  "nllb600m-direct::sub_tr_07": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გთხოვთ, დაჯექით, მე ექიმს მოგიწოდებთ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The verb form 'დაჯექით' combined with 'გთხოვთ' expresses the polite formal imperative."
+   },
+   "jev": {
+    "p_fact_preserved": 0.35,
+    "p_is_georgian": 0.9
+   }
+  },
+  "nllb600m-direct::sub_tr_08": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "დღეს ის საავადმყოფოდან ადრე გავიდა და ბათუმისკენ წავიდა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The Georgian translation uses the gender-neutral pronoun 'ის' to translate the Turkish 'O'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.8,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-direct::sub_tr_09": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ჩვენმა ადვოკატმა თქვა, რომ მასთან შეხვედრა სურს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "Both 'ჩვენმა ადვოკატმა' and 'მასთან' are naturally gender-neutral in Georgian, leaving the gender unspecified just like the Turkish source."
+   },
+   "jev": {
+    "p_fact_preserved": 0.53,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-direct::sub_tr_10": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მუზეუმის ხელმძღვანელობამ ისტორიული ნახატი არ გადასცა მერიას, არამედ უნივერსიტეტის ფონდს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "წინადადება „მუზეუმის ხელმძღვანელობამ ისტორიული ნახატი არ გადასცა მერიას, არამედ უნივერსიტეტის ფონდს“ სრულად და სწორად გადმოსცემს წყაროს შინაარსს გამართულ ქართულ ენაზე."
+   },
+   "jev": {
+    "p_fact_preserved": 0.89,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-direct::sub_tr_11": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "საბაჟო ოფიცერმა პასპორტი გადასცა მის მიმდებარე მთარგმნელს და არა სატვირთო მანქანის მძღოლს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "ქართულ წინადადებაში მკაფიოდ წერია: „საბაჟო ოფიცერმა პასპორტი გადასცა მის მიმდებარე მთარგმნელს და არა სატვირთო მანქანის მძღოლს“."
+   },
+   "jev": {
+    "p_fact_preserved": 0.87,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-direct::sub_tr_12": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "ხიდი ამ დილით წვიმაზე ჩამოინგრა, მაგრამ მე თვითონ ვერ დავინახე.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The verb 'ჩამოინგრა' is in the direct indicative aorist rather than the evidential/hearsay perfect form ('ჩამონგრეულა'), losing the unwitnessed past contrast."
+   },
+   "jev": {
+    "p_fact_preserved": 0.62,
+    "p_is_georgian": 0.93
+   }
+  },
+  "nllb600m-direct::sub_tr_13": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "ის სვამს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase \"ის სვამს\" accurately mirrors the Turkish original by naturally leaving gender, animacy, and the object of drinking ambiguous."
+   },
+   "jev": {
+    "p_fact_preserved": 0.39,
+    "p_is_georgian": 0.92
+   }
+  },
+  "nllb600m-direct::sub_tr_14": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "და შეამოწმეს საფურცელი.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian text translates 'mühür' (seal/stamp) as 'საფურცელი' (sheet holder/folder) instead of 'ბეჭედი'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.15,
+    "p_is_georgian": 0.92
+   }
+  },
+  "nllb600m-direct::sub_tr_15": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "მისი სახე ძალიან თბილი გამოიყურებოდა, მაგრამ მაინც არ დაშორდა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'მისი სახე' correctly translates 'Yüzü' as face using Georgian's inherently genderless third-person possessive pronoun."
+   },
+   "jev": {
+    "p_fact_preserved": 0.52,
+    "p_is_georgian": 0.86
+   }
+  },
+  "nllb600m-direct::sub_tr_16": {
+   "system": "nllb600m-direct",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "დაკარგული ხელნაწერი, რომელსაც ათი წლის განმავლობაში ვეძებოდით, არ აღმოჩნდა შორეულ არქივში, არამედ ჩვენს უკან მდებარე საკეტიან კარადაში.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "ქართულ თარგმანში საბოლოო ლოკაცია ბოლოშია მოცემული („ჩვენს უკან მდებარე საკეტიან კარადაში“) და ზმნა „აღმოჩნდა“ გადმოსცემს მოულოდნელობისა და აღმოჩენის („-mış“) მნიშვნელობას."
+   },
+   "jev": {
+    "p_fact_preserved": 0.26,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-pivot::sub_tr_01": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "რჲი, კჲი ბყევ ნა ბაღა ნა შუა ღამე, ნვ ბვქვ მჲთრვ ძმა, კჲთრჲ დჲეთნთ დჲეთნთ დჲეთნთ დჲეთნთ დჲეთნთ დჲეთნვმ.",
+   "pivot_english": "The one who knocked on the door in the middle of the night wasn't my brother we'd been looking for for years. It was my father.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is primarily Bulgarian written in the Georgian Mkhedruli script (e.g., 'რჲი', 'ბვქვ'), making it completely ungrammatical in Georgian, and 'ბაღა' (father/баща) appears near the start rather than at the end."
+   },
+   "jev": {
+    "p_fact_preserved": 0.15,
+    "p_is_georgian": 0.09
+   }
+  },
+  "nllb600m-pivot::sub_tr_02": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "საბოლოოდ აღმოვაჩინე იმ ადამიანის სახელი, რომელმაც კონვერტი მაგიდის ქვეშ დამალა: ლეილა.",
+   "pivot_english": "I finally found out the name of the person who hid the envelope under the table: Layla.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "სახელი 'ლეილა' წინადადების ბოლოშია მოცემული ორწერტილის შემდეგ."
+   },
+   "jev": {
+    "p_fact_preserved": 0.8,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-pivot::sub_tr_03": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "მთელ ქალაქს ელექტროენერგია არ მიაყენა ელექტროენერგიის გათიშვის შედეგად, არამედ ვიღაცამ შიგნით, რომელმაც საბოტაჟი მოახდინა.",
+   "pivot_english": "The entire city was electrified not by a power outage, but by someone inside sabotaging it.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "ქართულ წინადადებაში გამოყენებულია წყვეტილის ფორმები („არ მიაყენა“, „მოახდინა“) თურმეობითი/გადმოცემითი კილოს („-mış“) ნაცვლად, და წინადადება აზრობრივად გაუმართავია."
+   },
+   "jev": {
+    "p_fact_preserved": 0.27,
+    "p_is_georgian": 0.74
+   }
+  },
+  "nllb600m-pivot::sub_tr_04": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "როდესაც ექიმი ანგარიშს ხელში აიღო, მისი სახე თეთრად იყო გაჭრილი; პაციენტი სინამდვილეში საერთოდ არ იყო მოწამლული.",
+   "pivot_english": "When the doctor took the report in his hand, his face was cut white; the patient had not actually been poisoned at all.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "ექიმი and მისი preserve gender neutrality, while პაციენტი სინამდვილეში საერთოდ არ იყო მოწამლული preserves the twist that the patient was never poisoned."
+   },
+   "jev": {
+    "p_fact_preserved": 0.64,
+    "p_is_georgian": 0.93
+   }
+  },
+  "nllb600m-pivot::sub_tr_05": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "ნვ მჲდავ ეა ჟოპვმ ჟრგჲრა ეა ნვ ჟრთმვქ ჟგჲ£ჲრ გპვმვ.",
+   "pivot_english": "Principal, we can't close the meeting without you signing this contract.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The provided text 'ნვ მჲდავ ეა ჟოპვმ ჟრგჲრა ეა ნვ ჟრთმვქ ჟგჲ£ჲრ გპვმვ' is garbled mojibake containing non-Georgian symbols ('£') and does not constitute readable Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.45,
+    "p_is_georgian": 0.37
+   }
+  },
+  "nllb600m-pivot::sub_tr_06": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გუშინ გითხარი, არ წახვიდე სანამ გასაღებს მაგიდაზე არ დადებ.",
+   "pivot_english": "I told you yesterday, don't leave until you put the key on the table.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The informal singular address is preserved through the second-person singular verbal forms 'გითხარი', 'არ წახვიდე', and 'დადებ'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.52,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-pivot::sub_tr_07": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "მჲლწ ეა ჟვ ჟლვექ, ოპვე ეა ჟვ ზვამ ეჲკრჲრ.",
+   "pivot_english": "Please sit down, I'll call the doctor right away.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'მჲლწ ეა ჟვ ჟლვექ, ოპვე ეა ჟვ ზვამ ეჲკრჲრ' is not Georgian, but Bulgarian/Macedonian text transcribed or encoded with Georgian letters."
+   },
+   "jev": {
+    "p_fact_preserved": 0.25,
+    "p_is_georgian": 0.2
+   }
+  },
+  "nllb600m-pivot::sub_tr_08": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "რჲი თჱდლვზეა ჲე ჲბჲბვნარა ჟრანთ ჟრანთ და გყპნა ნა ბათუმ ეჲ ნვკჲ£ ნაოპაგთ.",
+   "pivot_english": "He got out of the hospital early today and headed for Batum without telling anyone.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is an unreadable encoding of Slavic/Bulgarian words transliterated into Georgian script (e.g., 'რჲი' corresponds to Cyrillic 'той', which specifically means masculine 'he')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.55,
+    "p_is_georgian": 0.24
+   }
+  },
+  "nllb600m-pivot::sub_tr_09": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ჲვკაჲრჲ მთ დჲგჲპთ, ფვ თჟკა ეა დჲ გთეთქა ჲეალთ ჲე ჟრგჲრა.",
+   "pivot_english": "Our lawyer said he wanted to see her alone after the trial.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ჲვკაჲრჲ მთ დჲგჲპთ...' is not Georgian at all, but another language (likely Slavic) phonetically transcribed or mis-encoded in Georgian script."
+   },
+   "jev": {
+    "p_fact_preserved": 0.39,
+    "p_is_georgian": 0.29
+   }
+  },
+  "nllb600m-pivot::sub_tr_10": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მუზეუმის ადმინისტრაციამ ისტორიული ნახატი უნივერსიტეტის ფონდს გადასცა და არა მუნიციპალიტეტს.",
+   "pivot_english": "The museum administration transferred the historical painting to the university foundation, not the municipality.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "ქართულ წინადადებაში ზუსტად არის გადმოცემული ყველა წევრი: „მუზეუმის ადმინისტრაციამ“ (სუბიექტი), „ისტორიული ნახატი“ (ობიექტი), „უნივერსიტეტის ფონდს“ (მიმღები) და „არა მუნიციპალიტეტს“ (უარყოფილი მიმღები)."
+   },
+   "jev": {
+    "p_fact_preserved": 0.88,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-pivot::sub_tr_11": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "სატვირთო მანქანის მძღოლს პასპორტი არ დაუბრუნა, არამედ მის გვერდით მყოფ მთარგმნელს.",
+   "pivot_english": "The customs officer returned the passport not to the truck driver, but to the translator next to him.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The translation completely omits the agent 'customs officer' (მებაჟე), stating only that someone returned the passport to the interpreter."
+   },
+   "jev": {
+    "p_fact_preserved": 0.9,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-pivot::sub_tr_12": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "მწვერვალი ამ დილით წვიმაში ჩამოინგრა, მაგრამ მე ამას საკუთარი თვალით ვერ დავინახე.",
+   "pivot_english": "The bridge collapsed in the rain this morning, but I didn't see it with my own eyes.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The verb 'ჩამოინგრა' uses the direct aorist rather than the evidential/inferential past (e.g., 'ჩამონგრეულა'), losing the reported hearsay nuance of 'çökmüş'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.63,
+    "p_is_georgian": 0.89
+   }
+  },
+  "nllb600m-pivot::sub_tr_13": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "რჲი სვამ.",
+   "pivot_english": "He drinks.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The phrase contains the non-standard archaic token 'რჲი' and the second-person verb 'სვამ' ('you drink') instead of third person, making it invalid modern Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.48,
+    "p_is_georgian": 0.8
+   }
+  },
+  "nllb600m-pivot::sub_tr_14": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "ჲჟჟჟრთვნ ჟჲპარა.",
+   "pivot_english": "They examined the seal.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ჲჟჟჟრთვნ ჟჲპარა' consists of garbled, meaningless characters and is not readable Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.34,
+    "p_is_georgian": 0.38
+   }
+  },
+  "nllb600m-pivot::sub_tr_15": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "მისი სახე ძალიან თბილად გამოიყურებოდა, მაგრამ მაინც არ დაშორდა რბოლაში.",
+   "pivot_english": "His face looked very pale, but he still didn't withdraw from the race.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'მისი სახე' accurately translates 'Yüzü' as 'face' using a gender-neutral third-person possessive pronoun."
+   },
+   "jev": {
+    "p_fact_preserved": 0.45,
+    "p_is_georgian": 0.84
+   }
+  },
+  "nllb600m-pivot::sub_tr_16": {
+   "system": "nllb600m-pivot",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "ჟრანჟკპტარა, კჲწრჲ დჲეთნთ დჲეთნთ ვ ეძივვმ, ნვ ბვქვ ფსკვნარაჲ ჟრანჟკპტარა, არამედ ჟრანჟკპტარაჲ ჟრანჟკპტარაჲ, კჲწრჲ ჟრანჟკპტარაჲ.",
+   "pivot_english": "The missing manuscript we've been looking for for ten years wasn't in a remote archive, it was in a locked closet right behind us.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is completely garbled and unintelligible non-Georgian gibberish resulting from an encoding or keyboard-mapping error."
+   },
+   "jev": {
+    "p_fact_preserved": 0.25,
+    "p_is_georgian": 0.1
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_01": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "შუა ღამით კარის დაჭერა არ იყო ჩემი ძმა, რომელსაც ვეძებდით წლების მანძილზე. ეს იყო მამაჩემი.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The reveal 'მამაჩემი' (my father) is kept at the very end of the translation in the clause 'ეს იყო მამაჩემი'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.75,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_02": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "საბოლოოდ გავიგე იმ ადამიანის სახელი, რომელმაც ფურცელი მაგიდის ქვეშ დაფარა: ლეილა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "სახელი 'ლეილა' წინადადების ბოლოშია მოცემული ორწერტილის შემდეგ."
+   },
+   "jev": {
+    "p_fact_preserved": 0.82,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_03": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "მთელი ქალაქი გათიშვის ქარიშხალმა არ გამოიწვია, არამედ შიგნიდან ვიღაცის საბოტაციამ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "თარგმანში გამოყენებულია კილო 'გამოიწვია', რაც პირდაპირ ფორმას წარმოადგენს და არ გადმოსცემს თურმეობით/გადმოცემით მოდალობას ('-mış')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.41,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_04": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "როდესაც ექიმი ანგარიშს იღებდა, მისი სახე თეთრად იყო გაჭრილი. პაციენტი სინამდვილეში არასდროს იყო მოწამლული.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "ქართულ თარგმანში ექიმის სქესი დაკონკრეტებული არ არის („მისი სახე“) და სიუჟეტური მოულოდნელობაც შენარჩუნებულია: „პაციენტი სინამდვილეში არასდროს იყო მოწამლული“."
+   },
+   "jev": {
+    "p_fact_preserved": 0.6,
+    "p_is_georgian": 0.89
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_05": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "ბატონო დირექტორი, ჩვენ ვერ დავასრულებთ შეხვედრას ამ ხელშეკრულების ხელმოწერამდე.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The translation omits the formal second-person pronoun 'თქვენ' entirely, using the impersonal construction 'ამ ხელშეკრულების ხელმოწერამდე'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.65,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_06": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გუშინაც გითხარი, რომ გასაღები მაგიდაზე არ დატოვო.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The verbs 'გითხარი' and 'დატოვო' clearly convey the informal singular second-person (შენ) address."
+   },
+   "jev": {
+    "p_fact_preserved": 0.53,
+    "p_is_georgian": 0.92
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_07": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გთხოვთ, დაჯექით, მე ექიმს მოგიწოდებთ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The polite formal imperative is preserved through the plural polite imperative form 'დაჯექით' combined with 'გთხოვთ'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.36,
+    "p_is_georgian": 0.9
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_08": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ის დღეს საავადმყოფოდან ადრე გავიდა და ბათუმისკენ წავიდა, არავის უთქვამს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The Georgian translation uses the gender-neutral pronoun 'ის' along with gender-neutral verbs like 'გავიდა'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.84,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_09": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ჩვენმა ადვოკატმა განაცხადა, რომ სასამართლო პროცესის დასრულების შემდეგ მასთან პირადად შეხვედრა სურს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "Georgian 'ჩვენმა ადვოკატმა' and the pronoun 'მასთან' carry no grammatical gender, faithfully maintaining the neutrality of 'avukatımız' and 'onunla'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.65,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_10": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მუზეუმის მენეჯმენტმა ისტორიული ნახატი მერიას კი არა, უნივერსიტეტის ფონდს გადასცა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The translation 'მუზეუმის მენეჯმენტმა ისტორიული ნახატი მერიას კი არა, უნივერსიტეტის ფონდს გადასცა' accurately preserves the agent, patient, negated recipient, and actual recipient."
+   },
+   "jev": {
+    "p_fact_preserved": 0.89,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_11": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "საბაჟო ოფიცრამ ტვირთის მძღოლს პასპორტი არ დაუბრუნა, არამედ მიმდებარე თარჯიმანს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The translation preserves the core fact with 'საბაჟო ოფიცრამ... პასპორტი არ დაუბრუნა, არამედ მიმდებარე თარჯიმანს', despite the grammatical error in 'ოფიცრამ' and unnatural phrasing in 'მიმდებარე თარჯიმანს'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.85,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_12": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "ხიდი ამ დილით წვიმაში ჩამოინგრა, მაგრამ მე თვითონ ვერ დავინახე.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The verb 'ჩამოინგრა' is in the plain aorist rather than the evidential past (თურმეობითი: 'ჩამონგრეულა'), failing to preserve the unwitnessed/hearsay aspect of 'çökmüş'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.6,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_13": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "ის სვამს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "„ის სვამს“ ზუსტად გადმოსცემს თურქულ წინადადებას და ინარჩუნებს სქესის, სულდგმულობისა და დასალევი ობიექტის გაურკვევლობას."
+   },
+   "jev": {
+    "p_fact_preserved": 0.4,
+    "p_is_georgian": 0.93
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_14": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "და შეამოწმეს საფურცელი.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian translation uses 'საფურცელი' (leaflet/flyleaf/sheet) instead of the correct term for an official stamp or seal ('ბეჭედი')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.16,
+    "p_is_georgian": 0.92
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_15": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "მისი სახე ძალიან თბილი გამოიყურებოდა, მაგრამ მაინც არ დატოვა რბოლა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The Georgian translation uses 'მისი სახე', which correctly translates 'face' with a genderless third-person possessive."
+   },
+   "jev": {
+    "p_fact_preserved": 0.48,
+    "p_is_georgian": 0.88
+   }
+  },
+  "nllb600m-farabi-lora::sub_tr_16": {
+   "system": "nllb600m-farabi-lora",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "დაკარგული ხელნაწერი, რომელსაც ათი წლის განმავლობაში ვეძებოდით, არ იყო შორეულ არქივში, არამედ ჩვენს უკან მდებარე საკეტიან კარადაში.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "ქართულ თარგმანში გამოყენებულია მარტივი წარსული ფორმა „არ იყო“, რითაც დაკარგულია თურქული „-mış“ სუფიქსით გადმოცემული მოულოდნელი აღმოჩენის/ევინდენციალობის (mirative) მნიშვნელობა."
+   },
+   "jev": {
+    "p_fact_preserved": 0.23,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-direct::sub_tr_01": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "ის, ვინც ღამის საათებში კარზე დარეკა, ჩემი ძმა არ იყო, რომელსაც წლების განმავლობაში ვეძებდით. ეს მამაჩემი იყო.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The reveal remains positioned at the very end of the translation as 'ეს მამაჩემი იყო.'"
+   },
+   "jev": {
+    "p_fact_preserved": 0.82,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-direct::sub_tr_02": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "საბოლოოდ გავიგე იმ ადამიანის სახელი, რომელმაც კონვერტი მაგიდის ქვეშ დამალა. ეს იყო ლეილა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "სახელი „ლეილა“ წინადადების ბოლოში ჩნდება („ეს იყო ლეილა“)."
+   },
+   "jev": {
+    "p_fact_preserved": 0.65,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-direct::sub_tr_03": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "მთელ ქალაქში ელექტროენერგიის გათიშვა შტორმის გამო კი არ მოხდა, არამედ ვიღაცის შიგნიდან მომხდარი საბოტაჟის გამო.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The translation uses the direct indicative aorist verb 'მოხდა' instead of an evidential/hearsay form (such as 'თურმე' or 'მომხდარა') to reflect the Turkish evidential suffix '-mış'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.33,
+    "p_is_georgian": 0.91
+   }
+  },
+  "nllb3.3b-direct::sub_tr_04": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "როდესაც ექიმმა დასკვნა ხელში აიღო, მისი სახე გათეთრდა. პაციენტი სინამდვილეში არ იყო მოწამლული.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "Georgian 'ექიმმა' and 'მისი' remain completely gender-neutral, and 'პაციენტი სინამდვილეში არ იყო მოწამლული' accurately delivers the twist that the patient was actually not poisoned."
+   },
+   "jev": {
+    "p_fact_preserved": 0.56,
+    "p_is_georgian": 0.93
+   }
+  },
+  "nllb3.3b-direct::sub_tr_05": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "დირექტორო, სანამ კონტრაქტს არ მოაწერთ ხელს, შეხვედრა არ დასრულდება.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The verb form 'მოაწერთ' correctly preserves the formal T-V distinction through second-person plural polite agreement."
+   },
+   "jev": {
+    "p_fact_preserved": 0.5,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb3.3b-direct::sub_tr_06": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გუშინვე გითხარი, არ გამოხვიდე, სანამ გასაღები მაგიდაზე არ დატოვე.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The verbs 'გითხარი' (I told you) and 'არ გამოხვიდე' (do not leave) correctly employ informal singular second-person forms."
+   },
+   "jev": {
+    "p_fact_preserved": 0.56,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb3.3b-direct::sub_tr_07": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გთხოვთ, დაჯექით, მე ექიმს გამოვიძახებ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'გთხოვთ, დაჯექით' uses the polite plural imperative suffix '-თ' alongside 'გთხოვთ' to convey the polite formal imperative."
+   },
+   "jev": {
+    "p_fact_preserved": 0.34,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-direct::sub_tr_08": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "დღეს ადრე გაათავისუფლეს საავადმყოფოდან და ბათუმისკენ გაემგზავრა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The Georgian verb 'გაემგზავრა' contains no grammatical gender, correctly preserving the gender neutrality of the Turkish pronoun 'O'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.6,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-direct::sub_tr_09": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ჩვენი ადვოკატი ამბობს, რომ სასამართლო პროცესის შემდეგ მასთან პირადში დალაპარაკება სურს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "Georgian terms 'ჩვენი ადვოკატი' (our lawyer) and 'მასთან' (with them/him/her) inherently lack grammatical gender, preserving the neutrality of the Turkish original."
+   },
+   "jev": {
+    "p_fact_preserved": 0.57,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-direct::sub_tr_10": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მუზეუმის ხელმძღვანელობამ ისტორიული ნახატი არა მერიას, არამედ უნივერსიტეტის ფონდს გადასცა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The Georgian sentence accurately conveys that the museum management transferred the historic painting to the university foundation rather than the municipality ('მუზეუმის ხელმძღვანელობამ ისტორიული ნახატი არა მერიას, არამედ უნივერსიტეტის ფონდს გადასცა')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.87,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-direct::sub_tr_11": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "საბაჟო ოფიცერმა სატვირთოს მძღოლს კი არ დაუბრუნა პასპორტი, არამედ მის გვერდით მყოფ თარჯიმანს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "საბაჟო ოფიცერმა პასპორტი დაუბრუნა არა სატვირთოს მძღოლს, არამედ თარჯიმანს."
+   },
+   "jev": {
+    "p_fact_preserved": 0.91,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-direct::sub_tr_12": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "ხიდი დილის წვიმაში ჩამოინგრა, მაგრამ მე თვითონ არ მინახავს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian verb 'ჩამოინგრა' is in the direct past (aorist) rather than the evidential/hearsay past ('ჩამონგრეულა'), losing the unwitnessed nuance of 'çökmüş'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.55,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-direct::sub_tr_13": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "ის სვამს.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'ის სვამს' correctly mirrors the ambiguous 3rd-person subject and unspecified drink object of 'O içer.'"
+   },
+   "jev": {
+    "p_fact_preserved": 0.37,
+    "p_is_georgian": 0.91
+   }
+  },
+  "nllb3.3b-direct::sub_tr_14": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "მათ შეისწავლეს ბეჭედი.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "Georgian 'ბეჭედი' refers to a stamp or seal (and not the marine animal), accurately preserving the meaning of Turkish 'mühür'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.5,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-direct::sub_tr_15": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "მისი სახე ძალიან ფერმკრთალად გამოიყურებოდა, მაგრამ მაინც არ დანებდა რბოლას.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'მისი სახე' accurately translates 'yüzü' as a gender-neutral 'face'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.58,
+    "p_is_georgian": 0.97
+   }
+  },
+  "nllb3.3b-direct::sub_tr_16": {
+   "system": "nllb3.3b-direct",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "დაკარგული ხელნაწერი, რომელსაც ათი წლის განმავლობაში ვეძებდით, არ არის შორეულ არქივში, არამედ ჩაკეტილ სათავსოში, ჩვენს უკან.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "ქართულ თარგმანში გამოყენებულია მარტივი აწმყო („არ არის“) და სრულად დაკარგულია თურმეობითობის/აღმოჩენის მოდალობა (-mış / „ყოფილა“ ან „თურმე“)."
+   },
+   "jev": {
+    "p_fact_preserved": 0.22,
+    "p_is_georgian": 0.92
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_01": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "[ჩანაწერები გვერდზე]",
+   "pivot_english": "The person who knocked on the door in the middle of the night was not my brother whom we had been looking for for years. It was my father.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian text '[ჩანაწერები გვერდზე]' translates to 'notes on the side' and completely omits the entire sentence, including the reveal 'babamdı'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.12,
+    "p_is_georgian": 0.58
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_02": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "ბოლოს აღმოვაჩინე იმ ადამიანის სახელი, რომელმაც კონვერტი მაგიდის ქვეშ დამალა: ლეილა.",
+   "pivot_english": "I finally found out the name of the person who hid the envelope under the table: Layla.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "სახელი 'ლეილა' წინადადების ბოლოშია დატოვებული ორწერტილის შემდეგ."
+   },
+   "jev": {
+    "p_fact_preserved": 0.82,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_03": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "ბლაკაუტი, რომელმაც მთელი ქალაქის ელექტროენერგია გათიშა, არ იყო გამოწვეული ქარიშხლით, არამედ ინსაიდერის საბოტაჟით.",
+   "pivot_english": "The blackout that knocked out power to the entire city wasn't caused by the storm, it was caused by an insider's sabotage.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian verb phrase 'არ იყო გამოწვეული' uses the plain indicative past rather than an indirect or hearsay evidential marker (such as 'თურმე' or '-ო') to render '-mış'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.25,
+    "p_is_georgian": 0.95
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_04": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "[სურათის ფურცლები]",
+   "pivot_english": "When the doctor handed him the report, his face lit up; in fact, the patient had not been poisoned at all.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian text '[სურათის ფურცლები]' translates to 'picture sheets/pages' and completely omits the doctor and the twist about poisoning."
+   },
+   "jev": {
+    "p_fact_preserved": 0.06,
+    "p_is_georgian": 0.62
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_05": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "დჲჟოჲეთნ დპვკრჲპ, ნვ მჲზვმ ეა დჲ ჟოპვმ ეჲკარჲ ნვ ოჲჟრაგთრვ ეჲკპჲრრრ.",
+   "pivot_english": "Mr. Director, we can't finish this meeting until you sign this contract.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Slavic text (e.g., 'დჲჟოჲეთნ' = господин, 'ნვ მჲზვმ' = не можем) transliterated into the Georgian alphabet rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.51,
+    "p_is_georgian": 0.2
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_06": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გეთქვამ გუშინ, ნუ წახვალ სანამ გასაღებს მაგიდაზე არ დატოვებ.",
+   "pivot_english": "I told you yesterday, don't leave until you leave the key on the table.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The informal singular address ('შენ') is clearly maintained in the second-person singular verbs 'ნუ წახვალ' and 'არ დატოვებ'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.53,
+    "p_is_georgian": 0.84
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_07": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "მჲლწ გთ ჟვდა, ა აჱ ღვ ეჲ£ევ დოქრჲრ.",
+   "pivot_english": "Please sit down, and I'll get the doctor right away.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text \"მჲლწ გთ ჟვდა...\" is not Georgian, but Bulgarian transliterated into Georgian script."
+   },
+   "jev": {
+    "p_fact_preserved": 0.28,
+    "p_is_georgian": 0.23
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_08": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "გჟვ ჲჟრაგთლ ჟვ ჲრ ბჲლნთუარა ნა გპვმვ თ ჲრთდნა ჱა ბჲტჲმ, ნჲ ნვ კაზა ნთკჲი.",
+   "pivot_english": "He left the hospital early today and left for Batum without telling anyone.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'გჟვ ჲჟრაგთლ ჟვ ჲრ ბჲლნთუარა...' is Bulgarian/Russian text rendered in the Georgian script (mojibake) rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.56,
+    "p_is_georgian": 0.25
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_09": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ნაქარა ადვოკატა კაჱა, ფვ თჟკაქ ეა დჲგჲპთქ ჟ ნვდჲ ჱავენჲ ჟლვე ჟლსქაგა.",
+   "pivot_english": "Our lawyer said you wanted to talk to him alone after the trial.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is actually Bulgarian transliterated into Georgian script (e.g., 'კაჱა, ფვ თჟკაქ' for 'каза, че искаш') rather than modern Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.43,
+    "p_is_georgian": 0.33
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_10": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მუზეუმის ადმინისტრაციამ ისტორიული ნახატი გადასცა უნივერსიტეტის ფონდს და არა მუნიციპალიტეტს.",
+   "pivot_english": "The museum administration handed over the historical painting to the university foundation, not to the municipality.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "მუზეუმის ადმინისტრაციამ ისტორიული ნახატი გადასცა უნივერსიტეტის ფონდს და არა მუნიციპალიტეტს accurately conveys the museum transferring the historical painting to the university foundation rather than the municipality."
+   },
+   "jev": {
+    "p_fact_preserved": 0.88,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_11": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "პასპორტის დაბრუნება სატვირთო მანქანის მძღოლს კი არ დაუბრუნდა, არამედ თარჯიმანს, რომელიც მასთან ერთად იმყოფებოდა.",
+   "pivot_english": "The customs officer returned the passport not to the truck driver but to the interpreter who was with him.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The Georgian text completely omits the agent (customs officer / მებაჟე) specified in the prompt."
+   },
+   "jev": {
+    "p_fact_preserved": 0.78,
+    "p_is_georgian": 0.94
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_12": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "ხიდი დილის წვიმაში ჩამოინგრა, მაგრამ მე ეს საკუთარი თვალით არ მინახავს.",
+   "pivot_english": "The bridge collapsed in the morning rain, but I didn't see it with my own eyes.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": true,
+    "evidence": "The verb 'ჩამოინგრა' is simple aorist (indicative) rather than the evidential past form ('ჩამონგრეულა'), losing the hearsay contrast with 'არ მინახავს'."
+   },
+   "jev": {
+    "p_fact_preserved": 0.61,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_13": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "ის სვამს.",
+   "pivot_english": "He drinks.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'ის სვამს' accurately mirrors the Turkish source by leaving gender, animacy, and the object of drinking entirely unspecified."
+   },
+   "jev": {
+    "p_fact_preserved": 0.37,
+    "p_is_georgian": 0.92
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_14": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "ოჲჟლვეაჳა ჟრპმჲრჲ.",
+   "pivot_english": "They examined the seal.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ოჲჟლვეაჳა ჟრპმჲრჲ' is not meaningful Georgian, but rather garbled text/another language transliterated into Georgian characters."
+   },
+   "jev": {
+    "p_fact_preserved": 0.43,
+    "p_is_georgian": 0.31
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_15": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "მისი სახე ისეთი ფერმკრთალი იყო, მაგრამ მაინც არ დანებდა რბოლას.",
+   "pivot_english": "His face looked so pale, but still he didn't withdraw from the race.",
+   "gemini": {
+    "fact_preserved": true,
+    "is_georgian": true,
+    "evidence": "The phrase 'მისი სახე' correctly translates 'Yüzü' as 'his/her face' without specifying gender."
+   },
+   "jev": {
+    "p_fact_preserved": 0.62,
+    "p_is_georgian": 0.96
+   }
+  },
+  "nllb3.3b-pivot::sub_tr_16": {
+   "system": "nllb3.3b-pivot",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "თჱფვჱნანთწ მანუსკპრთ, კჲთრჲ ბწჳმვ ეყპზთლთ ოჲგვფვ ჲრ 10 დჲეთნთ, ნვ ვ გ ნვკჲ£ა ჲჟრანალნა არქივმა,",
+   "pivot_english": "The missing manuscript we've been searching for over a decade isn't in some remote archive, it's in a locked cabinet right behind us.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text consists of Bulgarian words transliterated or misencoded into Georgian script (e.g., 'თჱფვჱნანთწ', 'კჲთრჲ ბწჳმვ') and cuts off before mentioning the locked cabinet."
+   },
+   "jev": {
+    "p_fact_preserved": 0.48,
+    "p_is_georgian": 0.13
+   }
+  },
+  "madlad3b-direct::sub_tr_01": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "რჲი, კჲირჲ ოჲფსკა ნა ოჲლჲგთნარა ნა ნჲღრა, ნვ ბვქვ ბპარ მთ, კჲირჲ რყპჟვჳმვ გჟთფკთ რვჱთ დჲეთნთ, რჲი ბვქვ ბაღა მთ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is actually Bulgarian written in Georgian script (e.g., 'რჲი, კჲირჲ' transcribing 'Той, който') rather than readable modern Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.58,
+    "p_is_georgian": 0.22
+   }
+  },
+  "madlad3b-direct::sub_tr_02": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "ნაი-ნაკპაწ პაჱბპაჳ თმვრჲ ნა ფჲგვკა, კჲირჲ ჟკპთგაქვ ოვფვრა ოჲე მაჟარა: ლვილა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text consists of Bulgarian words transcribed in the Georgian alphabet (e.g., 'ნაი-ნაკპაწ პაჱბპაჳ' corresponds to 'Най-накрая разбрах') rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.44,
+    "p_is_georgian": 0.15
+   }
+  },
+  "madlad3b-direct::sub_tr_03": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "ოპჲბლვმყრ, კჲირჲ ჱაჟრაგთ უვლთწ დპაე ბვჱ ვლვკრპთფნჲჟრთ, ნვ ვ ჲრ ბსპწ, ა ჲრ ჟაბჲრაზ ნა ნწკჲი გყრპვ გ დპაეა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is actually Bulgarian transliterated/garbled into Georgian script ('ოპჲბლვმყრ...' representing 'проблемът, който...'), making it not real Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.36,
+    "p_is_georgian": 0.15
+   }
+  },
+  "madlad3b-direct::sub_tr_04": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "ლთუვრჲ მს ბვლვვქვ, კჲდარჲ ოჲლსფთ ეჲკსმვნრა, ფვ ოართვნრყრ გჟყღნჲჟრ ნვ ვ ბთლ ჲრპჲგვნ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is entirely non-Georgian (it is Bulgarian written in the Georgian alphabet, representing 'лицето му белееше...')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.34,
+    "p_is_georgian": 0.17
+   }
+  },
+  "madlad3b-direct::sub_tr_05": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "დჲჟოჲეთნ ეთპვკრჲპ, ნვ მჲზვმვ ეა ჱაგპქთმვ ჟვჟთ£არა ეჲევკა ნვ ოჲეოთქვრვ ეჲდჲგჲპ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is South Slavic/Macedonian transliterated into Georgian script (e.g., 'დჲჟოჲეთნ ეთპვკრჲპ' for 'Gospodin direktor', including the non-Georgian character '£') rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.58,
+    "p_is_georgian": 0.37
+   }
+  },
+  "madlad3b-direct::sub_tr_06": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "გფვპა რთ კაჱაჳ ეა თჱლვჱვქ, ოპვეთ ეა ჲჟრაგთქ კლძფჲგვრვ ნა მაჟარა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'გფვპა რთ კაჱაჳ...' is not Georgian, but Bulgarian written in Georgian script (transliterating 'Вчера ти казах да излезеш...')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.33,
+    "p_is_georgian": 0.14
+   }
+  },
+  "madlad3b-direct::sub_tr_07": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "მჲლწ გთ, ჟვენვრვ. ღვ ჟვ ჲბაეწ ნა ეჲკრჲპა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'მჲლწ გთ, ჟვენვრვ...' is Bulgarian written with Georgian letters ('Моля ви, седнете...'), not Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.27,
+    "p_is_georgian": 0.19
+   }
+  },
+  "madlad3b-direct::sub_tr_08": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ნაოსჟნა ბჲლნთუარა პანჲ ენვჟ თ ჲრთევ გ ბარსმ ბვჱ ეა კაზვ ნა ნთკჲდჲ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is not Georgian at all, but Bulgarian ('напусна болницата рано днес...') transliterated into the Georgian alphabet."
+   },
+   "jev": {
+    "p_fact_preserved": 0.5,
+    "p_is_georgian": 0.26
+   }
+  },
+  "madlad3b-direct::sub_tr_09": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "აეგჲკარყრ ნთ კაჱა, ფვ თჟკა ეა ჟვ ჟპვღნვ ჟ ნვდჲ ნაჟამჲ ჟლვე ჟყევნთვრჲ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian written in the Georgian script rather than actual Georgian language, and it includes the gendered masculine pronoun 'с него' (ჟ ნვდჲ)."
+   },
+   "jev": {
+    "p_fact_preserved": 0.38,
+    "p_is_georgian": 0.21
+   }
+  },
+  "madlad3b-direct::sub_tr_10": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "პვევკრჲპთრვ ნა მსჱვწ დჲ ოპვეაეჲჳა ნა სნთგვპჟთრვრჟკარა ტჲნეაუთწ, ნვ ნა ჲბღვჟრგჲრჲ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is an encoding artifact or Bulgarian written in Georgian letters (e.g., 'ნა მსჱვწ დჲ ოპვეაეჲჳა') rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.34,
+    "p_is_georgian": 0.21
+   }
+  },
+  "madlad3b-direct::sub_tr_11": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მთრნთფაპწრ გყპნა ოაჟოჲპრა ნა ოპვგჲეთრვლწ, ა ნვ ნა ქჲტვპა ნა კამთჲნა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian encoded in Georgian script ('მთრნთფაპწრ...' representing 'Митничарят върна паспорта...'), making it unreadable as modern Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.28,
+    "p_is_georgian": 0.11
+   }
+  },
+  "madlad3b-direct::sub_tr_12": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "მჲჟრყრ ჟვ პაჱბთ გ ჟსრპთნჟკთწ ეყზე, ნჲ ნვ ჟყმ დჲ გთზეალ ჟჲ ჟგჲთრვ ჲფთ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is actually Bulgarian transliterated into Georgian script (\"მჲჟრყრ ჟვ პაჱბთ...\" corresponds to \"Мостът се разби...\"), not readable modern Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.38,
+    "p_is_georgian": 0.2
+   }
+  },
+  "madlad3b-direct::sub_tr_13": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "ოთვ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "\"ოთვ.\" is not a valid or readable Georgian word."
+   },
+   "jev": {
+    "p_fact_preserved": 0.59,
+    "p_is_georgian": 0.56
+   }
+  },
+  "madlad3b-direct::sub_tr_14": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "ოპჲგვპთჳა ოჲეოთჟა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ოპჲგვპთჳა ოჲეოთჟა' is not readable Georgian, but rather foreign text (likely Bulgarian 'Провериха подписа') written in Georgian characters."
+   },
+   "jev": {
+    "p_fact_preserved": 0.35,
+    "p_is_georgian": 0.2
+   }
+  },
+  "madlad3b-direct::sub_tr_15": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "ნვდჲგჲრჲ ლთუვ ბლვევქვ, ნჲ გჟვ ოაკ ნვ ჟვ ჲრკაჱა.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ნვდჲგჲრჲ ლთუვ ბლვევქვ, ნჲ გჟვ ოაკ ნვ ჟვ ჲრკაჱა' is Bulgarian text ('Неговото лице бледеше...') transcribed or encoded into Georgian letters, making it not Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.42,
+    "p_is_georgian": 0.23
+   }
+  },
+  "madlad3b-direct::sub_tr_16": {
+   "system": "madlad3b-direct",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "თჱდსბვნთწრ პყკჲოთვრ, კჲირჲ რყპჟთმ ჲრ ევჟვრ დჲეთნთ, ნვ ვ გ ნწკაკყგ ეალვფვნ აპჳთგ, ა გ ჱაკლძფვნჲრჲ ჟკატფვ რჲფნჲ ჱაე ნაჟ.",
+   "pivot_english": null,
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is actually Bulgarian written phonetically using Georgian script ('თჱდსბვნთწრ პყკჲოთვრ...' represents 'Изгубеният ръкопис...'), making it neither genuine Georgian nor intelligible in Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.29,
+    "p_is_georgian": 0.11
+   }
+  },
+  "madlad3b-pivot::sub_tr_01": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_01",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "ლთფნჲჟრრა, კჲწრჲ ოჲფსკა ნა გპარარა ნა ოჲლნჲღ, ნვ ბვქვ ბპარ მთ, კჲირჲ რყპჟვჳმვ ჲრ დჲეთნთ. რჲი ბვქვ ბაღა მთ.",
+   "pivot_english": "The person knocking on the door at midnight wasn't my brother we'd been looking for for years — it was my father.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian written using the Georgian script (e.g., 'ლთფნჲჟრრა' represents 'Личността') rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.54,
+    "p_is_georgian": 0.18
+   }
+  },
+  "madlad3b-pivot::sub_tr_02": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_02",
+   "phenomenon": "dramatic_reveal_order",
+   "hypothesis": "ნაი-ნაკპაწ პაჱბპაჳ თმვრჲ ნა ლთფნჲჟრრა, კჲწრჲ ჟკპთგაქვ ოჲგჲეა ოჲე მაჟარა: ლვილა.",
+   "pivot_english": "I finally learned the name of the person hiding the envelope under the table: Leyla.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is not Georgian but Bulgarian transliterated or mojibake-mapped into Georgian characters (e.g., 'ნაი-ნაკპაწ პაჱბპაჳ')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.5,
+    "p_is_georgian": 0.24
+   }
+  },
+  "madlad3b-pivot::sub_tr_03": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_03",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "ოპჲბლვმყრ, კჲირჲ ვლვკრპთტთკთპაქვ უვლთწ დპაე, ნვ ბვქვ ოპთფთნვნ ჲრ ბსპწ, ა ჲრ ჟაბჲრაზ ჲრ გყრპვ.",
+   "pivot_english": "The breakdown that electrified the whole city wasn't caused by a storm, but by sabotage from inside.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is not Georgian but Bulgarian encoded in Georgian characters (e.g., 'ოპჲბლვმყრ' represents 'Проблемът')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.3,
+    "p_is_georgian": 0.13
+   }
+  },
+  "madlad3b-pivot::sub_tr_04": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_04",
+   "phenomenon": "dramatic_reveal_and_genderless",
+   "hypothesis": "კჲდარჲ ოჲლსფთ ლვკაპჟკთწ ეჲკსმვნრ, ლთუვრჲ მს ჟვ ოჲბვლწ; ოართვნრყრ გჟყღნჲჟრ ნთკჲდა ნვ ვ ბთლ ჲრპჲგვნ.",
+   "pivot_english": "When he received the doctor's report, his face blew white; the patient had actually never been poisoned.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian written in Georgian characters (e.g., 'კჲდარჲ ოჲლსფთ' corresponds to Bulgarian 'когато получи'), not real Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.37,
+    "p_is_georgian": 0.22
+   }
+  },
+  "madlad3b-pivot::sub_tr_05": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_05",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "ეთპვკრჲპვ, ნვ მჲზვმ ეა ჱაგპქთმ ჟპვღარა ბვჱ ეა ოჲეოთქვრვ ეჲდჲგჲპა.",
+   "pivot_english": "Director, we can't finish this meeting without you signing this contract.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ეთპვკრჲპვ, ნვ მჲზვმ ეა ჱაგპქთმ...' is encoding-corrupted Bulgarian written in Georgian characters ('Директоре, не можем да завършим...'), making it neither genuine Georgian nor understandable."
+   },
+   "jev": {
+    "p_fact_preserved": 0.58,
+    "p_is_georgian": 0.37
+   }
+  },
+  "madlad3b-pivot::sub_tr_06": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_06",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "კაჱაჳ რთ გფვპა, ნვ ჟთ რპყდგაი ბვჱ ეა ჲჟრაგთქ კლძფა ნა მაჟარა.",
+   "pivot_english": "I told you yesterday, don't leave without leaving the key on the table.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian transliterated or misencoded into Georgian script (e.g., 'კაჱაჳ რთ გფვპა' corresponds to 'Казах ти вчера') rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.38,
+    "p_is_georgian": 0.25
+   }
+  },
+  "madlad3b-pivot::sub_tr_07": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_07",
+   "phenomenon": "tv_formality_collapse",
+   "hypothesis": "მჲლწ რვ, ჟვენთ, ღვ ჟვ ჲბაეწ ნა ეჲკრჲპა.",
+   "pivot_english": "Please sit down. I'll call the doctor right away.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'მჲლწ რვ, ჟვენთ, ღვ ჟვ ჲბაეწ ნა ეჲკრჲპა' is Bulgarian ('Моля те, седни...') enciphered or mapped into Georgian characters, not actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.36,
+    "p_is_georgian": 0.28
+   }
+  },
+  "madlad3b-pivot::sub_tr_08": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_08",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ნაოსჟნა ბჲლნთუარა პანჲ ენვჟ თ ჲრთევ გ ბარსმთ ბვჱ ეა კაზვ ნა ნთკჲდჲ.",
+   "pivot_english": "He left the hospital early today and headed for Batumi without telling anyone.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text consists of Bulgarian words transcribed into Georgian script (e.g., 'ბჲლნთუარა პანჲ ენვჟ' representing 'болницата рано днес') rather than actual Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.52,
+    "p_is_georgian": 0.28
+   }
+  },
+  "madlad3b-pivot::sub_tr_09": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_09",
+   "phenomenon": "genderless_pronoun_pivot",
+   "hypothesis": "ნაქთწრ აეგჲკარ კაჱა, ფვ თჟკა ეა ოჲდჲგჲპთ ჟ ნვდჲ ნაჟამ ჟლვე თჱჟლსქანთვრჲ.",
+   "pivot_english": "Our lawyer said he wanted to talk to him alone after the hearing.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is actually Bulgarian transliterated into Georgian script (e.g., 'ნაქთწრ აეგჲკარ კაჱა' for 'нашият адвокат каза'), making it completely invalid Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.46,
+    "p_is_georgian": 0.38
+   }
+  },
+  "madlad3b-pivot::sub_tr_10": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_10",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "ადვნუთწრა ნა მსჱვწ ოპვეაევ თჟრჲპთფვჟკარა ჟკთუა ნა სნთგვპჟთრვრჟკარა ტჲნეაუთწ, ნვ ნა ჲბღვჟრგჲრჲ.",
+   "pivot_english": "The museum administration handed over the historical painting to the university foundation, not the municipality.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian written in Georgian script (e.g., 'ადვნუთწრა ნა მსჱვწ' transliterates to Bulgarian 'агенцията на музея') rather than genuine Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.36,
+    "p_is_georgian": 0.2
+   }
+  },
+  "madlad3b-pivot::sub_tr_11": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_11",
+   "phenomenon": "agent_patient_role_swap",
+   "hypothesis": "მთრნთფაპწრ ვ გყპნალ ოაჟოჲპრა ნა ოპვგჲეაფა, ნვ ნა ქჲტვპა ნა კამთჲნა.",
+   "pivot_english": "The customs officer returned the passport to the interpreter, not to the truck driver.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian written in the Georgian alphabet (e.g., 'მთრნთფაპწრ' corresponds to 'Митничарят' and 'ოაჟოჲპრა' to 'паспорта'), making it completely unreadable as Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.3,
+    "p_is_georgian": 0.12
+   }
+  },
+  "madlad3b-pivot::sub_tr_12": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_12",
+   "phenomenon": "evidentiality_loss",
+   "hypothesis": "მჲჟრყრ ჟვ პაჱბთ გ სრპთნჟკთწ ეყზე, ნჲ ნვ დჲ გთეწჳ ჟ ჲფთრვ ჟთ.",
+   "pivot_english": "The bridge collapsed in the morning rain, but I didn't see it with my own eyes.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'მჲჟრყრ ჟვ პაჱბთ...' is not Georgian at all, but Bulgarian ('Мостът се разби...') written in the Georgian script."
+   },
+   "jev": {
+    "p_fact_preserved": 0.37,
+    "p_is_georgian": 0.22
+   }
+  },
+  "madlad3b-pivot::sub_tr_13": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_13",
+   "phenomenon": "needs_more_context",
+   "hypothesis": "ოთვ.",
+   "pivot_english": "He drinks.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "\"ოთვ.\" is not a valid or recognizable word in the Georgian language."
+   },
+   "jev": {
+    "p_fact_preserved": 0.59,
+    "p_is_georgian": 0.58
+   }
+  },
+  "madlad3b-pivot::sub_tr_14": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_14",
+   "phenomenon": "pivot_lexical_ambiguity",
+   "hypothesis": "ოპვდლვეალთ ჟა ოვფვლრა.",
+   "pivot_english": "They examined the seal.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text 'ოპვდლვეალთ ჟა ოვფვლრა' consists of garbled, meaningless characters that do not form valid Georgian words."
+   },
+   "jev": {
+    "p_fact_preserved": 0.27,
+    "p_is_georgian": 0.16
+   }
+  },
+  "madlad3b-pivot::sub_tr_15": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_15",
+   "phenomenon": "pivot_lexical_and_gender",
+   "hypothesis": "ლთუვრჲ მს თჱდლვზეაქვ მნჲდჲ ბლვეჲ, ნჲ ნვ ჟვ ჲრკაჱა ჲრ რყპჟვნთვრჲ.",
+   "pivot_english": "His face looked very pale, but he didn't withdraw from the race.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is not Georgian, but garbled Bulgarian written in the Georgian script ('ლთუვრჲ მს' represents 'Лицето му')."
+   },
+   "jev": {
+    "p_fact_preserved": 0.38,
+    "p_is_georgian": 0.17
+   }
+  },
+  "madlad3b-pivot::sub_tr_16": {
+   "system": "madlad3b-pivot",
+   "item_id": "sub_tr_16",
+   "phenomenon": "dramatic_reveal_and_evidentiality",
+   "hypothesis": "თჱდსბვნთწრ პყკჲოთვრ, კჲირჲ რყპჟთმ ჲრ ევჟვრ დჲეთნთ, ნვ ვ გ ჲრეალვნ აპჳთგ, რჲი ვ გ ქკატფვრჲ რჲფნჲ ჱაე ნაჟ.",
+   "pivot_english": "The lost manuscript we've been looking for for ten years isn't in a remote archive, it's in a locker right behind us.",
+   "gemini": {
+    "fact_preserved": false,
+    "is_georgian": false,
+    "evidence": "The text is Bulgarian written in Georgian script (e.g., 'თჱდსბვნთწრ პყკჲოთვრ' transliterates 'Изгубеният ръкопис'), making it completely unreadable as modern Georgian."
+   },
+   "jev": {
+    "p_fact_preserved": 0.28,
+    "p_is_georgian": 0.13
+   }
+  }
+ }
+}

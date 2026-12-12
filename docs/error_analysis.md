@@ -32,17 +32,40 @@ Counts (outputs containing ჱ–ჶ):
 
 Turkish and Georgian share features English lacks: formal vs. informal *you* (siz/sen ↔ თქვენ/შენ), reported evidentiality (-mış ↔ the Georgian evidential perfect), and gender-neutral third person (o ↔ ის). The pivot route has to squeeze each sentence through English. The English column shows the loss in a language everyone in the room can read.
 
-| Scene | Turkish source | English intermediate | What English lost |
+| Scene | Turkish source | English intermediate | What English lost | Fact kept? direct / pivot (Gemini; Jev p) |
+|---|---|---|---|---|
+| sub_tr_03 | Bütün şehri elektriğe boğan arıza fırtınadan değil, içeriden birinin sabotajından çıkmış. | The entire city was electrified not by a power outage, but by someone inside sabotaging it. | -mış (hearsay) → plain English past; also 'electrified' for 'blacked out'. | no (0.07) / no (0.27) |
+| sub_tr_05 | Sayın müdürüm, siz bu sözleşmeyi imzalamadan toplantıyı bitiremeyiz. | Principal, we can't close the meeting without you signing this contract. | siz (formal) → 'you'; Georgian must re-guess თქვენ vs შენ. | yes (0.76) / no (0.45) |
+| sub_tr_07 | Lütfen siz oturun, ben doktoru hemen çağırıp geleyim. | Please sit down, I'll call the doctor right away. | siz oturun (polite imperative) → 'sit down'. | yes (0.35) / no (0.25) |
+| sub_tr_08 | O bugün hastaneden erken çıktı ve kimseye haber vermeden Batum'a doğru yola koyuldu. | He got out of the hospital early today and headed for Batum without telling anyone. | o (genderless) → 'He'. | yes (0.80) / no (0.55) |
+| sub_tr_09 | Avukatımız duruşmadan sonra onunla yalnız görüşmek istediğini söyledi. | Our lawyer said he wanted to see her alone after the trial. | genderless lawyer and object → 'he … her'. | yes (0.53) / no (0.39) |
+| sub_tr_12 | Köprü sabahki yağmurda çökmüş, ama ben kendi gözümle görmedim. | The bridge collapsed in the rain this morning, but I didn't see it with my own eyes. | çökmüş (reported, unwitnessed) → 'collapsed'; the contrast with 'I didn't see it' weakens. | no (0.62) / no (0.63) |
+| sub_tr_14 | Mührü incelediler. | They examined the seal. | mühür (official stamp) → 'seal' (stamp or animal?). | no (0.15) / no (0.34) |
+| sub_tr_15 | Yüzü çok solgun görünüyordu ama yine de yarıştan çekilmedi. | His face looked very pale, but he still didn't withdraw from the race. | genderless → 'His … he'. | yes (0.52) / yes (0.45) |
+| sub_tr_16 | On yıl boyunca aradığımız kayıp el yazması uzak bir arşivde değil, tam arkamızdaki kilitli dolaptaymış. | The missing manuscript we've been looking for for ten years wasn't in a remote archive, it was in a locked closet right behind us. | -mış (discovery) → 'was'. | yes (0.26) / no (0.25) |
+
+Facts kept per system (16 scenes; Gemini yes count, Jev p > 0.5 count, real Georgian per Gemini):
+
+| System | Gemini: fact kept | Jev: fact kept | Gemini: real Georgian |
 |---|---|---|---|
-| sub_tr_03 | Bütün şehri elektriğe boğan arıza fırtınadan değil, içeriden birinin sabotajından çıkmış. | The entire city was electrified not by a power outage, but by someone inside sabotaging it. | -mış (hearsay) → plain English past; also 'electrified' for 'blacked out'. |
-| sub_tr_05 | Sayın müdürüm, siz bu sözleşmeyi imzalamadan toplantıyı bitiremeyiz. | Principal, we can't close the meeting without you signing this contract. | siz (formal) → 'you'; Georgian must re-guess თქვენ vs შენ. |
-| sub_tr_07 | Lütfen siz oturun, ben doktoru hemen çağırıp geleyim. | Please sit down, I'll call the doctor right away. | siz oturun (polite imperative) → 'sit down'. |
-| sub_tr_08 | O bugün hastaneden erken çıktı ve kimseye haber vermeden Batum'a doğru yola koyuldu. | He got out of the hospital early today and headed for Batum without telling anyone. | o (genderless) → 'He'. |
-| sub_tr_09 | Avukatımız duruşmadan sonra onunla yalnız görüşmek istediğini söyledi. | Our lawyer said he wanted to see her alone after the trial. | genderless lawyer and object → 'he … her'. |
-| sub_tr_12 | Köprü sabahki yağmurda çökmüş, ama ben kendi gözümle görmedim. | The bridge collapsed in the rain this morning, but I didn't see it with my own eyes. | çökmüş (reported, unwitnessed) → 'collapsed'; the contrast with 'I didn't see it' weakens. |
-| sub_tr_14 | Mührü incelediler. | They examined the seal. | mühür (official stamp) → 'seal' (stamp or animal?). |
-| sub_tr_15 | Yüzü çok solgun görünüyordu ama yine de yarıştan çekilmedi. | His face looked very pale, but he still didn't withdraw from the race. | genderless → 'His … he'. |
-| sub_tr_16 | On yıl boyunca aradığımız kayıp el yazması uzak bir arşivde değil, tam arkamızdaki kilitli dolaptaymış. | The missing manuscript we've been looking for for ten years wasn't in a remote archive, it was in a locked closet right behind us. | -mış (discovery) → 'was'. |
+| nllb600m-direct | 12/16 | 11/16 | 16/16 |
+| nllb600m-pivot | 5/16 | 7/16 | 8/16 |
+| nllb600m-farabi-lora | 11/16 | 10/16 | 16/16 |
+| nllb3.3b-direct | 13/16 | 10/16 | 16/16 |
+| nllb3.3b-pivot | 5/16 | 8/16 | 10/16 |
+| madlad3b-direct | 0/16 | 3/16 | 0/16 |
+| madlad3b-pivot | 0/16 | 4/16 | 0/16 |
+
+Paired direct vs. pivot on the same 16 scenes (Gemini fact check; exact McNemar test on discordant scenes):
+
+| Model | Direct kept, pivot lost | Pivot kept, direct lost | Exact McNemar p |
+|---|---|---|---|
+| nllb600m | 7 | 0 | 0.016 |
+| nllb3.3b | 8 | 0 | 0.008 |
+
+Evidentiality (scenes 03, 12, 16) is lost on both routes: no NLLB system used the Georgian evidential perfect (e.g. ჩამონგრეულა for çökmüş); all produced the plain aorist ჩამოინგრა. The only kept case is NLLB-600M direct on scene 16, lexically, with აღმოჩნდა ('turned out'). The pivot cannot keep it at all; the direct route could but mostly does not.
+
+Checker agreement (Gemini vs. Jev, n = 112): fact κ = 0.441, real-Georgian κ = 0.944.
 
 ## C. MADLAD-3B Georgian → Turkish: fluent Turkish about something else
 
