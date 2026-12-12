@@ -1,0 +1,248 @@
+{
+ "model": "gemini-3.5-flash",
+ "date": "2026-12-12",
+ "temperature": 0.0,
+ "prompt": "Back-translate the Georgian text below into Turkish as LITERALLY as possible, for a translation-quality reviewer who cannot read Georgian.\nRules:\n- Do NOT fix, improve or smooth anything. Keep wrong words, wrong names, wrong numbers, odd word order and missing parts exactly as they are.\n- If a word is not Georgian, is garbled, or you cannot understand it, copy it unchanged inside [brackets].\n- If the text is not written in Georgian at all, say so in brackets.\nReturn STRICT JSON only: {{\"back_translation\": \"<Turkish>\"}}\n\nGeorgian text:\n{text}",
+ "items": {
+  "flores_test_0008": {
+   "A": "2017 yılının sonunda, Siminoff göründü alışveriş temalı televizyon kanalında QVC.",
+   "B": "2017 yılının sonunda, Siminoff çıktı alışveriş televizyon kanalı QVC'de.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0010": {
+   "A": "Bir deneme aşısının Ebola ölüm oranının azaldığını keşfetmesine rağmen, henüz enfeksiyonun tedavisi için yarayacak kanıtlanmış bir ilaç mevcut değildir.",
+   "B": "Şuna rağmen ki, deneysel aşılardan biri gösterdi ki Ebola'nın ölümlülüğünü azaltıyor, hiçbir mevcut preparat kanıtlanmış değildir ki enfeksiyonu tedavi ediyor.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0020": {
+   "A": "Film, içinde Rian Gosling ve Ema Stone'un rol aldığı, aday gösterildi tüm temel kategoride.",
+   "B": "Film, içinde Rian Gosling ve Ema Stone yer alıyorlar, tüm ana kategoride aday gösterilmişti.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0022": {
+   "A": "Diğer adaylıklara en iyi film, yönetmen, kostüm tasarımı, film kurgusu, orijinal müzik, yapım tasarımı, ses kurgusu, ses birleşimi ve orijinal senaryo dahildir.",
+   "B": "Diğer adaylıklara dahildir en iyi film, yönetmen, kostüm tasarımı, film düzenlemesi, orijinal müzik, üretim tasarımı, ses düzenlemesi, ses birleşimi ve orijinal senaryo.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0026": {
+   "A": "Türkiye bildirdi ki, tutuklu ISIS'in savaşçılarının korumasına da gözetim yapmaktadır, fakat Avrupalı ülkeler onların geri gönderilmesine ret bildirdiler.",
+   "B": "O bildirdi ki, Türkiye gözaltına alınan [ISIS]'in savaşçılarının muhafazasını da aşacak, ancak Avrupalı ülkeler onların geri dönme ret bildirdiler.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0030": {
+   "A": "Dinozorların ayakkabılarında, kuşun ayakkabısı adlandırılan iyi gelişmiş fındık mevcut değildi, fakat diğer ayakkabısal özellikleri de mevcuttu, otlar ve otlar gibi olan. Bu yüzden, araştırmacılar sonucuna vardılar ki kuşun ayakkabısı, muhtemelen bu özelliklerin ardından ortaya çıkan evrimsel bir gelişmeydi.",
+   "B": "Ondan dolayı ki dinozorun renklerinin, kuşun renklerinin köşeleri adı verilen iyi gelişmiş bir köşesi yoktu, aksine dişler ve saplar gibi diğer renklerin özelliklerine sahiptiler, araştırmacılar kuşun renklerinin köşelerinin muhtemelen bu özelliklerden sonra ortaya çıkan evrimsel bir gelişme olduğu sonucuna vardılar.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0031": {
+   "A": "Rengin yapısı işaret ediyor ki, rengin kullanımı uçuş amacıyla değildi, aksine sıcaklığın düzenlenmesi ve görüntünün amacıyla.",
+   "B": "Renklerin yapısı işaret ediyor ki, onlar kullanılmıyordu uçuş amacıyla, aksine sıcaklığın düzenlenmesinin ve görüntünün amacıyla.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0032": {
+   "A": "Buna rağmen ki, bu genç dinozorun kuyruğudur, araştırmacılar bildirdiler ki, o yetişkin keçiye doğru işaret ediyor ve değil, örneğin, çıkmazın keçisine doğru.",
+   "B": "Buna rağmen ki bu genç dinozorun kuyruğuydu, araştırmacılar bildirdiler ki bu işaret ediyordu yetişkin renklerine ve değil, örneğin, tavuğun rengine.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0036": {
+   "A": "Onlar keşfettiler ki, güneş aynı şekilde hareket ediyor, diğer yıldızlar gibi: onlar keşfettiler ki, bütün yıldız sistemde hiçbir şeyden almıyor gücü, şunun dışında ki, o etki edecek onun parlaklığından ve yörüngelerinden.",
+   "B": "Onlar keşfettiler ki, Güneş, tıpkı diğer yıldızlar gibi, temel prensipler üzerinde hareket ediyor: ki sistemin tüm yıldızı sadece onların faaliyetine, parlaklığına ve yörüngelerine hizmet ediyor.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0043": {
+   "A": "802.11n hızları onların seleflerinden önemli ölçüde daha hızlıdır, maksimum teorik çalışma hacminin çıkışı 600Mbit/s.",
+   "B": "802.11n'in hızı, azami teorik çalışma hacmi 600 Mbit/s olan selefinden önemli ölçüde daha hızlıdır.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0044": {
+   "A": "Duval, ki onun iki yetişkin çocuğu var evlenmiş, küçük izlenim bıraktı Miller üzerinde, ki onunla bu olay bağlantılıdır.",
+   "B": "Duval, ki onun iki yetişkin çocuğu vardı evli, bırakmadı büyük izlenim Miller üzerinde, ki ona bu hikaye bağlanıyor.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0045": {
+   "A": "Onun yorumunu sorduklarında, Miller dedi: \"Mike mahkeme süreci sırasında çok konuşuyor... Hazırlıyordum, bu yüzden tam olarak söylediği şeyi dinleyemedim.\"",
+   "B": "Miller'a yorum sorulduğunda, o söyledi ki, \"Mike mahkeme süreci sırasında çok konuşuyor... Ben hazırlanmış idim, bu yüzden duyamadım onun söylediği şeyi\".",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0054": {
+   "A": "78 öneriden birincisi, mevcut yılın sonuna kadar yeni diplomatik girişimin kabul edilmesidir, ki Irak'ın sınırları düşmanın müdahalesinden korunmuş olsun ve onun komşularıyla diplomatik ilişkileri yeniden tesis edilsin.",
+   "B": "78 öneriden birincisi, Irak'ın sınırlarını düşmanın müdahalesinden koruyacak ve mevcut yılın sonuna kadar onun komşularıyla diplomatik ilişkileri yeniden kuracak olan yeni bir diplomatik girişimin kabul edilmesidir.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0055": {
+   "A": "Mevcut senatör ve ayrıca Arjantin'in ilk lady'si, Cristina Fernández de Kirchner, başkanlığın adayı olarak sunulmasını dün akşam duyurdu La Plata şehrinde, ki o Buenos Aires'e 50 kilometrededir.",
+   "B": "Kristina Fernández de Kirchner, şimdiki senatör ve ayrıca Arjantin'in ilk ledisi, başkanlık adaylığını dün gece duyurdu La Plata şehrinde, ki o Buenos Aires'ten 50 kilometrededir.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0062": {
+   "A": "İtalya'nın ve geri kalan dünyanın birçok başka şehrinde, özellikle Polonya'da, büyük ekranlar monte edilmişti, ki onun gibi, ki onu sayısız insan izliyordu.",
+   "B": "İtalya'nın birçok diğer şehrinde ve geri kalan dünyada, özellikle Polonya'da, oluşturulmuştur devasa ekranlar, ki bunlar benziyor Roma'nın ekranlarına, ki bunu sayısız insan izliyor.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0066": {
+   "A": "Orta sıranın batsman'leri, Sachin Tendulkar ve Rahul Dravid iyi sergilediler ve birlikte yüz attı.",
+   "B": "Sachin Tendulkar ve Rahul Dravid yüksek sonuç gösterdiler.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0067": {
+   "A": "Ama kaptan Fort'un yenilgisinden sonra, Hindistan yedi yenilgi gerçekleştirdi ve sadece 36 puanla bitirdi.",
+   "B": "Ama kaptanın kalesinin kaybedilmesinden sonra Hindistan sadece 36 puan topladı ve 7 kale kaybetti.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0073": {
+   "A": "Federal hükümet Tazmanya'nın Devonport'unda Mersey Hastanesi fonunu boyamak için yola çıktıktan sonra, eyalet hükümeti ve federal parlamentonun bazı üyeleri eleştiriyor ki bu, Kasım için yapılan federal seçimlerin başlangıcı için şaşırtıcı bir gösterimdir.",
+   "B": "Federal hükümet Tasmanya'da, Devonport'ta Mersey Hastanesi fonunu aldıktan sonra, eyalet hükümeti ve federal parlamentonun bazı üyeleri bunu, Kasım'da düzenlenecek olan federal seçimlerin başlangıcı için hissedilir bir gösteri olarak eleştiriyorlar.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0078": {
+   "A": "ABD'nin başkanı George Bush açıklamayı olumlu olarak aldı.",
+   "B": "ABD'nin başkanı George Bush memnuniyetle karşıladı açıklamayı.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0101": {
+   "A": "Ancak, XDR-TB- nin oranı tüm grupta halen düşüktür. Güney Afrika'da toplam 330 000'den 6 000'e kadar insan enfektedir.",
+   "B": "Ancak, XDR-TB'nin oranı tüm grupta hâlâ düşüktür. Toplam 330 000'den 6 000'e kadarı enfektedir Güney Afrika'da belirli bir dönem boyunca.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0106": {
+   "A": "Çizimlerin analizinin sonuçları kamuya açık web sitesinde yayınlanacaktır.",
+   "B": "Resmin analizinin sonuçları kamusal web sayfasında yayınlanacak.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0116": {
+   "A": "Bu yıl en çok zarar görmüş bölgelerde aşının dağıtımının planları, fon yetersizliği ve diğer hastalıklarla kıyasla düşük önceliği yüzünden ertelendi.",
+   "B": "Cari yılda aşıların tarihsel olarak en çok etkilenmiş bölgelerde dağıtılmasının planları, finansmanın olmaması ve diğer hastalıkların dikkate alınmasıyla düşük öncelik nedeniyle ertelendi.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0120": {
+   "A": "1000'inci pul idi devasa \"İsveç'in krallarının büyük eserleri\", ki o 2000 yılında Guinness rekorlarının kitabına girdi David Kloker Ehrenstrahl tarafından.",
+   "B": "1000'inci puan, 2000 yılında Davit Kloker Erenstrahl'ın Guinness Rekorlar Kitabı'nda adlandırdığı devasa \"İsveç krallarının büyük işleri\" idi.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0155": {
+   "A": "Onların disiplinli savunması, topun yönetimi becerileri ve harika takım çalışması onlar ortaya koydular ve açıkça bu idi zor takım.",
+   "B": "Onların disiplinli savunması, topun kontrol yetenekleri ve harika takım çalışması onları öne çıkıyorlardı ve aşikardı ki bu geçmek için zor bir takımdı.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0164": {
+   "A": "Fransa'nın seçim kanunu çok katı bir şekilde süreci düzenliyor.",
+   "B": "Fransa'nın seçim mevzuatı oldukça katı bir şekilde düzenliyor operasyonları.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0172": {
+   "A": "Şovda başlangıçta Doğu Teksaslı amatör ses oyuncuları yer alıyorlardı.",
+   "B": "Şovda başlangıçta katılıyorlardı amatör ses oyuncuları Doğu Teksas'tan.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0173": {
+   "A": "Bişket'in sokaklarında güvenlik güçlerinin olmaması nedeniyle, geniş çaplı soygun geceleyin devam ediyordu.",
+   "B": "Tbilisi'nin sokaklarında güvenlik güçlerinin yokluğu nedeniyle, büyük ölçekli yağma tüm gece boyunca devam ediyordu.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0177": {
+   "A": "Son skor bir puanla farklı galibiyet idi. 21-20 ile sona erdi [All Blacks]'in 15 maçlık serisi.",
+   "B": "Nihai skor bir puanlı galibiyet idi, ki sona erdi [All Blacks]'in 15 maçın galibiyet serisi 21-20 skorla.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0184": {
+   "A": "Pazartesi günü Fransa'nın doğu bölgesinde, Lyon yakınlarında bulunan çamurda vefat etmiş cinayet sonucunda bulunan yaban kazı H5N1 ile enfekte olmuştur, kuş gribi tipi, ki insanlar için ölümcüldür.",
+   "B": "Pazartesi günü Fransa'nın doğu Lyon yakınlarında bulunan sahilde vefat etmiş sıçan H5N1 taşıyor, ki bu kuş gribinin bir türüdür, ki bu insanlar için ölümcüldür.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0188": {
+   "A": "Kambers, ki agnostik olmayan biridir, söyledi ki onun davası \"önemli değildir\" ve \"herhangi bir insan şikayet öne sürebilir\".",
+   "B": "Agnostik Chambers'ın beyanına göre, onun davası \"önemli değil\" ve \"herhangi bir insan herkesi dava edebilir\".",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0192": {
+   "A": "Sonuçlardan sonra, Gingirikh Santorum'a paylar atfetti, ama onun adıyla sertçe hitap etti Romney, ki o Iova'da Gingirikh'e karşı olumsuz kampanya reklamları yaydı.",
+   "B": "Sonuçlardan sonra, Gingrich Santorum'a saygı gösterdi, ama Romney'nin adıyla sertçe konuştu, ki o İova'da Gingrich'e karşı olumsuz kampanya reklamları yaydı.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0194": {
+   "A": "Bachman, ki Ağustos'ta \"Ames'in kamu araştırması\"nı kazandı, onun kampanyasını bitirdi.",
+   "B": "Bachman, ki o Ağustos'ta \"Ames'in\" kamu soruşturmasını kazandı, kampanyanın bitirilmesine karar verdi.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0198": {
+   "A": "Polisin açıklamasıyla, sürücü, ki fotoğrafçıya vurdu, muhtemelen, mahkemeye düşemeyecek.",
+   "B": "Polisin bilgisine göre, otomobilin sürücüsü, ki fotoğrafçıya vurdu, muhtemelen, usulî suçlamaya tabi tutulmayacaktır.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0208": {
+   "A": "Birleşmiş Milletler'in hastalıklar uzmanı Daniel Lantagne açıkladı ki, patlamaya muhtemelen barış koruyucuları neden oldu.",
+   "B": "Birleşmiş Milletler uzmanı Daniel Lantagen açıklıyor ki, salgının nedeni, muhtemelen, barış güçleridir.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0209": {
+   "A": "Hamilton doğruladı ki Havard Üniversitesi hastanesi hastayı stabil durumda alıyor.",
+   "B": "Hamilton doğruladı ki Havard Üniversitesi hastanesi hastayı stabil olarak alıyor.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0212": {
+   "A": "Simon, [სიმპონების] başlamasından önce, çeşitli pozisyon aldı.",
+   "B": "Simpson'ların öncesinde, Simon çeşitli roller oynadı birçok programda.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0213": {
+   "A": "1980'li yıllarda çalışıyordu programlarda, gibi olan Taxi, Cheers ve The Tracey Ullman Show.",
+   "B": "1980'li yıllarda çalışıyordu öyle şovlarda, gibi Taxi, Cheers ve The Tracey Ullman Show.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0224": {
+   "A": "Aerosmith kalan turneyi iptal etti.",
+   "B": "Aerosmith turnede kalan konserleri iptal etti.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0225": {
+   "A": "Rock grubu 16 Eylül için ABD'de ve Kanada'da turne olmalı düzenledi.",
+   "B": "Rock grubu 16 Eylül'e kadar ABD ve Kanada'da turnede bulunuyordu.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  },
+  "flores_test_0231": {
+   "A": "Ünlü şarkıcılar tüm ülke çapında buluştular Shri Shyam'a.",
+   "B": "Tüm ülkenin ünlü şarkıcıları Shri Shyam için bhajan veya ilahiler sundular.",
+   "A_nonmodern_letters": 0,
+   "B_nonmodern_letters": 0
+  }
+ }
+}

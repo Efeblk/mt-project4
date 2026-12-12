@@ -1,0 +1,35 @@
+{
+  "nllb600m": {
+    "n_items_with_names": 481,
+    "n_name_tokens": 1476,
+    "direct_exact_rate": 0.5901084010840109,
+    "pivot_exact_rate": 0.6138211382113821,
+    "direct_minus_pivot": {
+      "point": -0.02371273712737121,
+      "ci_low": -0.05456965062228222,
+      "ci_high": 0.003978978118913978
+    }
+  },
+  "nllb3.3b": {
+    "n_items_with_names": 481,
+    "n_name_tokens": 1476,
+    "direct_exact_rate": 0.6869918699186992,
+    "pivot_exact_rate": 0.6971544715447154,
+    "direct_minus_pivot": {
+      "point": -0.010162601626016232,
+      "ci_low": -0.031190087622156165,
+      "ci_high": 0.013419506551268164
+    }
+  },
+  "madlad3b": {
+    "n_items_with_names": 481,
+    "n_name_tokens": 1476,
+    "direct_exact_rate": 0.16124661246612465,
+    "pivot_exact_rate": 0.5142276422764228,
+    "direct_minus_pivot": {
+      "point": -0.35298102981029816,
+      "ci_low": -0.3986160362725212,
+      "ci_high": -0.3073165220677384
+    }
+  }
+}

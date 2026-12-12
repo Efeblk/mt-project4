@@ -6,6 +6,12 @@ Georgian Unicode block, so a script-ratio audit passes it. The tell is the archa
 ჱ ჲ ჳ ჴ ჵ ჶ (U+10F1-U+10F6), which modern Georgian (and every FLORES reference) never uses.
 Note: ჰ (U+10F0) is a modern letter and is NOT flagged.
 
+Decoding: the text is Cyrillic with each letter replaced by the Georgian letter at the same position
+in the traditional Georgian alphabet order (which, like Cyrillic, follows the Greek order and keeps
+the archaic letters in place): а->ა, б->ბ, ... з->ჱ, и->თ, ... о->ჲ, п->ო, р->პ, с->ჟ, т->რ ...
+Reading it back gives Bulgarian, e.g. "კაჱა, ფვ ნაოპაგთ" -> "каза, че направи" ("said that he made").
+`decode_pseudo_georgian` inverts that table (letters of genuine Georgian words mixed in decode to noise).
+
 Usage: uv run python scripts/audit_pseudo_georgian.py [--out runs/audit_pseudo_georgian_<date>.json]
 """
 from __future__ import annotations
@@ -16,6 +22,13 @@ import json
 from pathlib import Path
 
 ARCHAIC = set("ჱჲჳჴჵჶ")
+CYRILLIC_ORDER = "абвгдежзийклмнопрстуфхцчшщъыьэюя"
+GEORGIAN_TRADITIONAL_ORDER = "აბგდევზჱთიკლმნჲოპჟრსტჳუფქღყშჩცძწ"
+_DECODE = dict(zip(GEORGIAN_TRADITIONAL_ORDER, CYRILLIC_ORDER))
+
+
+def decode_pseudo_georgian(text: str) -> str:
+    return "".join(_DECODE.get(c, c) for c in text)
 
 
 def is_pseudo_georgian(text: str) -> bool:
@@ -45,6 +58,7 @@ def main() -> None:
                     "source": r["source"],
                     "pivot_english": r.get("pivot_english"),
                     "hypothesis": r["hypothesis"],
+                    "decoded_cyrillic": decode_pseudo_georgian(r["hypothesis"]),
                 }
                 for r in bad
             ],

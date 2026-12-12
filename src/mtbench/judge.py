@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 from collections import Counter
@@ -159,113 +160,97 @@ class JudgeBackend(Protocol):
 
 
 class JevJudgeBackend:
-    """TypeSafe AI Jev System-One calibrated judge (English rubric + typed Choices)."""
+    """TypeSafe Jev System-One judge (typesafe-sdk >= 0.7, Choice primitive).
+
+    Jev returns a calibrated distribution over the options instead of free text. "review" is not
+    offered as an option (the docs advise against catch-all options); it is produced by abstention
+    when the top probability is below ``confidence_abstention_threshold``. The raw distribution is
+    stored so the threshold can be re-applied offline.
+    """
+
+    BLIND_CRITERIA = {
+        "A": "Translation A conveys the source more faithfully and fluently than Translation B "
+        "(participants, actions, facts, numbers, names, register), and is written in the target language.",
+        "B": "Translation B conveys the source more faithfully and fluently than Translation A "
+        "(participants, actions, facts, numbers, names, register), and is written in the target language.",
+        "tie": "Neither translation is meaningfully better: both are equally correct or share comparable errors.",
+    }
+    REFERENCE_CRITERIA = {
+        "corroborates": "The human reference agrees with the source and supports one candidate over the other "
+        "(or confirms they are equivalent).",
+        "acceptable_alternative": "The reference and both candidates are valid alternative renderings of the source "
+        "with no factual conflict.",
+        "material_conflict": "Comparing with the reference reveals a concrete factual error, omission, role swap, "
+        "wrong entity or ambiguity that a bilingual human should review.",
+    }
 
     def __init__(self, spec: JudgeSpec) -> None:
-        from typesafe import TypeSafe
+        from typesafe_sdk import Choice, TypeSafeClient
 
-        api_key = os.environ.get("TYPESAFE_API_KEY")
-        if not api_key:
+        if not os.environ.get("TYPESAFE_API_KEY"):
             raise RuntimeError("TYPESAFE_API_KEY environment variable is required for JevJudgeBackend.")
         self.spec = spec
-        self.client = TypeSafe(api_key=api_key)
+        self.Choice = Choice
+        self.client = TypeSafeClient()
 
-    def _extract_choice(self, resp: Any, key: str) -> tuple[str, dict[str, float], float]:
-        # Handle both object-attribute and dict response shapes from typesafe-sdk
-        data = resp.model_dump() if hasattr(resp, "model_dump") else (resp if isinstance(resp, dict) else vars(resp))
-        answers = data.get("answers") or data.get("results") or data
-        entry = answers[key]
-        if isinstance(entry, dict):
-            val = str(entry.get("value") or entry.get("choice") or entry.get("answer"))
-            probs = entry.get("probabilities") or entry.get("probs") or {}
-            conf = float(entry.get("confidence") or (probs.get(val, 0.0) if probs else 0.0))
-        else:
-            val = str(entry)
-            probs = {}
-            conf = 0.0
-        return val, {str(k): float(v) for k, v in probs.items()}, conf
+    def _ask(self, state: dict[str, str], instructions: str, criteria: dict[str, str]) -> tuple[str, dict[str, float], float, str]:
+        resp = self.client.system_one(
+            state=state,
+            questions={"verdict": self.Choice(instructions=instructions, criteria=criteria)},
+            model=self.spec.model,
+        )
+        ans = resp.answers["verdict"]
+        probs = {str(k): float(v) for k, v in (ans.probabilities or {}).items()}
+        p_max = max(probs.values()) if probs else float(ans.confidence or 0.0)
+        raw = json.dumps({"model": resp.model, "choice": ans.choice, "confidence": ans.confidence, "probabilities": probs})
+        return str(ans.choice), probs, p_max, raw
 
     def judge_blind(
-        self,
-        src_name: str,
-        tgt_name: str,
-        source: str,
-        cand_a: str,
-        cand_b: str,
+        self, src_name: str, tgt_name: str, source: str, cand_a: str, cand_b: str
     ) -> dict[str, Any]:
-        state = (
-            f"Translation evaluation from {src_name} to {tgt_name}.\n"
-            f"Original {src_name} source: {source}\n"
-            f"Candidate A ({tgt_name}): {cand_a}\n"
-            f"Candidate B ({tgt_name}): {cand_b}\n"
-            "Evaluate adequacy (participants, actions, facts, formality), target-language fluency, "
-            "and absence of source-language copying."
+        state = {
+            "task": f"Machine translation from {src_name} into {tgt_name}. System identities are hidden.",
+            f"source_{src_name.lower()}": source,
+            f"translation_A_{tgt_name.lower()}": cand_a,
+            f"translation_B_{tgt_name.lower()}": cand_b,
+        }
+        instructions = (
+            f"Compare the two {tgt_name} translations against the {src_name} source. Which translation is better "
+            "overall in adequacy (who did what to whom, facts, numbers, names, tense, register) and fluency, "
+            f"and is actually written in {tgt_name}?"
         )
-        resp = self.client.systemone.create(
-            model=self.spec.model,
-            state=state,
-            questions={
-                "ordering": {
-                    "type": "choice",
-                    "options": ["A", "B", "tie", "review"],
-                    "prompt": (
-                        "Which candidate is the better translation of the source? "
-                        "Choose A, B, tie (comparable quality), or review (low confidence / ambiguous)."
-                    ),
-                }
-            },
-        )
-        choice, probs, conf = self._extract_choice(resp, "ordering")
+        choice, probs, p_max, raw = self._ask(state, instructions, self.BLIND_CRITERIA)
         threshold = self.spec.confidence_abstention_threshold
-        final_choice = choice
-        if threshold is not None and choice in ("A", "B", "tie") and conf < threshold:
-            final_choice = "review"
+        final_choice = "review" if (threshold is not None and p_max < threshold) else choice
         return {
             "choice": final_choice,
-            "raw_choice_before_threshold": choice,
-            "evidence": f"jev_probs={probs} conf={conf:.4f}",
+            "evidence": f"jev p_max={p_max:.3f} raw_choice={choice} probs={probs}",
             "probabilities": probs,
-            "confidence": conf,
-            "raw_response": str(resp),
+            "confidence": p_max,
+            "raw_response": raw,
         }
 
     def judge_reference(
-        self,
-        src_name: str,
-        tgt_name: str,
-        source: str,
-        reference: str,
-        cand_a: str,
-        cand_b: str,
+        self, src_name: str, tgt_name: str, source: str, reference: str, cand_a: str, cand_b: str
     ) -> dict[str, Any]:
-        state = (
-            f"Round 3 reference check for {src_name} to {tgt_name}.\n"
-            f"Original {src_name} source: {source}\n"
-            f"Human {tgt_name} reference: {reference}\n"
-            f"Candidate A ({tgt_name}): {cand_a}\n"
-            f"Candidate B ({tgt_name}): {cand_b}\n"
+        state = {
+            "task": f"Round 3 reference check for machine translation from {src_name} into {tgt_name}.",
+            f"source_{src_name.lower()}": source,
+            f"human_reference_{tgt_name.lower()}": reference,
+            f"translation_A_{tgt_name.lower()}": cand_a,
+            f"translation_B_{tgt_name.lower()}": cand_b,
+        }
+        instructions = (
+            "Read the source, the human reference and both candidate translations. How does the human reference "
+            "relate to the candidates?"
         )
-        resp = self.client.systemone.create(
-            model=self.spec.model,
-            state=state,
-            questions={
-                "reference_status": {
-                    "type": "choice",
-                    "options": ["corroborates", "acceptable_alternative", "material_conflict"],
-                    "prompt": (
-                        "Relative to the source and candidates, does the human reference corroborate the "
-                        "distinction, represent an acceptable alternative, or reveal a material factual conflict?"
-                    ),
-                }
-            },
-        )
-        status, probs, conf = self._extract_choice(resp, "reference_status")
+        status, probs, p_max, raw = self._ask(state, instructions, self.REFERENCE_CRITERIA)
         return {
             "reference_status": status,
-            "evidence": f"jev_ref_probs={probs} conf={conf:.4f}",
+            "evidence": f"jev p_max={p_max:.3f} probs={probs}",
             "probabilities": probs,
-            "confidence": conf,
-            "raw_response": str(resp),
+            "confidence": p_max,
+            "raw_response": raw,
         }
 
 
@@ -284,15 +269,31 @@ class GeminiJudgeBackend:
         self.types = types
 
     def _call(self, prompt: str) -> str:
-        resp = self.client.models.generate_content(
-            model=self.spec.model,
-            contents=prompt,
-            config=self.types.GenerateContentConfig(
-                temperature=self.spec.temperature,
-                response_mime_type="application/json",
-            ),
-        )
-        return resp.text or ""
+        # Back off on rate limits / transient server errors / empty bodies instead of logging an error round.
+        delay = 10.0
+        for attempt in range(8):
+            try:
+                resp = self.client.models.generate_content(
+                    model=self.spec.model,
+                    contents=prompt,
+                    config=self.types.GenerateContentConfig(
+                        temperature=self.spec.temperature,
+                        response_mime_type="application/json",
+                    ),
+                )
+                if resp.text:
+                    return resp.text
+                err: Exception = RuntimeError("empty response")
+            except Exception as exc:
+                msg = str(exc)
+                if not any(code in msg for code in ("429", "500", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE")):
+                    raise
+                err = exc
+            if attempt == 7:
+                raise err
+            time.sleep(delay)
+            delay = min(delay * 2, 300.0)
+        return ""
 
     def judge_blind(
         self, src_name: str, tgt_name: str, source: str, cand_a: str, cand_b: str
@@ -638,6 +639,7 @@ def summarize_council_evaluation(
     human_labels: Sequence[HumanCalibrationRecord] | None = None,
     num_resamples: int = 10000,
     seed: int = 20261209,
+    council_judge_ids: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Compute swap-consistency kappas, position bias, pairwise judge kappas, human calibration, and bootstrap CIs."""
     by_judge: dict[str, list[JudgeConsolidatedRecord]] = {jid: [] for jid in scheduled_judge_ids}
@@ -653,10 +655,17 @@ def summarize_council_evaluation(
             [r.r2_canonical for r in recs_sorted],
         )
         pos_bias = compute_position_bias(recs_sorted)
+        voted = [r for r in recs_sorted if r.final_vote is not None]
         per_judge_summary[jid] = {
+            "n_items_with_vote": len(voted),
             "swap_consistency_kappa": swap_kappa,
             "position_bias": pos_bias,
             "final_vote_counts": dict(Counter(r.final_vote for r in recs_sorted)),
+            # The judge on its own (main-judge view): direct/pivot/tie/review rates with clustered CIs.
+            "bootstrap": bootstrap_verdict_rates(
+                [r.final_vote for r in voted], [r.cluster_id for r in voted],
+                num_resamples=num_resamples, seed=seed,
+            ) if voted else None,
         }
 
     # Pairwise inter-judge Cohen's Kappa matrix
@@ -698,6 +707,7 @@ def summarize_council_evaluation(
     return {
         "n_items": len(council_verdicts),
         "scheduled_judges": list(scheduled_judge_ids),
+        "council_judges": list(council_judge_ids or scheduled_judge_ids),
         "per_judge": per_judge_summary,
         "pairwise_judge_kappa": pairwise_kappa,
         "council_bootstrap": council_boot,

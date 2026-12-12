@@ -99,33 +99,44 @@ def main() -> None:
 
     jl = [(d, load(RUNS / f"judge_council_{d}_test_20261211" / "council_summary.json")) for d in DIRS]
     if all(x for _, x in jl):
-        L += ["## 5. LLM judge panel: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot", "",
-              "200 shared FLORES devtest items per direction. Each round is a fresh, stateless request. A judge's vote counts "
-              "only if it picks the same system before and after the A/B swap and the reference round shows no material "
-              "conflict; otherwise the item goes to `review`. Panel = strict majority.", "",
-              "| Direction | Judge | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure |",
-              "|---|---|---|---|---|---|"]
+        f = lambda x: f"{x['point']:.3f} [{x['ci_low']:.3f}, {x['ci_high']:.3f}]"
+        f3 = lambda x: (f"{x:.3f}" if isinstance(x, (int, float)) else "n/a")
+        L += ["## 5. LLM judges: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot", "",
+              "200 shared FLORES devtest items per direction. Each round is a fresh, stateless request; the A/B order is "
+              "balanced per item and the swap round flips it. A judge's vote counts only if it picks the same system "
+              "before and after the swap and the reference round shows no material conflict; otherwise `review`. "
+              "Main LLM judge = gemini-3.8-flash. Jev (TypeSafe, jev-1.14.0) is reported next to it and abstains to "
+              "`review` when its top probability is below 0.67; it does not vote in the council. "
+              "Council = strict majority of the LLM judges.", "",
+              "| Direction | Judge | Items voted | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure | Net direct − pivot (95% CI) |",
+              "|---|---|---|---|---|---|---|---|"]
         for d, s in jl:
             for j, v in s["per_judge"].items():
                 sk, pb, fv = v["swap_consistency_kappa"], v["position_bias"], v["final_vote_counts"]
-                L.append(f"| {d} | {j} | {sk['kappa']:.3f} | {sk['raw_agreement']:.2f} | {pb['picked_A_rate']:.2f} | "
-                         f"{fv.get('direct', 0)} / {fv.get('pivot', 0)} / {fv.get('tie', 0)} / {fv.get('review', 0)} / {fv.get('null', 0)} |")
-        L += ["", "Pairwise Cohen's κ between judges (final votes):", "", "| Direction | Pair | κ | Agreement | n |", "|---|---|---|---|---|"]
+                if not v.get("n_items_with_vote"):
+                    continue
+                net = f(v["bootstrap"]["net_direct_minus_pivot"]) if v.get("bootstrap") else "n/a"
+                L.append(f"| {d} | {j} | {v['n_items_with_vote']} | {f3(sk.get('kappa'))} | {f3(sk.get('raw_agreement'))} | {f3(pb.get('picked_A_rate'))} | "
+                         f"{fv.get('direct', 0)} / {fv.get('pivot', 0)} / {fv.get('tie', 0)} / {fv.get('review', 0)} / {fv.get('null', 0)} | {net} |")
+        L += ["", "Pairwise Cohen's κ between judges (final votes, items both judges voted on):", "", "| Direction | Pair | κ | Agreement | n |", "|---|---|---|---|---|"]
         for d, s in jl:
             for k, v in s["pairwise_judge_kappa"].items():
                 if v.get("kappa") is not None:
                     L.append(f"| {d} | {k.replace('__vs__', ' vs ')} | {v['kappa']:.3f} | {v['raw_agreement']:.2f} | {v['n_scored']} |")
-        L += ["", "Panel verdict rates (95% clustered bootstrap CIs):", "", "| Direction | Direct | Pivot | Tie | Review | Net direct − pivot |", "|---|---|---|---|---|---|"]
+        L += ["", "Council verdict rates (95% clustered bootstrap CIs):", "", "| Direction | Council | Direct | Pivot | Tie | Review | Net direct − pivot |", "|---|---|---|---|---|---|---|"]
         for d, s in jl:
             r, n = s["council_bootstrap"]["rates"], s["council_bootstrap"]["net_direct_minus_pivot"]
-            f = lambda x: f"{x['point']:.3f} [{x['ci_low']:.3f}, {x['ci_high']:.3f}]"
-            L.append(f"| {d} | {f(r['direct'])} | {f(r['pivot'])} | {f(r['tie'])} | {f(r['review'])} | {f(n)} |")
+            L.append(f"| {d} | {', '.join(s.get('council_judges', s['scheduled_judges']))} | {f(r['direct'])} | {f(r['pivot'])} | {f(r['tie'])} | {f(r['review'])} | {f(n)} |")
         hc = [(d, s.get("human_calibration")) for d, s in jl]
         if any(h for _, h in hc):
-            L += ["", "Human calibration (reviewer vs. judge, source decision):", ""]
+            L += ["", "Human calibration (reviewer's source decision vs. each judge's final vote; see §7 for the protocol):", "",
+                  "| Direction | Judge | κ | Agreement | n |", "|---|---|---|---|---|"]
             for d, h in hc:
-                if h:
-                    L.append(f"- {d}: n = {h['n_shared']}, panel vs. human κ = {h['council_vs_human_source'].get('kappa')}")
+                if not h:
+                    continue
+                rows = [("council", h["council_vs_human_source"])] + list(h["per_judge_vs_human_source"].items())
+                for j, k in rows:
+                    L.append(f"| {d} | {j} | {f3(k.get('kappa'))} | {f3(k.get('raw_agreement'))} | {k.get('n_scored', h['n_shared'])} |")
         L.append("")
 
     fg = [(d, load(RUNS / f"score_facts_graph_vs_plain_{d}_test_20261211.json")) for d in DIRS]

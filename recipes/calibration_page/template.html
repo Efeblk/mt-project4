@@ -57,6 +57,7 @@ textarea{width:100%;min-height:72px;resize:vertical}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:18px}
 .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute)}
 .sync{font-weight:600}.sync.ok{color:var(--ok)}
+.bt{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.cand .bt p{font-size:15px;opacity:.85}.cand .bt p.lab{font:600 13px "Red Hat Text";margin:0 0 4px;opacity:1}.cand .flag{margin:8px 0 0;color:#b3261e;font-weight:600;font-size:14px}
 @media(max-width:720px){.pair{grid-template-columns:minmax(0,1fr)}header input[type=text]{width:100%}.who{width:100%}}
 @media(prefers-reduced-motion:no-preference){.cand{transition:border-color .15s,box-shadow .15s}}
 </style>
@@ -85,8 +86,8 @@ textarea{width:100%;min-height:72px;resize:vertical}
     <p class="lab" id="srcLab">Source</p>
     <p class="src" id="src"></p>
     <div class="pair">
-      <div class="cand" id="cA"><p class="lab">Candidate A</p><p id="a"></p></div>
-      <div class="cand" id="cB"><p class="lab">Candidate B</p><p id="b"></p></div>
+      <div class="cand" id="cA"><p class="lab">Candidate A</p><p id="a"></p><p class="flag" id="fA" hidden></p><div class="bt" id="btA" hidden><p class="lab">Literal Turkish back-translation (machine)</p><p id="btAt"></p></div></div>
+      <div class="cand" id="cB"><p class="lab">Candidate B</p><p id="b"></p><p class="flag" id="fB" hidden></p><div class="bt" id="btB" hidden><p class="lab">Literal Turkish back-translation (machine)</p><p id="btBt"></p></div></div>
     </div>
     <p class="lab">Which translation keeps the meaning of the source better?</p>
     <div class="dec" id="dec" role="group" aria-label="Decision">
@@ -123,8 +124,8 @@ textarea{width:100%;min-height:72px;resize:vertical}
 const DATA = /*DATA*/null;
 const KEY = "p4cal-v1";
 const MODES = {
-  "tr-ka": {src: "Turkish source", note: "Read the Turkish source, then judge the two Georgian translations. Decide from the source first; the reference stays hidden until you ask for it.", reveal: true},
-  "ka-tr": {src: "Georgian source", note: "If you cannot read Georgian: open the Turkish reference first and judge which Turkish candidate says the same thing. Your labels are recorded as reference-assisted.", reveal: true}
+  "tr-ka": {src: "Turkish source", note: "Read the Turkish source. Under each Georgian candidate is a literal machine back-translation into Turkish that keeps the candidate's mistakes; [brackets] mark words it could not read. Judge which candidate says what the source says. If you read Georgian, judge the Georgian text itself. A red flag means the candidate uses letters that modern Georgian does not use.", reveal: true},
+  "ka-tr": {src: "Georgian source", note: "If you cannot read Georgian: open the Turkish reference first (it is a professional translation of the same sentence) and judge which Turkish candidate says the same thing. Your labels are recorded as reference-assisted.", reveal: true}
 };
 let st = {dir: "tr-ka", idx: {"tr-ka": 0, "ka-tr": 0}, rev: "", labels: {}};
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.labels) st = Object.assign(st, s); } catch (e) {}
@@ -145,6 +146,11 @@ function render() {
   $("src").textContent = it.src; $("src").className = "src" + (ka ? "" : " ka");
   $("a").textContent = it.a; $("b").textContent = it.b;
   $("a").className = $("b").className = ka ? "ka" : "";
+  for (const s of ["A", "B"]) {
+    const bt = it["bt" + s], fl = it["f" + s];
+    $("bt" + s).hidden = !bt; $("bt" + s + "t").textContent = bt || "";
+    $("f" + s).hidden = !fl; $("f" + s).textContent = fl ? "Uses " + fl + " letter(s) not used in modern Georgian" : "";
+  }
   $("refText").textContent = it.ref; $("refText").className = "src" + (ka ? " ka" : "");
   $("modeNote").textContent = MODES[st.dir].note;
   for (const b of $("dec").children) b.setAttribute("aria-pressed", String(lab.d === b.dataset.v));
@@ -173,7 +179,7 @@ async function save(field, val) {
   try {
     await db.doc("labels/" + k + "__" + slug(rev)).set({
       direction: st.dir, item_id: it.id, reviewer: rev, decision: lab.d || "", reference_decision: lab.r || "",
-      evidence: lab.e || "", mode: st.dir === "ka-tr" ? "reference-assisted-or-bilingual" : "bilingual",
+      evidence: lab.e || "", mode: st.dir === "ka-tr" ? "reference-assisted" : "backtranslation-assisted",
       revealed_reference: !!(lab.r || lab.shown), saved_at: Date.now()
     });
     setSync("Saved to shared sheet", true);

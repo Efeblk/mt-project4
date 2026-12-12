@@ -252,9 +252,11 @@ def cmd_judge(args: argparse.Namespace) -> None:
         veto_on_reference_conflict=council_cfg.protocol.veto_on_reference_conflict,
     )
     scheduled_ids = [j.id for j in council_cfg.active_judges()]
+    # Specialized judges (Jev) are reported next to the LLM judges but do not vote in the council.
+    council_ids = [j.id for j in council_cfg.active_judges() if j.role != "specialized_judge"]
     council_verdicts = aggregate_council(
         consolidated,
-        scheduled_judge_ids=scheduled_ids,
+        scheduled_judge_ids=council_ids,
         aggregation=council_cfg.protocol.council_aggregation,
     )
     write_jsonl(out_dir / "judge_consolidated.jsonl", consolidated)
@@ -265,6 +267,7 @@ def cmd_judge(args: argparse.Namespace) -> None:
         consolidated=consolidated,
         council_verdicts=council_verdicts,
         scheduled_judge_ids=scheduled_ids,
+        council_judge_ids=council_ids,
         human_labels=human_labels,
         num_resamples=args.num_resamples,
     )
