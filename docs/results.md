@@ -43,28 +43,30 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | madlad3b-pivot | 640/1012 | 561/1012 | 14/16 | 14/16 |
 | nllb3.3b-direct | 0/1012 | 0/1012 | 0/16 | 0/16 |
 | nllb3.3b-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
-| nllb3.3b-oracle-pivot_tr-ka_test_20261213 | – | – | – | – |
+| nllb3.3b-oracle-pivot | 34/1012 | 27/1012 | not run | not run |
 | nllb3.3b-pivot | 39/1012 | 36/1012 | 6/16 | 4/16 |
-| nllb3.3b-pivot-aze_tr-ka_test_20261213 | – | – | – | – |
-| nllb3.3b-pivot-control_tr-ka_test_20261213 | – | – | – | – |
+| nllb3.3b-pivot-aze | 0/1012 | 0/1012 | not run | not run |
+| nllb3.3b-pivot-control | 39/1012 | 36/1012 | not run | not run |
 | nllb3.3b-pivot-noarchaic | 0/1012 | 22/1012 | 0/16 | 3/16 |
 | nllb3.3b-pivot-rerun | 39/1012 | 35/1012 | 6/16 | 4/16 |
-| nllb3.3b-pivot-rus_tr-ka_test_20261213 | – | – | – | – |
+| nllb3.3b-pivot-rus | 0/1012 | 0/1012 | not run | not run |
 | nllb600m-direct | 0/1012 | 0/1012 | 0/16 | 0/16 |
-| nllb600m-direct-beam1_tr-ka_test_20261213 | – | – | – | – |
-| nllb600m-direct-beam8_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-direct-beam1 | 0/1012 | 0/1012 | not run | not run |
+| nllb600m-direct-beam8 | 0/1012 | 0/1012 | not run | not run |
 | nllb600m-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
-| nllb600m-farabi-lora-pivot_tr-ka_test_20261213 | – | – | – | – |
-| nllb600m-fullft-direct_tr-ka_test_20261213 | – | – | – | – |
-| nllb600m-fullft-pivot_tr-ka_test_20261213 | – | – | – | – |
-| nllb600m-oracle-pivot_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-farabi-lora-pivot | 1/1012 | 0/1012 | not run | not run |
+| nllb600m-fullft-direct | 0/1012 | 0/1012 | not run | not run |
+| nllb600m-fullft-pivot | 0/1012 | 0/1012 | not run | not run |
+| nllb600m-oracle-pivot | 4/1012 | 4/1012 | not run | not run |
 | nllb600m-pivot | 7/1012 | 7/1012 | 8/16 | 5/16 |
-| nllb600m-pivot-aze_tr-ka_test_20261213 | – | – | – | – |
-| nllb600m-pivot-beam1_tr-ka_test_20261213 | – | – | – | – |
-| nllb600m-pivot-beam8_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-pivot-aze | 0/1012 | 0/1012 | not run | not run |
+| nllb600m-pivot-beam1 | 19/1012 | 14/1012 | not run | not run |
+| nllb600m-pivot-beam8 | 5/1012 | 4/1012 | not run | not run |
 | nllb600m-pivot-noarchaic | 0/1012 | 1/1012 | 0/16 | 4/16 |
 | nllb600m-pivot-rerun | 7/1012 | 6/1012 | 8/16 | 6/16 |
-| nllb600m-pivot-rus_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-pivot-rus | 0/1012 | 0/1012 | not run | not run |
+
+"not run": the 2026-12-13 ablations (oracle/Russian/Azerbaijani pivot, beam 1/8, full fine-tune, LoRA in the pivot route, same-GPU control) were decoded on FLORES only, not on the subtitle slice.
 
 ## 4. COMET (Unbabel/wmt22-comet-da)
 

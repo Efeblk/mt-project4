@@ -91,14 +91,24 @@ def main() -> None:
               "function words, a detector that does not depend on the archaic letters.", "",
               "| System | FLORES: archaic letters | FLORES: decodes to Bulgarian | Subtitles: archaic | Subtitles: Bulgarian |",
               "|---|---|---|---|---|"]
-        systems = sorted({k.replace("subtitle_", "").replace("_tr-ka_test_20261211", "").replace("_tr-ka_20261211", "")
-                          for k in aud})
-        for sysid in systems:
-            f = aud.get(f"{sysid}_tr-ka_test_20261211")
-            sub = aud.get(f"subtitle_{sysid}_tr-ka_20261211")
-            cnt = lambda x, k: f"{x[k]}/{x['n']}" if x and k in x else "–"
+        import re as _re
+        flores = {}
+        subs = {}
+        for k, v in aud.items():
+            m = _re.match(r"^subtitle_(.+)_tr-ka_(\d{8})$", k)
+            if m:
+                subs[m.group(1)] = v
+                continue
+            m = _re.match(r"^(.+)_tr-ka_test_(\d{8})$", k)
+            if m:
+                flores[m.group(1)] = v
+        cnt = lambda x, k: f"{x[k]}/{x['n']}" if x and k in x else "not run"
+        for sysid in sorted(set(flores) | set(subs)):
+            f, sub = flores.get(sysid), subs.get(sysid)
             L.append(f"| {sysid} | {cnt(f, 'pseudo_georgian_count')} | {cnt(f, 'decoded_bulgarian_count')} | "
                      f"{cnt(sub, 'pseudo_georgian_count')} | {cnt(sub, 'decoded_bulgarian_count')} |")
+        L += ["", "\"not run\": the 2026-12-13 ablations (oracle/Russian/Azerbaijani pivot, beam 1/8, full fine-tune, "
+              "LoRA in the pivot route, same-GPU control) were decoded on FLORES only, not on the subtitle slice."]
         L.append("")
 
     comets = sorted(glob.glob(str(RUNS / "comet_*_test_2026121[13].json")))
