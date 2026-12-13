@@ -141,7 +141,7 @@ def make_chart_pseudo_georgian() -> Path:
         "0",
         "36  (39 archaic)",
         "27  (34 archaic; en→ka bug)",
-        "22  (0 archaic, vs 35 ctrl)",
+        "22  (0 archaic; no-ban: 35)",
         "0",
     ]
 
@@ -239,7 +239,7 @@ def make_chart_scale_flip() -> Path:
 
     ax.legend(loc="upper right", bbox_to_anchor=(1.0, 0.98), frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=9.0)
     ax.set_title(
-        "BLEU gap (Direct − Pivot) with pointwise 95% clustered CIs (* excludes 0)",
+        "BLEU gap (Direct − Pivot), 95% article-clustered CIs (* excludes 0)",
         color=C_TEXT,
         fontsize=10.6,
         fontweight="bold",
@@ -259,7 +259,7 @@ def make_chart_judge_swap() -> Path:
     fig.patch.set_facecolor(C_LIGHT)
     ax.set_facecolor(C_LIGHT)
 
-    judges = ["Gemini 3.8\nFlash", "Jev 1.14\n(~80% rev.)", "Qwen3\n32B", "Gemma-3\n27B", "Phi-4\n(149/175)"]
+    judges = ["Gemini 3.8\nFlash", "Jev 1.14\n(~80% rev.)", "Qwen3\n32B", "Gemma-3\n27B", "Phi-4\n(valid 149/175)"]
     k_trka = [0.73, 0.60, 0.19, 0.09, 0.05]
     k_katr = [0.71, 0.54, -0.11, 0.08, 0.19]
     pos_bias = ["54%", "46–47%", "68–77%", "69–70%", "55–75%"]
@@ -457,7 +457,7 @@ def add_header_and_footer(slide, title, slide_num: int, kicker: str = "") -> Non
         7.05,
         10.8,
         0.30,
-        "stray · Turkish (tur_Latn) ↔ Georgian (kat_Geor) · FLORES-200 devtest (N = 1,012/dir, 281 clusters, beam 4)",
+        "stray · Turkish (tur_Latn) ↔ Georgian (kat_Geor) · FLORES-200 devtest (N = 1,012/dir, 281 articles, beam 4)",
         size=10.5,
         color=C_TEXT_MUTED,
     )
@@ -580,7 +580,7 @@ def build() -> None:
         s1, 0.9, 6.53, 11.55, 0.38,
         [[
             ("NLLB-600M", "#FFFFFF", True),
-            (" official baseline (+ 3.3B, LoRA, MADLAD-3B)", C_TEXT_SUB, False),
+            (" official baseline (+ 3.3B scale-up & LoRA)", C_TEXT_SUB, False),
             ("  ·  ", "#475569", True),
             ("FLORES-200 devtest ", C_TEXT_LIGHT, False),
             ("1,012 × 2 dirs", C_TEAL_LT, True),
@@ -691,9 +691,9 @@ def build() -> None:
             ("600M Direct", C_TEAL, True),
             (" keeps key fact ", C_TEXT, False),
             ("12 vs 5", C_TEAL, True),
-            (" (Gemini, ", C_TEXT_MUTED, False),
+            (" (Gemini McNemar ", C_TEXT_MUTED, False),
             ("p\u00A0=\u00A00.016", C_TEXT, True),
-            ("; Jev n.s.) — driven by ", C_TEXT_MUTED, False),
+            ("; Jev n.s.) — ", C_TEXT_MUTED, False),
             ("8/16 archaic pivot failures", C_RED, True),
             (" vs ", C_TEXT_MUTED, False),
             ("0/16 Direct", C_TEAL, True),
@@ -718,7 +718,7 @@ def build() -> None:
                 ("39→0", C_AMBER, True),
                 (", yet ", C_TEXT_MUTED, False),
                 ("22 outputs still decode as Bulgarian", C_RED, True),
-                (" (vs 35 control).", C_TEXT_MUTED, False),
+                (" (vs 35 without ban).", C_TEXT_MUTED, False),
             ],
             [
                 ("• Bug is in en→ka: ", C_NAVY, True),
@@ -762,7 +762,7 @@ def build() -> None:
             ("DIRECT", C_TEAL, True),
             (" / ", C_TEXT_MUTED, True),
             ("PIVOT", C_RED, True),
-            (") & EXPLORATORY BACKBONE CHECK", C_TEXT_MUTED, True),
+            (") & NEURAL METRIC (COMET wmt22)", C_TEXT_MUTED, True),
         ]],
         size=9.5,
     )
@@ -783,11 +783,9 @@ def build() -> None:
                 (" (40.0 / 40.8)", C_TEXT_MUTED, False),
             ],
             [
-                ("3.3B tr→ka COMET: ", C_NAVY, True),
+                ("3.3B tr→ka COMET (wmt22): ", C_NAVY, True),
                 ("0.839 vs 0.799 (+0.040*)", C_TEAL, True),
-                (". ", C_TEXT_MUTED, False),
-                ("MADLAD-3B collapses", C_RED, True),
-                (" (4.3 / 2.9 BLEU; 673 BG).", C_RED, False),
+                ("  ·  600M COMET: n.s.", C_TEXT_MUTED, False),
             ],
         ],
         size=10.7,
@@ -805,7 +803,7 @@ def build() -> None:
                     ("Pivot (−1.35*)", C_RED, True),
                     (" → 3.3B: ", C_TEXT_MUTED, False),
                     ("Direct (+0.97*)", C_TEAL, True),
-                    (", CI ", C_TEXT_MUTED, False),
+                    ("; diff CI ", C_TEXT_MUTED, False),
                     ("[+1.44,\u00A0+3.24]*", C_TEAL, True),
                     (".", C_TEXT_MUTED, False),
                 ],
@@ -813,7 +811,7 @@ def build() -> None:
                     ("ka→tr", C_TEXT, True),
                     (" favors ", C_TEXT_MUTED, False),
                     ("Pivot", C_RED, True),
-                    (" at both sizes (same across beams 1, 4, 8).", C_TEXT_MUTED, False),
+                    (" at both sizes (stable across beams 1, 4, 8).", C_TEXT_MUTED, False),
                 ],
             ],
             C_TEAL,
@@ -824,18 +822,18 @@ def build() -> None:
             "Bonus #2: LoRA > Full FT",
             [
                 [
-                    ("Frozen 600M ", C_TEXT_MUTED, False),
-                    ("LoRA (0.38% weights)", C_NAVY, True),
+                    ("600M ", C_TEXT_MUTED, False),
+                    ("LoRA (r=16, 0.38% weights)", C_NAVY, True),
                     (" beats full FT (", C_TEXT_MUTED, False),
                     ("−0.46*\u00A0/\u00A0−0.71*", C_RED, True),
-                    (").", C_TEXT_MUTED, False),
+                    (" vs LoRA).", C_TEXT_MUTED, False),
                 ],
                 [
                     ("Exploratory ", C_TEXT_MUTED, False),
                     ("script-filter", C_AMBER, True),
-                    (" (47% noisy pairs cut) reaches ", C_TEXT_MUTED, False),
+                    (" (cuts 47% noisy pairs) → ", C_TEXT_MUTED, False),
                     ("+0.96*", C_TEAL, True),
-                    (".", C_TEXT_MUTED, False),
+                    (" vs base.", C_TEXT_MUTED, False),
                 ],
             ],
             C_NAVY,
@@ -846,17 +844,18 @@ def build() -> None:
             "3.3B LoRA closes ka→tr gap",
             [
                 [
-                    ("Same LoRA on ", C_TEXT_MUTED, False),
-                    ("3.3B", C_NAVY, True),
-                    (" matches ", C_TEXT_MUTED, False),
-                    ("Pivot on ka→tr", C_RED, True),
+                    ("3.3B LoRA gains ", C_TEXT_MUTED, False),
+                    ("+1.34* vs Direct", C_TEAL, True),
+                    (", matching ", C_TEXT_MUTED, False),
+                    ("Pivot", C_RED, True),
                     (" (", C_TEXT_MUTED, False),
                     ("24.84 vs 24.86", C_TEAL, True),
-                    (", n.s.;", C_TEXT_MUTED, False),
+                    (", n.s.).", C_TEXT_MUTED, False),
                 ],
                 [
-                    ("A100 LoRA vs L4 baseline", C_AMBER, True),
-                    (").", C_TEXT_MUTED, False),
+                    ("Hardware note: ", C_TEXT_MUTED, False),
+                    ("LoRA decoded on A100 vs L4 baseline", C_AMBER, True),
+                    (" (in repo).", C_TEXT_MUTED, False),
                 ],
             ],
             C_TEAL,
@@ -928,10 +927,9 @@ def build() -> None:
             "BLEU says Pivot; judges disagree",
             [
                 [
-                    ("Gemini 600M", C_NAVY, True),
-                    (" D−P: ", C_TEXT_MUTED, False),
+                    ("Net win rate: ", C_NAVY, True),
                     ("−0.07 [−0.16, +0.04]", C_TEXT, True),
-                    (" (tr→ka) · ", C_TEXT_MUTED, False),
+                    (" (tr→ka), ", C_TEXT_MUTED, False),
                     ("−0.07 [−0.16, +0.02]", C_TEXT, True),
                     (" (ka→tr).", C_TEXT_MUTED, False),
                 ],
@@ -963,9 +961,9 @@ def build() -> None:
                     (").", C_TEXT_MUTED, False),
                 ],
                 [
-                    ("Gemini 4-class κ: ", C_TEXT_MUTED, False),
+                    ("4-class κ (A/B/tie/rev): ", C_TEXT_MUTED, False),
                     ("0.25 / 0.20", C_AMBER, True),
-                    (" (abstains more); decisive-only: ", C_TEXT_MUTED, False),
+                    ("; both decide (A/B): ", C_TEXT_MUTED, False),
                     ("0.48 / 0.67", C_TEAL, True),
                     (".", C_TEXT_MUTED, False),
                 ],
@@ -982,16 +980,16 @@ def build() -> None:
                     (" abstains ", C_TEXT_MUTED, False),
                     ("~80%", C_AMBER, True),
                     (" when ", C_TEXT_MUTED, False),
-                    ("p_max < 0.67", C_AMBER, True),
+                    ("confidence < 0.67", C_AMBER, True),
                     (" (swap κ ", C_TEXT_MUTED, False),
                     ("0.60 / 0.54", C_TEAL, True),
                     (").", C_TEXT_MUTED, False),
                 ],
                 [
                     ("Facts-as-a-Graph", C_NAVY, True),
-                    (" (n=50): ", C_TEXT_MUTED, False),
+                    (" (n=50 vs plain Qwen): ", C_TEXT_MUTED, False),
                     ("+0.72 n.s.", C_TEXT, True),
-                    (" (tr→ka), ", C_TEXT_MUTED, False),
+                    (", ", C_TEXT_MUTED, False),
                     ("−2.49* ΔBLEU", C_RED, True),
                     (" (ka→tr).", C_TEXT_MUTED, False),
                 ],
@@ -1139,7 +1137,7 @@ def build() -> None:
     bonuses = [
         ("#1", " Both directions", "tr→ka & ka→tr + pivots"),
         ("#2", " FARABI LoRA + FT", "600M, 3.3B & filtered"),
-        ("#3", " Jev as judge", "jev-1.14.0 calibrated"),
+        ("#3", " Jev as judge", "jev-1.14.0 · κ + review"),
         ("#4", " Judge council + κ", "4 judges · 3 vendors"),
         ("#5", " Facts as a graph", "Qwen3-32B, 50 items"),
         ("#6", " Subtitle reveals", "16 scenes, fact-checked"),
