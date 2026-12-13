@@ -1,0 +1,61 @@
+{
+ "direction": "ka-tr",
+ "judge": "gemini-3.8-flash",
+ "labels": [
+  "direct",
+  "pivot",
+  "tie",
+  "review"
+ ],
+ "confusion": {
+  "direct": {
+   "direct": 5,
+   "pivot": 0,
+   "tie": 0,
+   "review": 10
+  },
+  "pivot": {
+   "direct": 1,
+   "pivot": 9,
+   "tie": 1,
+   "review": 11
+  },
+  "tie": {
+   "direct": 1,
+   "pivot": 0,
+   "tie": 0,
+   "review": 2
+  },
+  "review": {
+   "direct": 0,
+   "pivot": 0,
+   "tie": 0,
+   "review": 0
+  }
+ },
+ "reviewer_counts": {
+  "direct": 15,
+  "pivot": 22,
+  "tie": 3
+ },
+ "judge_counts": {
+  "review": 23,
+  "pivot": 9,
+  "direct": 7,
+  "tie": 1
+ },
+ "flips": [
+  {
+   "item_id": "flores_test_0045",
+   "reviewer": "pivot",
+   "judge": "direct",
+   "source": "მილერმა, როდესაც მას კომენტარის გაკეთება სთხოვეს, აღნიშნა: „მაიკი სხდომის დროს ბევრს ლაპარაკობს... მე მომზადების პროცესში ვიყავი, ამიტომ ნამდვილად არ ვუსმენდი მის საუბარს“.",
+   "direct_output": "Miller, bir yorum yapması istendiğinde şöyle dedi: \"Mike toplantı sırasında çok konuşuyor... Ben hazırlık yapıyordum, bu yüzden onu gerçekten dinlememiştim\".",
+   "pivot_output": "Miller'dan yorum yapması istendiğinde, \"Mike seans sırasında çok konuşuyor... Ben hazırlık sürecindeydim, bu yüzden onu gerçekten dinlemedim\". dedi.",
+   "direct_backtranslation": null,
+   "pivot_backtranslation": null,
+   "reference": "Yorumu sorulduğunda Miller, \"Mike duruşma sırasında çok konuşuyor... Ben hazırlanıyordum o yüzden ne dediğini tam olarak duyamadım,\" dedi.",
+   "judge_reference_round_evidence": "The source phrase 'სხდომის დროს' can validly be translated in Turkish as 'duruşma' (court hearing), 'seans' (session), or 'toplantı' (meeting) depending on broader context. Additionally, the reference's colloquial rendering 'tam olarak duyamadım' and the candidates' literal 'gerçekten dinlemedim/dinlememiştim' for 'ნამდვილად არ ვუსმენდი' represent natural stylistic alternatives with no factual conflict."
+  }
+ ]
+}

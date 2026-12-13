@@ -242,11 +242,11 @@ def main() -> None:
           "not a judgment. See `docs/results.md` §5 for swap κ and first-position rates of every judge.", ""]
 
     # F. Calibration disagreements (reviewer vs main judge)
-    ca_path = RUNS / "calibration_nllb600m_20261211" / "calibration_disagreements_20261213.json"
+    ca_path = RUNS / "calibration_nllb600m_20261211" / "calibration_disagreements_tr-ka_20261213.json"
     if ca_path.exists():
         ca = json.loads(ca_path.read_text(encoding="utf-8"))
         to_p = sum(f["reviewer"] == "pivot" for f in ca["flips"])
-        L += [f"## F. Calibration: where the reviewer and the main judge disagree ({ca['direction']})", "",
+        L += ["## F. Calibration: where the reviewer and the main judge disagree", "", "### F1. tr→ka (back-translation-assisted review)", "",
               "The reviewer reads no Georgian and judged literal Turkish back-translations of the blind candidates; the main "
               "judge reads the Georgian. Below is every item where one picked direct and the other picked pivot. "
               f"In {to_p} of {len(ca['flips'])} the reviewer chose pivot and the judge chose direct; overall the reviewer chose "
@@ -263,6 +263,26 @@ def main() -> None:
             L.append(f"| {f['item_id']} | {esc(f['source'], 150)} | {esc(f['direct_backtranslation'], 150)} | "
                      f"{esc(f['pivot_backtranslation'], 150)} | {f['reviewer']} | {f['judge']} | {esc(f['judge_reference_round_evidence'], 220)} |")
         L.append("")
+
+    ca_path = RUNS / "calibration_nllb600m_20261211" / "calibration_disagreements_ka-tr_20261213.json"
+    if ca_path.exists():
+        ca = json.loads(ca_path.read_text(encoding="utf-8"))
+        L += [f"### F2. ka→tr (reference-only review)", "",
+              "Here the reviewer saw no Georgian: only the professional Turkish reference and the two blind Turkish "
+              f"candidates. The reviewer decided all 40 items (pivot {ca['reviewer_counts'].get('pivot', 0)}, direct "
+              f"{ca['reviewer_counts'].get('direct', 0)}, tie {ca['reviewer_counts'].get('tie', 0)}); the main judge abstained "
+              f"(`review`) on {ca['judge_counts'].get('review', 0)}. Where both decided they agree on most items, and there "
+              f"is only {len(ca['flips'])} direct-vs-pivot contradiction. Because the reviewer works from the reference, "
+              "this agreement says the judge's verdicts match a reference-based meaning check; it cannot test whether the "
+              "judge reads Georgian correctly.", "",
+              "| Item | Turkish reference | Direct | Pivot | Reviewer | Judge | Judge's reference-round evidence |",
+              "|---|---|---|---|---|---|---|"]
+        for f in ca["flips"]:
+            L.append(f"| {f['item_id']} | {esc(f['reference'], 160)} | {esc(f['direct_output'], 160)} | "
+                     f"{esc(f['pivot_output'], 160)} | {f['reviewer']} | {f['judge']} | {esc(f['judge_reference_round_evidence'], 260)} |")
+        L += ["", "The single flip is a near-tie: both candidates keep every fact; they differ in word choice "
+              "(toplantı vs. seans for სხდომა, which the reference renders as duruşma) and tense (dinlememiştim vs. "
+              "dinlemedim). The judge itself says both are valid alternatives.", ""]
 
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote", OUT)

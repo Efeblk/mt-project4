@@ -318,5 +318,365 @@
   "decision": "B",
   "reference_decision": "",
   "evidence": ""
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0008",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0010",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0020",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0022",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0026",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0030",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "tie",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0031",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0032",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "tie",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0036",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0043",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0044",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0045",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0054",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0055",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0062",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0066",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0067",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0073",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0078",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "tie",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0101",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0106",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0116",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0120",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0155",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0164",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0172",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0173",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0177",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0184",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0188",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0192",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0194",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0198",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0208",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0209",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0212",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0213",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0224",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0225",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "B",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
+ },
+ {
+  "direction": "ka-tr",
+  "item_id": "flores_test_0231",
+  "reviewer": "İsmet Efe Balık",
+  "decision": "A",
+  "reference_decision": "",
+  "evidence": "",
+  "mode": "reference-only (Georgian source hidden)"
  }
 ]

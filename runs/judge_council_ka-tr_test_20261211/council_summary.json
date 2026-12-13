@@ -745,5 +745,166 @@
       "p_direct_gt_pivot": 0.2621
     }
   },
-  "human_calibration": null
+  "human_calibration": {
+    "n_shared": 40,
+    "council_vs_human_source": {
+      "n_total": 40,
+      "n_scored": 40,
+      "n_missing": 0,
+      "kappa": 0.09090909090909083,
+      "undefined_reason": null,
+      "raw_agreement": 0.175,
+      "counts_rater1": {
+        "review": 32,
+        "pivot": 4,
+        "direct": 4
+      },
+      "counts_rater2": {
+        "direct": 15,
+        "pivot": 22,
+        "tie": 3
+      },
+      "coverage_rater1": 0.2,
+      "coverage_rater2": 1.0,
+      "secondary_mutually_decisive": {
+        "n": 8,
+        "kappa": 0.7777777777777778,
+        "raw_agreement": 0.875,
+        "undefined_reason": null
+      }
+    },
+    "per_judge_vs_human_source": {
+      "gemini-3.8-flash": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.19629057187017007,
+        "undefined_reason": null,
+        "raw_agreement": 0.35,
+        "counts_rater1": {
+          "review": 23,
+          "pivot": 9,
+          "direct": 7,
+          "tie": 1
+        },
+        "counts_rater2": {
+          "direct": 15,
+          "pivot": 22,
+          "tie": 3
+        },
+        "coverage_rater1": 0.425,
+        "coverage_rater2": 1.0,
+        "secondary_mutually_decisive": {
+          "n": 17,
+          "kappa": 0.6688311688311688,
+          "raw_agreement": 0.8235294117647058,
+          "undefined_reason": null
+        }
+      },
+      "qwen3-32b": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.07936507936507942,
+        "undefined_reason": null,
+        "raw_agreement": 0.275,
+        "counts_rater1": {
+          "review": 22,
+          "pivot": 10,
+          "direct": 8
+        },
+        "counts_rater2": {
+          "direct": 15,
+          "pivot": 22,
+          "tie": 3
+        },
+        "coverage_rater1": 0.45,
+        "coverage_rater2": 1.0,
+        "secondary_mutually_decisive": {
+          "n": 18,
+          "kappa": 0.33684210526315783,
+          "raw_agreement": 0.6111111111111112,
+          "undefined_reason": null
+        }
+      },
+      "gemma3-27b": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.04526748971193417,
+        "undefined_reason": null,
+        "raw_agreement": 0.275,
+        "counts_rater1": {
+          "review": 19,
+          "pivot": 10,
+          "direct": 11
+        },
+        "counts_rater2": {
+          "direct": 15,
+          "pivot": 22,
+          "tie": 3
+        },
+        "coverage_rater1": 0.525,
+        "coverage_rater2": 1.0,
+        "secondary_mutually_decisive": {
+          "n": 21,
+          "kappa": 0.17647058823529405,
+          "raw_agreement": 0.5238095238095238,
+          "undefined_reason": null
+        }
+      },
+      "phi4": {
+        "n_total": 40,
+        "n_scored": 36,
+        "n_missing": 4,
+        "kappa": 0.05263157894736836,
+        "undefined_reason": null,
+        "raw_agreement": 0.16666666666666666,
+        "counts_rater1": {
+          "pivot": 4,
+          "review": 26,
+          "direct": 6
+        },
+        "counts_rater2": {
+          "direct": 12,
+          "pivot": 21,
+          "tie": 3
+        },
+        "coverage_rater1": 0.2777777777777778,
+        "coverage_rater2": 1.0,
+        "secondary_mutually_decisive": {
+          "n": 10,
+          "kappa": 0.16666666666666663,
+          "raw_agreement": 0.6,
+          "undefined_reason": null
+        }
+      },
+      "jev-1.14": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.028340080971659853,
+        "undefined_reason": null,
+        "raw_agreement": 0.1,
+        "counts_rater1": {
+          "review": 34,
+          "pivot": 4,
+          "direct": 2
+        },
+        "counts_rater2": {
+          "direct": 15,
+          "pivot": 22,
+          "tie": 3
+        },
+        "coverage_rater1": 0.15,
+        "coverage_rater2": 1.0,
+        "secondary_mutually_decisive": {
+          "n": 6,
+          "kappa": 0.25,
+          "raw_agreement": 0.6666666666666666,
+          "undefined_reason": null
+        }
+      }
+    }
+  }
 }

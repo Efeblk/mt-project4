@@ -1,6 +1,6 @@
 """Inspect reviewer-vs-main-judge disagreements on the calibration subset (Slide 15: inspect before trusting).
 
-Writes runs/calibration_nllb600m_20261211/calibration_disagreements_20261213.json with the reviewer x judge
+Writes runs/calibration_nllb600m_20261211/calibration_disagreements_<direction>_20261213.json with the reviewer x judge
 confusion matrix and every direct-vs-pivot flip (with source, back-translations, and the judge's evidence).
 Run only after the hidden key has been opened by scripts/import_calibration_labels.py.
 
@@ -59,7 +59,7 @@ def main(direction: str = "tr-ka") -> None:
            "reviewer_counts": dict(Counter((h["source_decision"] or "review") for h in human.values())),
            "judge_counts": dict(Counter(((cons.get(i) or {}).get("final_vote") or "review") for i in human)),
            "flips": flips}
-    path = CAL / "calibration_disagreements_20261213.json"
+    path = CAL / f"calibration_disagreements_{direction}_20261213.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("confusion", "reviewer_counts", "judge_counts")}, indent=1), len(flips), "flips")
 

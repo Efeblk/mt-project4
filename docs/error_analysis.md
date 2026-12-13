@@ -143,7 +143,9 @@ Each row is one judge on one item. 'Blind' and 'swap' are separate fresh request
 
 Qwen3-32B picks the same letter (position) both times, so its system choice flips. That is position bias, not a judgment. See `docs/results.md` §5 for swap κ and first-position rates of every judge.
 
-## F. Calibration: where the reviewer and the main judge disagree (tr-ka)
+## F. Calibration: where the reviewer and the main judge disagree
+
+### F1. tr→ka (back-translation-assisted review)
 
 The reviewer reads no Georgian and judged literal Turkish back-translations of the blind candidates; the main judge reads the Georgian. Below is every item where one picked direct and the other picked pivot. In 4 of 5 the reviewer chose pivot and the judge chose direct; overall the reviewer chose pivot 19 times and direct 12 times, the judge pivot 10 and direct 12. A likely mechanism (a hypothesis, not proven on 40 items): the back-translation repairs Georgian grammar and aspect errors on the way back to Turkish, and the pivot output, shaped by English, back-translates more smoothly. In flores_test_0054 the judge names a Georgian grammar error in the pivot output that the back-translation hides. So back-translation-assisted review is biased toward fluent-looking candidates; this is why the tr→ka κ is reported as a declared deviation, not as bilingual calibration.
 
@@ -154,4 +156,14 @@ The reviewer reads no Georgian and judged literal Turkish back-translations of t
 | flores_test_0054 | 78 önerisinden ilki, bu yılın sonuna kadar Irak'ın sınırlarının düşman müdahalesine karşı korunması ve komşularıyla diplomatik ilişkilerin yeniden ku… | 78 öneriden birincisi, mevcut yılın sonuna kadar yeni diplomatik girişimin kabul edilmesidir, ki Irak'ın sınırları düşmanın müdahalesinden korunmuş o… | 78 öneriden birincisi, Irak'ın sınırlarını düşmanın müdahalesinden koruyacak ve mevcut yılın sonuna kadar onun komşularıyla diplomatik ilişkileri yen… | pivot | direct | The reference faithfully conveys the source's meaning and scope. Candidate A accurately reflects the intended syntax and meaning, whereas Candidate B contains a grammatical error ('აღადგენს' used transitively instead of… |
 | flores_test_0177 | Son skor tek puan farklı bir galibiyetti. 21-20 ile All Blacks'in 15 maçlık galibiyet serisi sonlanmış oldu. | Son skor bir puanla farklı galibiyet idi. 21-20 ile sona erdi [All Blacks]'in 15 maçlık serisi. | Nihai skor bir puanlı galibiyet idi, ki sona erdi [All Blacks]'in 15 maçın galibiyet serisi 21-20 skorla. | pivot | direct | The human reference accurately conveys all elements from the Turkish source, including the one-point difference ('ერთქულიანი სხვაობით') and the ending of the 15-match winning streak. It contains no factual errors and co… |
 | flores_test_0192 | Neticelerin gelmesinin ardından Gingrich, Santorum'a övgüsünü sundu fakat adına Iowa'da Gingrich aleyhine olumsuz kampanya reklamları yayınlanan Romn… | Sonuçlardan sonra, Gingirikh Santorum'a paylar atfetti, ama onun adıyla sertçe hitap etti Romney, ki o Iova'da Gingirikh'e karşı olumsuz kampanya rek… | Sonuçlardan sonra, Gingrich Santorum'a saygı gösterdi, ama Romney'nin adıyla sertçe konuştu, ki o İova'da Gingrich'e karşı olumsuz kampanya reklamlar… | direct | pivot | The reference accurately reflects the source's meaning that Gingrich praised Santorum but spoke harshly towards Romney ('რომნის მიმართ'), whereas both candidates distort the agency and syntax (e.g., claiming Romney spok… |
+
+### F2. ka→tr (reference-only review)
+
+Here the reviewer saw no Georgian: only the professional Turkish reference and the two blind Turkish candidates. The reviewer decided all 40 items (pivot 22, direct 15, tie 3); the main judge abstained (`review`) on 23. Where both decided they agree on most items, and there is only 1 direct-vs-pivot contradiction. Because the reviewer works from the reference, this agreement says the judge's verdicts match a reference-based meaning check; it cannot test whether the judge reads Georgian correctly.
+
+| Item | Turkish reference | Direct | Pivot | Reviewer | Judge | Judge's reference-round evidence |
+|---|---|---|---|---|---|---|
+| flores_test_0045 | Yorumu sorulduğunda Miller, "Mike duruşma sırasında çok konuşuyor... Ben hazırlanıyordum o yüzden ne dediğini tam olarak duyamadım," dedi. | Miller, bir yorum yapması istendiğinde şöyle dedi: "Mike toplantı sırasında çok konuşuyor... Ben hazırlık yapıyordum, bu yüzden onu gerçekten dinlememiştim". | Miller'dan yorum yapması istendiğinde, "Mike seans sırasında çok konuşuyor... Ben hazırlık sürecindeydim, bu yüzden onu gerçekten dinlemedim". dedi. | pivot | direct | The source phrase 'სხდომის დროს' can validly be translated in Turkish as 'duruşma' (court hearing), 'seans' (session), or 'toplantı' (meeting) depending on broader context. Additionally, the reference's colloquial rendering 'tam olarak duyamadım' and the cand… |
+
+The single flip is a near-tie: both candidates keep every fact; they differ in word choice (toplantı vs. seans for სხდომა, which the reference renders as duruşma) and tense (dinlememiştim vs. dinlemedim). The judge itself says both are valid alternatives.
 

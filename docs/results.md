@@ -160,7 +160,7 @@ Council verdict rates (95% clustered bootstrap CIs):
 
 ### Human calibration
 
-Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, so the announced "bilingual reviewer" is replaced per direction (a declared change): **tr→ka** is *back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for non-modern Georgian letters); **ka→tr** is *reference-assisted* (Turkish candidates vs. the professional Turkish reference). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 verified). Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ. 4-class κ counts `review` as a label; the decisive-only κ keeps the items where both the reviewer and the judge chose direct, pivot or tie.
+Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, so the announced "bilingual reviewer" is replaced per direction (a declared change): **tr→ka** is *back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for non-modern Georgian letters); **ka→tr** is *reference-only* (the Georgian source is hidden; the reviewer compares the two Turkish candidates with the professional FLORES Turkish reference, so this calibrates the judge's meaning judgment, not its reading of Georgian). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 verified). Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ. 4-class κ counts `review` as a label; the decisive-only κ keeps the items where both the reviewer and the judge chose direct, pivot or tie.
 
 | Direction | Judge | κ (4-class) | Agreement | n | κ decisive-only | Agreement | n |
 |---|---|---|---|---|---|---|---|
@@ -170,8 +170,14 @@ Reviewer: the project author, a native Turkish speaker with no Georgian. No Geor
 | tr-ka | gemma3-27b | 0.258 | 0.425 | 40 | 0.480 | 0.682 | 22 |
 | tr-ka | phi4 | 0.196 | 0.344 | 32 | 0.469 | 0.692 | 13 |
 | tr-ka | jev-1.14 | 0.042 | 0.150 | 40 | 0.517 | 0.714 | 7 |
+| ka-tr | council | 0.091 | 0.175 | 40 | 0.778 | 0.875 | 8 |
+| ka-tr | gemini-3.8-flash | 0.196 | 0.350 | 40 | 0.669 | 0.824 | 17 |
+| ka-tr | qwen3-32b | 0.079 | 0.275 | 40 | 0.337 | 0.611 | 18 |
+| ka-tr | gemma3-27b | 0.045 | 0.275 | 40 | 0.176 | 0.524 | 21 |
+| ka-tr | phi4 | 0.053 | 0.167 | 36 | 0.167 | 0.600 | 10 |
+| ka-tr | jev-1.14 | 0.028 | 0.100 | 40 | 0.250 | 0.667 | 6 |
 
-Reviewer × main judge (gemini-3.8-flash) final votes, tr→ka (rows: reviewer; columns: judge):
+Reviewer × main judge (gemini-3.8-flash) final votes, tr-ka (rows: reviewer; columns: judge):
 
 | reviewer \ judge | direct | pivot | tie | review |
 |---|---|---|---|---|
@@ -180,7 +186,20 @@ Reviewer × main judge (gemini-3.8-flash) final votes, tr→ka (rows: reviewer; 
 | tie | 1 | 0 | 1 | 5 |
 | review | 1 | 0 | 0 | 1 |
 
-Reviewer preference over the 40 items: {'review': 2, 'direct': 12, 'tie': 7, 'pivot': 19}. Direct-vs-pivot flips (one says direct, the other pivot): 5; see `docs/error_analysis.md` §F.
+Reviewer preference over the 40 items: {'review': 2, 'direct': 12, 'tie': 7, 'pivot': 19}; judge: {'direct': 12, 'review': 16, 'tie': 2, 'pivot': 10}. Direct-vs-pivot flips (one says direct, the other pivot): 5; see `docs/error_analysis.md` §F.
+
+Reviewer × main judge (gemini-3.8-flash) final votes, ka-tr (rows: reviewer; columns: judge):
+
+| reviewer \ judge | direct | pivot | tie | review |
+|---|---|---|---|---|
+| direct | 5 | 0 | 0 | 10 |
+| pivot | 1 | 9 | 1 | 11 |
+| tie | 1 | 0 | 0 | 2 |
+| review | 0 | 0 | 0 | 0 |
+
+Reviewer preference over the 40 items: {'direct': 15, 'pivot': 22, 'tie': 3}; judge: {'review': 23, 'pivot': 9, 'direct': 7, 'tie': 1}. Direct-vs-pivot flips (one says direct, the other pivot): 1; see `docs/error_analysis.md` §F.
+
+Reading: the low 4-class κ in both directions comes mostly from the judges abstaining (`review`) on items the reviewer decided; on items both decided, the main judge and the reviewer agree well (decisive-only κ above). Real direct-vs-pivot contradictions are rare (tr→ka 5, ka→tr 1 of 40). The reviewer leans pivot in both directions, in line with BLEU for NLLB-600M.
 
 ## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)
 

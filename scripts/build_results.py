@@ -153,8 +153,9 @@ def main() -> None:
                   "so the announced \"bilingual reviewer\" is replaced per direction (a declared change): **tr→ka** is "
                   "*back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of "
                   "each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for "
-                  "non-modern Georgian letters); **ka→tr** is *reference-assisted* (Turkish candidates vs. the professional "
-                  "Turkish reference). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 "
+                  "non-modern Georgian letters); **ka→tr** is *reference-only* (the Georgian source is hidden; the reviewer compares "
+                  "the two Turkish candidates with the professional FLORES Turkish reference, so this calibrates the judge's "
+                  "meaning judgment, not its reading of Georgian). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 "
                   "verified). Caveat: the tr→ka back-translator is from the same model family as the main judge, which can "
                   "inflate that κ. 4-class κ counts `review` as a label; the decisive-only κ keeps the items where both the "
                   "reviewer and the judge chose direct, pivot or tie.", "",
@@ -167,14 +168,20 @@ def main() -> None:
                     sd = k.get("secondary_mutually_decisive") or {}
                     L.append(f"| {d} | {j} | {f3(k.get('kappa'))} | {f3(k.get('raw_agreement'))} | {k.get('n_scored', h['n_shared'])} | "
                              f"{f3(sd.get('kappa'))} | {f3(sd.get('raw_agreement'))} | {sd.get('n', '')} |")
-            ca = load(RUNS / "calibration_nllb600m_20261211" / "calibration_disagreements_20261213.json")
-            if ca:
-                L += ["", "Reviewer × main judge (gemini-3.8-flash) final votes, tr→ka (rows: reviewer; columns: judge):", "",
+            for d in DIRS:
+                ca = load(RUNS / "calibration_nllb600m_20261211" / f"calibration_disagreements_{d}_20261213.json")
+                if not ca:
+                    continue
+                L += ["", f"Reviewer × main judge (gemini-3.8-flash) final votes, {d} (rows: reviewer; columns: judge):", "",
                       "| reviewer \\ judge | " + " | ".join(ca["labels"]) + " |", "|---" * (len(ca["labels"]) + 1) + "|"]
                 for r in ca["labels"]:
                     L.append(f"| {r} | " + " | ".join(str(ca["confusion"][r][c]) for c in ca["labels"]) + " |")
-                L += ["", f"Reviewer preference over the 40 items: {ca['reviewer_counts']}. Direct-vs-pivot flips (one says direct, "
-                      f"the other pivot): {len(ca['flips'])}; see `docs/error_analysis.md` §F."]
+                L += ["", f"Reviewer preference over the 40 items: {ca['reviewer_counts']}; judge: {ca['judge_counts']}. "
+                      f"Direct-vs-pivot flips (one says direct, the other pivot): {len(ca['flips'])}; see `docs/error_analysis.md` §F."]
+            L += ["", "Reading: the low 4-class κ in both directions comes mostly from the judges abstaining (`review`) on "
+                  "items the reviewer decided; on items both decided, the main judge and the reviewer agree well "
+                  "(decisive-only κ above). Real direct-vs-pivot contradictions are rare (tr→ka 5, ka→tr 1 of 40). "
+                  "The reviewer leans pivot in both directions, in line with BLEU for NLLB-600M."]
         L.append("")
 
     fg = [(d, load(RUNS / f"score_facts_graph_vs_plain_{d}_test_20261211.json")) for d in DIRS]
