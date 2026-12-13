@@ -1,0 +1,110 @@
+{
+ "direction": "tr-ka",
+ "judge": "gemini-3.8-flash",
+ "labels": [
+  "direct",
+  "pivot",
+  "tie",
+  "review"
+ ],
+ "confusion": {
+  "direct": {
+   "direct": 6,
+   "pivot": 1,
+   "tie": 0,
+   "review": 5
+  },
+  "pivot": {
+   "direct": 4,
+   "pivot": 9,
+   "tie": 1,
+   "review": 5
+  },
+  "tie": {
+   "direct": 1,
+   "pivot": 0,
+   "tie": 1,
+   "review": 5
+  },
+  "review": {
+   "direct": 1,
+   "pivot": 0,
+   "tie": 0,
+   "review": 1
+  }
+ },
+ "reviewer_counts": {
+  "review": 2,
+  "direct": 12,
+  "tie": 7,
+  "pivot": 19
+ },
+ "judge_counts": {
+  "direct": 12,
+  "review": 16,
+  "tie": 2,
+  "pivot": 10
+ },
+ "flips": [
+  {
+   "item_id": "flores_test_0036",
+   "reviewer": "pivot",
+   "judge": "direct",
+   "source": "Güneşin, diğer yıldızlar gibi temel prensiplerle hareket ettiğini keşfettiler: Sistemdeki bütün yıldızların etkinliklerinde, parlaklıklarından ve yörüngelerinden güç aldığını başka hiçbir şeyden güç almadıklarını keşfettiler.",
+   "direct_output": "მათ აღმოაჩინეს, რომ მზე ისევე მოძრაობს, როგორც სხვა ვარსკვლავები: ისინი აღმოაჩინეს, რომ ყველა ვარსკვლავი სისტემაში არაფრისგან არ იღებს ძალას, გარდა იმისა, რომ ის იმოქმედებს მისი ბრწყინვალებისა და ორბიტებისგან.",
+   "pivot_output": "ისინი აღმოაჩინეს, რომ მზე, ისევე როგორც სხვა ვარსკვლავები, მოძრაობს ძირითად პრინციპებზე: რომ სისტემის ყველა ვარსკვლავი მხოლოდ მათ საქმიანობას, ბრწყინვალებასა და ორბიტებს ემსახურება.",
+   "direct_backtranslation": "Onlar keşfettiler ki, güneş aynı şekilde hareket ediyor, diğer yıldızlar gibi: onlar keşfettiler ki, bütün yıldız sistemde hiçbir şeyden almıyor gücü, şunun dışında ki, o etki edecek onun parlaklığından ve yörüngelerinden.",
+   "pivot_backtranslation": "Onlar keşfettiler ki, Güneş, tıpkı diğer yıldızlar gibi, temel prensipler üzerinde hareket ediyor: ki sistemin tüm yıldızı sadece onların faaliyetine, parlaklığına ve yörüngelerine hizmet ediyor.",
+   "reference": "როგორც მათ აღმოაჩინეს, მზე მოქმედებდა სხვა ვარსკვლავების მსგავსი პრინციპით: ვარსკვლავების მოქმედება სისტემაში მათი სიკაშკაშით და როტაციით და სხვა არაფრით არის განპირობებული.",
+   "judge_reference_round_evidence": "The human reference accurately renders the core meaning of the second clause ('güç aldığını başka hiçbir şeyden güç almadıklarını' as 'და სხვა არაფრით არის განპირობებული'), confirming the intended meaning of power/causation from brightness and orbits. This corroborates Candidate A's attempt over Candidate B's distortion ('ემსახურება')."
+  },
+  {
+   "item_id": "flores_test_0045",
+   "reviewer": "pivot",
+   "judge": "direct",
+   "source": "Yorumu sorulduğunda Miller, \"Mike duruşma sırasında çok konuşuyor... Ben hazırlanıyordum o yüzden ne dediğini tam olarak duyamadım,\" dedi.",
+   "direct_output": "როდესაც მილერს კომენტარი ჰკითხეს, მან თქვა, რომ \"მაიკი ბევრს ლაპარაკობს სასამართლო პროცესის დროს... მე მომზადებული ვიყავი, ამიტომ ვერ მოვისმინე ის, რაც მან თქვა\".",
+   "pivot_output": "როდესაც მის კომენტარს ჰკითხეს, მილერმა თქვა: \"მაიკი სასამართლო პროცესის დროს ბევრს ლაპარაკობს... ვამზადებდი, ამიტომ ვერ ვუსმენდი ზუსტად იმას, რაც თქვა\".",
+   "direct_backtranslation": "Miller'a yorum sorulduğunda, o söyledi ki, \"Mike mahkeme süreci sırasında çok konuşuyor... Ben hazırlanmış idim, bu yüzden duyamadım onun söylediği şeyi\".",
+   "pivot_backtranslation": "Onun yorumunu sorduklarında, Miller dedi: \"Mike mahkeme süreci sırasında çok konuşuyor... Hazırlıyordum, bu yüzden tam olarak söylediği şeyi dinleyemedim.\"",
+   "reference": "მილერმა, როდესაც მას კომენტარის გაკეთება სთხოვეს, აღნიშნა: „მაიკი სხდომის დროს ბევრს ლაპარაკობს... მე მომზადების პროცესში ვიყავი, ამიტომ ნამდვილად არ ვუსმენდი მის საუბარს“.",
+   "judge_reference_round_evidence": "The human reference accurately translates the source, capturing 'hazırlanıyordum' as an ongoing action ('მომზადების პროცესში ვიყავი'), while Candidate A uses a transitive verb without an object ('ვამზადებდი') and Candidate B alters the aspect to a completed state ('მომზადებული ვიყავი'). The reference confirms the intended meaning and structure without conflicting with the source."
+  },
+  {
+   "item_id": "flores_test_0054",
+   "reviewer": "pivot",
+   "judge": "direct",
+   "source": "78 önerisinden ilki, bu yılın sonuna kadar Irak'ın sınırlarının düşman müdahalesine karşı korunması ve komşularıyla diplomatik ilişkilerin yeniden kurulmasını sağlamak için yeni bir diplomatik inisiyatifin alınmasıdır.",
+   "direct_output": "78 წინადადებადან პირველი არის ახალი დიპლომატიური ინიციატივის მიღება მიმდინარე წლის ბოლომდე, რათა ერაყის საზღვრები მტრის ჩარევისგან დაცული იყოს და მისი მეზობლებთან დიპლომატიური ურთიერთობები აღდგეს.",
+   "pivot_output": "78 წინადადებადან პირველი არის ახალი დიპლომატიური ინიციატივის მიღება, რომელიც ერაყის საზღვრებს მტრის ჩარევისგან დაიცავს და მიმდინარე წლის ბოლომდე მისი მეზობლებთან დიპლომატიური ურთიერთობები აღადგენს.",
+   "direct_backtranslation": "78 öneriden birincisi, mevcut yılın sonuna kadar yeni diplomatik girişimin kabul edilmesidir, ki Irak'ın sınırları düşmanın müdahalesinden korunmuş olsun ve onun komşularıyla diplomatik ilişkileri yeniden tesis edilsin.",
+   "pivot_backtranslation": "78 öneriden birincisi, Irak'ın sınırlarını düşmanın müdahalesinden koruyacak ve mevcut yılın sonuna kadar onun komşularıyla diplomatik ilişkileri yeniden kuracak olan yeni bir diplomatik girişimin kabul edilmesidir.",
+   "reference": "ამ წლის დასრულებამდე მტრის შეტევებისგან ერაყის საზღვრების დაცვისთვის ახალი დიპლომატიური ინიციატივის აღება და მეზობელ ქვეყნებთან დიპლომატიური კავშირების აღდგენა უნდა მოესწროს, რაც 78 რეკომენდაციას შორის უპირველესს წარმოადგენს.",
+   "judge_reference_round_evidence": "The reference faithfully conveys the source's meaning and scope. Candidate A accurately reflects the intended syntax and meaning, whereas Candidate B contains a grammatical error ('აღადგენს' used transitively instead of passively) and misplaces the time modifier."
+  },
+  {
+   "item_id": "flores_test_0177",
+   "reviewer": "pivot",
+   "judge": "direct",
+   "source": "Son skor tek puan farklı bir galibiyetti. 21-20 ile All Blacks'in 15 maçlık galibiyet serisi sonlanmış oldu.",
+   "direct_output": "ბოლო ანგარიში ერთი ქულით განსხვავებული გამარჯვება იყო. 21-20-ით დასრულდა All Blacks-ის 15-მატჩიანი სერია.",
+   "pivot_output": "საბოლოო ანგარიში იყო ერთი ქულიანი გამარჯვება, რომელიც დასრულდა All Blacks-ის 15 თამაშის გამარჯვების სერია 21-20 ანგარიშით.",
+   "direct_backtranslation": "Son skor bir puanla farklı galibiyet idi. 21-20 ile sona erdi [All Blacks]'in 15 maçlık serisi.",
+   "pivot_backtranslation": "Nihai skor bir puanlı galibiyet idi, ki sona erdi [All Blacks]'in 15 maçın galibiyet serisi 21-20 skorla.",
+   "reference": "საბოლოო ანგარიში იყო ერთქულიანი სხვაობით გამარჯვება, All Blacks-ის 15 მატჩიანი გამარჯვების სერია 21 და 20-ით დაასრულა.",
+   "judge_reference_round_evidence": "The human reference accurately conveys all elements from the Turkish source, including the one-point difference ('ერთქულიანი სხვაობით') and the ending of the 15-match winning streak. It contains no factual errors and corroborates the overall semantic structure of the source."
+  },
+  {
+   "item_id": "flores_test_0192",
+   "reviewer": "direct",
+   "judge": "pivot",
+   "source": "Neticelerin gelmesinin ardından Gingrich, Santorum'a övgüsünü sundu fakat adına Iowa'da Gingrich aleyhine olumsuz kampanya reklamları yayınlanan Romney'e sert laflar etti.",
+   "direct_output": "შედეგების შემდეგ, გინგირიხმა სანტორუმს მიანიჭა წილები, მაგრამ მისი სახელით მკაცრად მიმართა რომნიმ, რომელმაც იოვაში გინგირიხის წინააღმდეგ უარყოფითი კამპანიის რეკლამები გაავრცელა.",
+   "pivot_output": "შედეგების შემდეგ, გინგრიჩმა სანტორუმს პატივი მიაგო, მაგრამ მკაცრად ისაუბრა რომნეის სახელით, რომელმაც იოვაში გინგრიჩის წინააღმდეგ უარყოფითი კამპანიის რეკლამები გაავრცელა.",
+   "direct_backtranslation": "Sonuçlardan sonra, Gingirikh Santorum'a paylar atfetti, ama onun adıyla sertçe hitap etti Romney, ki o Iova'da Gingirikh'e karşı olumsuz kampanya reklamları yaydı.",
+   "pivot_backtranslation": "Sonuçlardan sonra, Gingrich Santorum'a saygı gösterdi, ama Romney'nin adıyla sertçe konuştu, ki o İova'da Gingrich'e karşı olumsuz kampanya reklamları yaydı.",
+   "reference": "შედეგების მიღების შემდეგ, გინგრიჩმა სანტურუმი აქო, თუმცა მკაცრი იყო რომნის მიმართ, რომლის გამოც აიოვას ეთერში გინგრიჩის წინააღმდეგ ნეგატიური სარეკლამო კამპანია წარიმართა.",
+   "judge_reference_round_evidence": "The reference accurately reflects the source's meaning that Gingrich praised Santorum but spoke harshly towards Romney ('რომნის მიმართ'), whereas both candidates distort the agency and syntax (e.g., claiming Romney spoke or Gingrich spoke on Romney's behalf). Thus, the reference is accurate and directly corroborates the correct grammatical and factual relationships."
+  }
+ ]
+}

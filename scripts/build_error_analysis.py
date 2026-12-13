@@ -241,6 +241,29 @@ def main() -> None:
     L += ["", "Qwen3-32B picks the same letter (position) both times, so its system choice flips. That is position bias, "
           "not a judgment. See `docs/results.md` §5 for swap κ and first-position rates of every judge.", ""]
 
+    # F. Calibration disagreements (reviewer vs main judge)
+    ca_path = RUNS / "calibration_nllb600m_20261211" / "calibration_disagreements_20261213.json"
+    if ca_path.exists():
+        ca = json.loads(ca_path.read_text(encoding="utf-8"))
+        to_p = sum(f["reviewer"] == "pivot" for f in ca["flips"])
+        L += [f"## F. Calibration: where the reviewer and the main judge disagree ({ca['direction']})", "",
+              "The reviewer reads no Georgian and judged literal Turkish back-translations of the blind candidates; the main "
+              "judge reads the Georgian. Below is every item where one picked direct and the other picked pivot. "
+              f"In {to_p} of {len(ca['flips'])} the reviewer chose pivot and the judge chose direct; overall the reviewer chose "
+              f"pivot {ca['reviewer_counts'].get('pivot', 0)} times and direct {ca['reviewer_counts'].get('direct', 0)} times, "
+              f"the judge pivot {ca['judge_counts'].get('pivot', 0)} and direct {ca['judge_counts'].get('direct', 0)}. A likely "
+              "mechanism (a hypothesis, not proven on 40 items): the back-translation repairs Georgian grammar and aspect "
+              "errors on the way back to Turkish, and the pivot output, shaped by English, back-translates more smoothly. In "
+              "flores_test_0054 the judge names a Georgian grammar error in the pivot output that the back-translation hides. "
+              "So back-translation-assisted review is biased toward fluent-looking candidates; this is why the tr→ka κ is "
+              "reported as a declared deviation, not as bilingual calibration.", "",
+              "| Item | Turkish source | Direct, back-translated | Pivot, back-translated | Reviewer | Judge | Judge's reference-round evidence |",
+              "|---|---|---|---|---|---|---|"]
+        for f in ca["flips"]:
+            L.append(f"| {f['item_id']} | {esc(f['source'], 150)} | {esc(f['direct_backtranslation'], 150)} | "
+                     f"{esc(f['pivot_backtranslation'], 150)} | {f['reviewer']} | {f['judge']} | {esc(f['judge_reference_round_evidence'], 220)} |")
+        L.append("")
+
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote", OUT)
 

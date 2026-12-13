@@ -69,6 +69,9 @@ def main(path: str) -> None:
                 evidence=lab.get("evidence", ""),
                 notes=f"mode={lab.get('mode', 'reference-assisted' if direction == 'ka-tr' else 'backtranslation-assisted')}",
             ))
+        if not recs:
+            print(direction, "no labels yet")
+            continue
         recs.sort(key=lambda r: r.item_id)
         out = CAL / f"human_labels_{direction}.jsonl"
         write_jsonl(out, recs)

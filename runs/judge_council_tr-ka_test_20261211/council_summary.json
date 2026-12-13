@@ -739,5 +739,176 @@
       "p_direct_gt_pivot": 0.1456
     }
   },
-  "human_calibration": null
+  "human_calibration": {
+    "n_shared": 40,
+    "council_vs_human_source": {
+      "n_total": 40,
+      "n_scored": 40,
+      "n_missing": 0,
+      "kappa": 0.18426802621995642,
+      "undefined_reason": null,
+      "raw_agreement": 0.3,
+      "counts_rater1": {
+        "review": 29,
+        "tie": 1,
+        "direct": 4,
+        "pivot": 6
+      },
+      "counts_rater2": {
+        "review": 2,
+        "direct": 12,
+        "tie": 7,
+        "pivot": 19
+      },
+      "coverage_rater1": 0.275,
+      "coverage_rater2": 0.95,
+      "secondary_mutually_decisive": {
+        "n": 11,
+        "kappa": 0.8428571428571429,
+        "raw_agreement": 0.9090909090909091,
+        "undefined_reason": null
+      }
+    },
+    "per_judge_vs_human_source": {
+      "gemini-3.8-flash": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.24590163934426235,
+        "undefined_reason": null,
+        "raw_agreement": 0.425,
+        "counts_rater1": {
+          "direct": 12,
+          "review": 16,
+          "tie": 2,
+          "pivot": 10
+        },
+        "counts_rater2": {
+          "review": 2,
+          "direct": 12,
+          "tie": 7,
+          "pivot": 19
+        },
+        "coverage_rater1": 0.6,
+        "coverage_rater2": 0.95,
+        "secondary_mutually_decisive": {
+          "n": 23,
+          "kappa": 0.4772727272727274,
+          "raw_agreement": 0.6956521739130435,
+          "undefined_reason": null
+        }
+      },
+      "qwen3-32b": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.13116123642439437,
+        "undefined_reason": null,
+        "raw_agreement": 0.35,
+        "counts_rater1": {
+          "review": 17,
+          "pivot": 14,
+          "tie": 1,
+          "direct": 8
+        },
+        "counts_rater2": {
+          "review": 2,
+          "direct": 12,
+          "tie": 7,
+          "pivot": 19
+        },
+        "coverage_rater1": 0.575,
+        "coverage_rater2": 0.95,
+        "secondary_mutually_decisive": {
+          "n": 22,
+          "kappa": 0.3508196721311475,
+          "raw_agreement": 0.5909090909090909,
+          "undefined_reason": null
+        }
+      },
+      "gemma3-27b": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.25806451612903225,
+        "undefined_reason": null,
+        "raw_agreement": 0.425,
+        "counts_rater1": {
+          "review": 18,
+          "pivot": 10,
+          "tie": 2,
+          "direct": 10
+        },
+        "counts_rater2": {
+          "review": 2,
+          "direct": 12,
+          "tie": 7,
+          "pivot": 19
+        },
+        "coverage_rater1": 0.55,
+        "coverage_rater2": 0.95,
+        "secondary_mutually_decisive": {
+          "n": 22,
+          "kappa": 0.4797297297297297,
+          "raw_agreement": 0.6818181818181818,
+          "undefined_reason": null
+        }
+      },
+      "phi4": {
+        "n_total": 40,
+        "n_scored": 32,
+        "n_missing": 8,
+        "kappa": 0.19617224880382778,
+        "undefined_reason": null,
+        "raw_agreement": 0.34375,
+        "counts_rater1": {
+          "review": 19,
+          "tie": 3,
+          "direct": 3,
+          "pivot": 7
+        },
+        "counts_rater2": {
+          "review": 2,
+          "direct": 10,
+          "tie": 5,
+          "pivot": 15
+        },
+        "coverage_rater1": 0.40625,
+        "coverage_rater2": 0.9375,
+        "secondary_mutually_decisive": {
+          "n": 13,
+          "kappa": 0.4693877551020408,
+          "raw_agreement": 0.6923076923076923,
+          "undefined_reason": null
+        }
+      },
+      "jev-1.14": {
+        "n_total": 40,
+        "n_scored": 40,
+        "n_missing": 0,
+        "kappa": 0.041578576462297234,
+        "undefined_reason": null,
+        "raw_agreement": 0.15,
+        "counts_rater1": {
+          "direct": 5,
+          "review": 32,
+          "pivot": 3
+        },
+        "counts_rater2": {
+          "review": 2,
+          "direct": 12,
+          "tie": 7,
+          "pivot": 19
+        },
+        "coverage_rater1": 0.2,
+        "coverage_rater2": 0.95,
+        "secondary_mutually_decisive": {
+          "n": 7,
+          "kappa": 0.5172413793103448,
+          "raw_agreement": 0.7142857142857143,
+          "undefined_reason": null
+        }
+      }
+    }
+  }
 }

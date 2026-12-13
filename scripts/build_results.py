@@ -148,14 +148,33 @@ def main() -> None:
             L.append(f"| {d} | {', '.join(s.get('council_judges', s['scheduled_judges']))} | {f(r['direct'])} | {f(r['pivot'])} | {f(r['tie'])} | {f(r['review'])} | {f(n)} |")
         hc = [(d, s.get("human_calibration")) for d, s in jl]
         if any(h for _, h in hc):
-            L += ["", "Human calibration (reviewer's source decision vs. each judge's final vote; see §7 for the protocol):", "",
-                  "| Direction | Judge | κ | Agreement | n |", "|---|---|---|---|---|"]
+            L += ["", "### Human calibration", "",
+                  "Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, "
+                  "so the announced \"bilingual reviewer\" is replaced per direction (a declared change): **tr→ka** is "
+                  "*back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of "
+                  "each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for "
+                  "non-modern Georgian letters); **ka→tr** is *reference-assisted* (Turkish candidates vs. the professional "
+                  "Turkish reference). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 "
+                  "verified). Caveat: the tr→ka back-translator is from the same model family as the main judge, which can "
+                  "inflate that κ. 4-class κ counts `review` as a label; the decisive-only κ keeps the items where both the "
+                  "reviewer and the judge chose direct, pivot or tie.", "",
+                  "| Direction | Judge | κ (4-class) | Agreement | n | κ decisive-only | Agreement | n |", "|---|---|---|---|---|---|---|---|"]
             for d, h in hc:
                 if not h:
                     continue
                 rows = [("council", h["council_vs_human_source"])] + list(h["per_judge_vs_human_source"].items())
                 for j, k in rows:
-                    L.append(f"| {d} | {j} | {f3(k.get('kappa'))} | {f3(k.get('raw_agreement'))} | {k.get('n_scored', h['n_shared'])} |")
+                    sd = k.get("secondary_mutually_decisive") or {}
+                    L.append(f"| {d} | {j} | {f3(k.get('kappa'))} | {f3(k.get('raw_agreement'))} | {k.get('n_scored', h['n_shared'])} | "
+                             f"{f3(sd.get('kappa'))} | {f3(sd.get('raw_agreement'))} | {sd.get('n', '')} |")
+            ca = load(RUNS / "calibration_nllb600m_20261211" / "calibration_disagreements_20261213.json")
+            if ca:
+                L += ["", "Reviewer × main judge (gemini-3.8-flash) final votes, tr→ka (rows: reviewer; columns: judge):", "",
+                      "| reviewer \\ judge | " + " | ".join(ca["labels"]) + " |", "|---" * (len(ca["labels"]) + 1) + "|"]
+                for r in ca["labels"]:
+                    L.append(f"| {r} | " + " | ".join(str(ca["confusion"][r][c]) for c in ca["labels"]) + " |")
+                L += ["", f"Reviewer preference over the 40 items: {ca['reviewer_counts']}. Direct-vs-pivot flips (one says direct, "
+                      f"the other pivot): {len(ca['flips'])}; see `docs/error_analysis.md` §F."]
         L.append("")
 
     fg = [(d, load(RUNS / f"score_facts_graph_vs_plain_{d}_test_20261211.json")) for d in DIRS]

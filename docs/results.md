@@ -158,6 +158,30 @@ Council verdict rates (95% clustered bootstrap CIs):
 | tr-ka | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.105 [0.065, 0.149] | 0.140 [0.091, 0.192] | 0.005 [0.000, 0.016] | 0.750 [0.687, 0.809] | -0.035 [-0.107, 0.036] |
 | ka-tr | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.100 [0.060, 0.144] | 0.120 [0.076, 0.167] | 0.005 [0.000, 0.015] | 0.775 [0.716, 0.832] | -0.020 [-0.085, 0.044] |
 
+### Human calibration
+
+Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, so the announced "bilingual reviewer" is replaced per direction (a declared change): **tr→ka** is *back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for non-modern Georgian letters); **ka→tr** is *reference-assisted* (Turkish candidates vs. the professional Turkish reference). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 verified). Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ. 4-class κ counts `review` as a label; the decisive-only κ keeps the items where both the reviewer and the judge chose direct, pivot or tie.
+
+| Direction | Judge | κ (4-class) | Agreement | n | κ decisive-only | Agreement | n |
+|---|---|---|---|---|---|---|---|
+| tr-ka | council | 0.184 | 0.300 | 40 | 0.843 | 0.909 | 11 |
+| tr-ka | gemini-3.8-flash | 0.246 | 0.425 | 40 | 0.477 | 0.696 | 23 |
+| tr-ka | qwen3-32b | 0.131 | 0.350 | 40 | 0.351 | 0.591 | 22 |
+| tr-ka | gemma3-27b | 0.258 | 0.425 | 40 | 0.480 | 0.682 | 22 |
+| tr-ka | phi4 | 0.196 | 0.344 | 32 | 0.469 | 0.692 | 13 |
+| tr-ka | jev-1.14 | 0.042 | 0.150 | 40 | 0.517 | 0.714 | 7 |
+
+Reviewer × main judge (gemini-3.8-flash) final votes, tr→ka (rows: reviewer; columns: judge):
+
+| reviewer \ judge | direct | pivot | tie | review |
+|---|---|---|---|---|
+| direct | 6 | 1 | 0 | 5 |
+| pivot | 4 | 9 | 1 | 5 |
+| tie | 1 | 0 | 1 | 5 |
+| review | 1 | 0 | 0 | 1 |
+
+Reviewer preference over the 40 items: {'review': 2, 'direct': 12, 'tie': 7, 'pivot': 19}. Direct-vs-pivot flips (one says direct, the other pivot): 5; see `docs/error_analysis.md` §F.
+
 ## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)
 
 | Direction | Graph BLEU | Plain BLEU | Δ BLEU | Graph chrF++ | Plain chrF++ | Δ chrF++ |
