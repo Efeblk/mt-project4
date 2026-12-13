@@ -52,3 +52,16 @@ def test_zero_overlap_verifier_catches_leakage() -> None:
     ]
     assert verify_zero_overlap(clean_train, [], test_items)["passed"] is True
     assert verify_zero_overlap(leaked_train, [], test_items)["passed"] is False
+
+
+def test_cli_help_renders_for_every_subcommand() -> None:
+    """argparse %-formats help strings; a bare '%' (e.g. '95% CIs') crashes --help."""
+    import argparse
+
+    from mtbench.cli import build_parser
+
+    parser = build_parser()
+    assert parser.format_help()
+    subactions = [a for a in parser._actions if isinstance(a, argparse._SubParsersAction)]
+    for name, sp in subactions[0].choices.items():
+        assert sp.format_help(), name

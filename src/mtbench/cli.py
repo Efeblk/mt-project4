@@ -507,7 +507,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gr.add_argument("--skip-plain-baseline", action="store_true")
     p_gr.set_defaults(func=cmd_graph_translate)
 
-    p_cm = sub.add_parser("comet", help="Compute Unbabel COMET + clustered paired bootstrap 95% CIs")
+    p_cm = sub.add_parser("comet", help="Compute Unbabel COMET + clustered paired bootstrap 95%% CIs")
     p_cm.add_argument("--system-a", required=True)
     p_cm.add_argument("--system-b", required=True)
     p_cm.add_argument("--output-json", required=True)
