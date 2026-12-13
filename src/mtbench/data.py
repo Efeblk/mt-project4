@@ -435,5 +435,5 @@ def verify_zero_overlap(
         "train_test_overlap_count": len(train_test),
         "dev_test_overlap_count": len(dev_test),
         "train_dev_overlap_count": len(train_dev),
-        "passed": len(train_test) == 0 and len(dev_test) == 0,
+        "passed": len(train_test) == 0 and len(dev_test) == 0 and len(train_dev) == 0,
     }

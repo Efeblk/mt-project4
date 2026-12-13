@@ -2,6 +2,8 @@
 
 FLORES-200 devtest, N = 1,012 per direction, 281 article clusters. Beam 4 for every system. BLEU uses sacrebleu `tok:flores200`; chrF++ is `nc:6,nw:2`. Brackets are 95% article-clustered paired-bootstrap CIs (10,000 resamples). `*` = the CI of the difference excludes 0.
 
+**Primary vs. exploratory.** The pre-planned comparison is §1 for NLLB-600M (direct vs. English pivot, both directions) and the judge/calibration results in §5. Everything else (other models, adapters, ablations, decoding bans, beam sizes, other pivot languages) was added after the baseline was frozen and run on the same devtest; it is exploratory, and none of it is proposed as a tuned system. The CIs are pointwise: there is no multiple-comparison correction across the roughly 90 comparisons on this page, so a single `*` near the edge (e.g. a CI ending at -0.02) is weak evidence. A non-significant difference is not evidence that two systems are equal.
+
 ## 1. Direct vs. English pivot, per model and direction
 
 | Model | Direction | Direct BLEU | Pivot BLEU | Δ BLEU (D−P) | Direct chrF++ | Pivot chrF++ | Δ chrF++ (D−P) |
@@ -12,6 +14,15 @@ FLORES-200 devtest, N = 1,012 per direction, 281 article clusters. Beam 4 for ev
 | NLLB-200-3.3B (scale-up) | ka-tr | 23.49 [22.49, 24.49] | 24.86 [23.81, 25.91] | -1.36 [-2.09, -0.64] * | 43.47 [42.67, 44.29] | 44.76 [43.93, 45.58] | -1.28 [-1.87, -0.70] * |
 | MADLAD-400-3B-MT (T5 target tags) | tr-ka | 4.26 [3.54, 5.02] | 4.90 [4.15, 5.70] | -0.64 [-1.18, -0.12] * | 14.51 [13.47, 15.60] | 16.14 [15.08, 17.25] | -1.63 [-2.37, -0.94] * |
 | MADLAD-400-3B-MT (T5 target tags) | ka-tr | 2.86 [2.40, 3.38] | 17.88 [16.40, 19.46] | -15.02 [-16.55, -13.58] * | 18.02 [17.06, 19.05] | 38.56 [37.35, 39.75] | -20.54 [-21.82, -19.23] * |
+
+Does the route gap change with model size? Interaction = (direct − pivot) at 3.3B minus (direct − pivot) at 600M, BLEU, one cluster draw shared by all four systems (`scripts/extra_stats.py`):
+
+| Direction | Gap at 600M | Gap at 3.3B | Change [95% CI] |
+|---|---|---|---|
+| tr-ka | -1.35 | +0.97 | +2.32 [+1.44, +3.24] * |
+| ka-tr | -1.15 | -1.36 | -0.21 [-1.08, +0.67] |
+
+In tr→ka the winner flips with size and the change itself is significant; in ka→tr the pivot wins at both sizes. The two checkpoints differ in more than size (the 600M model is distilled), so this shows the flip, not that parameter count causes it.
 
 ## 2. FARABI-style LoRA adapter on frozen NLLB-600M vs. NLLB-600M direct (Bonus #2)
 
@@ -27,7 +38,7 @@ Same adapter recipe on frozen NLLB-3.3B (scale check):
 | tr-ka | 28.96 [28.05, 29.88] | 29.54 [28.63, 30.43] | -0.57 [-1.06, -0.09] * | 28.57 [27.51, 29.62] | +0.40 [-0.41, +1.22] | -0.05 [-0.46, +0.38] |
 | ka-tr | 24.84 [23.83, 25.83] | 23.49 [22.49, 24.49] | +1.34 [+0.82, +1.86] * | 24.86 [23.81, 25.91] | -0.02 [-0.79, +0.74] | +1.54 [+1.17, +1.92] * |
 
-3.3B adapter: rank 16, 9,437,184 trainable params (0.2813% of 3,354,300,416); same data, epochs, learning rate and seed as the 600M adapter; train 16 min.
+3.3B adapter (decoded on a Colab A100; the 3.3B baselines on an L4, see the hardware check in §8): rank 16, 9,437,184 trainable params (0.2813% of 3,354,300,416); same data, epochs, learning rate and seed as the 600M adapter; train 16 min.
 
 Adapter: rank 16, alpha 16, modules q_proj, v_proj, 2,359,296 trainable params (0.3821% of 617,433,088); 28,290 bidirectional license-clean OPUS examples, 2 epochs, seed 20261209.
 
@@ -113,20 +124,20 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 
 ## 5. LLM judges: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot
 
-200 shared FLORES devtest items per direction. Each round is a fresh, stateless request; the A/B order is balanced per item and the swap round flips it. A judge's vote counts only if it picks the same system before and after the swap and the reference round shows no material conflict; otherwise `review`. Main LLM judge = gemini-3.8-flash. Jev (TypeSafe, jev-1.14.0) is reported next to it and abstains to `review` when its top probability is below 0.67; it does not vote in the council. Council = strict majority of the LLM judges.
+200 shared FLORES devtest items per direction. Each round is a fresh, stateless request; the A/B order is balanced per item and the swap round flips it. A judge's vote counts only if it picks the same system before and after the swap and the reference round shows no material conflict; otherwise `review`. Main LLM judge = gemini-3.8-flash. Jev (TypeSafe, jev-1.14.0) is reported next to it and abstains to `review` when its top probability is below 0.67; it does not vote in the council. Council = strict majority of the LLM judges. 'Picks first position' is the share of A/B choices in the blind and swap rounds that went to the first-shown candidate, with an article-clustered 95% CI; 0.5 = no preference. Gemini has a small but real first-position preference (54%); the swap rule sends the inconsistent items to `review`, so it does not reach the final votes. Round 3 is a conflict screen: it reports whether the reference conflicts with the chosen candidate, not a fresh A/B choice. Jev's 0.67 abstention threshold is applied in rounds 1–2 only.
 
 | Direction | Judge | Items voted | Swap κ | Swap agreement | Picks first position | Votes: direct / pivot / tie / review / format failure | Net direct − pivot (95% CI) |
 |---|---|---|---|---|---|---|---|
-| tr-ka | gemini-3.8-flash | 200 | 0.725 | 0.835 | 0.539 | 51 / 64 / 6 / 79 / 0 | -0.065 [-0.164, 0.036] |
-| tr-ka | qwen3-32b | 200 | 0.187 | 0.530 | 0.675 | 47 / 52 / 4 / 97 / 0 | -0.025 [-0.123, 0.072] |
-| tr-ka | gemma3-27b | 200 | 0.093 | 0.535 | 0.691 | 46 / 55 / 2 / 97 / 0 | -0.045 [-0.141, 0.054] |
-| tr-ka | phi4 | 149 | 0.050 | 0.430 | 0.749 | 20 / 19 / 2 / 108 / 51 | 0.007 [-0.077, 0.090] |
-| tr-ka | jev-1.14 | 200 | 0.598 | 0.730 | 0.463 | 21 / 22 / 0 / 157 / 0 | -0.005 [-0.069, 0.062] |
-| ka-tr | gemini-3.8-flash | 200 | 0.708 | 0.820 | 0.545 | 35 / 49 / 8 / 108 / 0 | -0.070 [-0.160, 0.020] |
-| ka-tr | qwen3-32b | 200 | -0.106 | 0.405 | 0.773 | 36 / 40 / 3 / 121 / 0 | -0.020 [-0.104, 0.065] |
-| ka-tr | gemma3-27b | 200 | 0.080 | 0.535 | 0.703 | 45 / 58 / 1 / 96 / 0 | -0.065 [-0.165, 0.036] |
-| ka-tr | phi4 | 175 | 0.188 | 0.526 | 0.553 | 27 / 29 / 3 / 116 / 25 | -0.011 [-0.095, 0.070] |
-| ka-tr | jev-1.14 | 200 | 0.538 | 0.710 | 0.474 | 12 / 20 / 1 / 167 / 0 | -0.040 [-0.095, 0.014] |
+| tr-ka | gemini-3.8-flash | 200 | 0.725 | 0.835 | 0.539 [0.519, 0.561] | 51 / 64 / 6 / 79 / 0 | -0.065 [-0.164, 0.036] |
+| tr-ka | qwen3-32b | 200 | 0.187 | 0.530 | 0.675 [0.638, 0.713] | 47 / 52 / 4 / 97 / 0 | -0.025 [-0.123, 0.072] |
+| tr-ka | gemma3-27b | 200 | 0.093 | 0.535 | 0.691 [0.651, 0.731] | 46 / 55 / 2 / 97 / 0 | -0.045 [-0.141, 0.054] |
+| tr-ka | phi4 | 149 | 0.050 | 0.430 | 0.749 [0.706, 0.791] | 20 / 19 / 2 / 108 / 51 | 0.007 [-0.077, 0.090] |
+| tr-ka | jev-1.14 | 200 | 0.598 | 0.730 | 0.463 [0.433, 0.494] | 21 / 22 / 0 / 157 / 0 | -0.005 [-0.069, 0.062] |
+| ka-tr | gemini-3.8-flash | 200 | 0.708 | 0.820 | 0.545 [0.525, 0.565] | 35 / 49 / 8 / 108 / 0 | -0.070 [-0.160, 0.020] |
+| ka-tr | qwen3-32b | 200 | -0.106 | 0.405 | 0.773 [0.734, 0.813] | 36 / 40 / 3 / 121 / 0 | -0.020 [-0.104, 0.065] |
+| ka-tr | gemma3-27b | 200 | 0.080 | 0.535 | 0.703 [0.667, 0.740] | 45 / 58 / 1 / 96 / 0 | -0.065 [-0.165, 0.036] |
+| ka-tr | phi4 | 175 | 0.188 | 0.526 | 0.553 [0.506, 0.599] | 27 / 29 / 3 / 116 / 25 | -0.011 [-0.095, 0.070] |
+| ka-tr | jev-1.14 | 200 | 0.538 | 0.710 | 0.474 [0.441, 0.510] | 12 / 20 / 1 / 167 / 0 | -0.040 [-0.095, 0.014] |
 
 Pairwise Cohen's κ between judges (final votes, items both judges voted on):
 
@@ -162,22 +173,26 @@ Council verdict rates (95% clustered bootstrap CIs):
 
 ### Human calibration
 
-Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, so the announced "bilingual reviewer" is replaced per direction (a declared change): **tr→ka** is *back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for non-modern Georgian letters); **ka→tr** is *reference-only* (the Georgian source is hidden; the reviewer compares the two Turkish candidates with the professional FLORES Turkish reference, so this calibrates the judge's meaning judgment, not its reading of Georgian). Labels were given on the blind A/B sheet before the hidden key was opened (SHA-256 verified). Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ. 4-class κ counts `review` as a label; the decisive-only κ keeps the items where both the reviewer and the judge chose direct, pivot or tie.
+Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, so the announced "bilingual reviewer" is replaced per direction (a declared change): **tr→ka** is *back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for non-modern Georgian letters); **ka→tr** is *reference-only* (the Georgian source is hidden; the reviewer compares the two Turkish candidates with the professional FLORES Turkish reference, so this calibrates the judge's meaning judgment, not its reading of Georgian). Neither direction is independent bilingual calibration.
 
-| Direction | Judge | κ (4-class) | Agreement | n | κ decisive-only | Agreement | n |
-|---|---|---|---|---|---|---|---|
-| tr-ka | council | 0.158 | 0.275 | 40 | 0.800 | 0.900 | 10 |
-| tr-ka | gemini-3.8-flash | 0.246 | 0.425 | 40 | 0.477 | 0.696 | 23 |
-| tr-ka | qwen3-32b | 0.131 | 0.350 | 40 | 0.351 | 0.591 | 22 |
-| tr-ka | gemma3-27b | 0.258 | 0.425 | 40 | 0.480 | 0.682 | 22 |
-| tr-ka | phi4 | 0.107 | 0.250 | 32 | 0.231 | 0.600 | 10 |
-| tr-ka | jev-1.14 | 0.042 | 0.150 | 40 | 0.517 | 0.714 | 7 |
-| ka-tr | council | 0.091 | 0.175 | 40 | 0.778 | 0.875 | 8 |
-| ka-tr | gemini-3.8-flash | 0.196 | 0.350 | 40 | 0.669 | 0.824 | 17 |
-| ka-tr | qwen3-32b | 0.079 | 0.275 | 40 | 0.337 | 0.611 | 18 |
-| ka-tr | gemma3-27b | 0.045 | 0.275 | 40 | 0.176 | 0.524 | 21 |
-| ka-tr | phi4 | 0.053 | 0.167 | 36 | 0.167 | 0.600 | 10 |
-| ka-tr | jev-1.14 | 0.028 | 0.100 | 40 | 0.250 | 0.667 | 6 |
+Sample: the 40 items per direction are the first 40 IDs of the 200-item judge sample. FLORES devtest is ordered by source, so all 40 are Wikinews (32 articles); Wikibooks and Wikivoyage are not covered. Blinding: labels were given on the blind A/B page, and the hidden key was opened only for the import (SHA-256 verified, so the key was not changed). The SHA-256 does not prove blindness: the judge round files committed before the labels were given contain each item's A/B mapping, so the mapping was recoverable from the repository; the reviewer did not consult them, but the repository cannot show that. Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ.
+
+4-class κ counts `review` as a label and is the primary number. Decisive-only κ keeps the items where both the reviewer and the judge chose direct, pivot or tie; that subset is selected by both raters' willingness to decide, so it says nothing about the items the judge abstained on. Brackets: 95% article-clustered bootstrap CIs (10,000 resamples); resamples where κ is undefined are dropped (count in the last column).
+
+| Direction | Judge | κ (4-class) [95% CI] | Agreement | n | Judge decides | κ decisive-only [95% CI] | Agreement | n | Undefined resamples |
+|---|---|---|---|---|---|---|---|---|---|
+| tr-ka | council | 0.158 [0.052, 0.270] | 0.275 | 40 | 25% | 0.800 [0.286, 1.000] | 0.900 | 10 | 67 |
+| tr-ka | gemini-3.8-flash | 0.246 [0.090, 0.397] | 0.425 | 40 | 60% | 0.477 [0.180, 0.765] | 0.696 | 23 | 0 |
+| tr-ka | qwen3-32b | 0.131 [-0.030, 0.290] | 0.350 | 40 | 57% | 0.351 [0.040, 0.633] | 0.591 | 22 | 0 |
+| tr-ka | gemma3-27b | 0.258 [0.097, 0.410] | 0.425 | 40 | 55% | 0.480 [0.134, 0.769] | 0.682 | 22 | 0 |
+| tr-ka | phi4 | 0.107 [0.011, 0.210] | 0.250 | 32 | 31% | 0.231 [-0.186, 0.714] | 0.600 | 10 | 34 |
+| tr-ka | jev-1.14 | 0.042 [-0.057, 0.126] | 0.150 | 40 | 20% | 0.517 [0.000, 1.000] | 0.714 | 7 | 161 |
+| ka-tr | council | 0.091 [0.015, 0.188] | 0.175 | 40 | 20% | 0.778 [0.333, 1.000] | 0.875 | 8 | 159 |
+| ka-tr | gemini-3.8-flash | 0.196 [0.080, 0.342] | 0.350 | 40 | 42% | 0.669 [0.333, 1.000] | 0.824 | 17 | 0 |
+| ka-tr | qwen3-32b | 0.079 [-0.042, 0.222] | 0.275 | 40 | 45% | 0.337 [0.000, 0.714] | 0.611 | 18 | 0 |
+| ka-tr | gemma3-27b | 0.045 [-0.071, 0.178] | 0.275 | 40 | 52% | 0.176 [-0.124, 0.487] | 0.524 | 21 | 0 |
+| ka-tr | phi4 | 0.053 [-0.063, 0.167] | 0.167 | 36 | 28% | 0.167 [-0.522, 0.783] | 0.600 | 10 | 11 |
+| ka-tr | jev-1.14 | 0.028 [-0.033, 0.093] | 0.100 | 40 | 15% | 0.250 [-0.500, 1.000] | 0.667 | 6 | 482 |
 
 Reviewer × main judge (gemini-3.8-flash) final votes, tr-ka (rows: reviewer; columns: judge):
 
@@ -201,7 +216,7 @@ Reviewer × main judge (gemini-3.8-flash) final votes, ka-tr (rows: reviewer; co
 
 Reviewer preference over the 40 items: {'direct': 15, 'pivot': 22, 'tie': 3}; judge: {'review': 23, 'pivot': 9, 'direct': 7, 'tie': 1}. Direct-vs-pivot flips (one says direct, the other pivot): 1; see `docs/error_analysis.md` §F.
 
-Reading: the low 4-class κ in both directions comes mostly from the judges abstaining (`review`) on items the reviewer decided; on items both decided, the main judge and the reviewer agree well (decisive-only κ above). Real direct-vs-pivot contradictions are rare (tr→ka 5, ka→tr 1 of 40). The reviewer leans pivot in both directions, in line with BLEU for NLLB-600M.
+Reading: 4-class κ is low (main judge 0.25 / 0.20) and its CIs are wide. Most disagreement is the judge abstaining (`review`) on items the reviewer decided: the main judge decides 60% (tr→ka) and 43% (ka→tr) of the 40 items, the reviewer 95% and 100%. Where both decided, agreement is higher (decisive-only κ 0.48 / 0.67, CIs from about 0.2–0.3 up to 0.8–1.0), and direct-vs-pivot contradictions are rare (5 and 1 of 40). With n = 40 per direction from one non-bilingual reviewer, this is a consistency check of the judge's meaning judgments, not a validation of the judge.
 
 ## 6. Facts as a graph (Bonus #5): graph-first vs. plain LLM translation (Qwen3-32B, 50 items)
 
@@ -223,7 +238,7 @@ Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_w
 
 ## 8. Where does the pivot lose? Oracle pivot and other pivot languages
 
-*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output, so the gap oracle − pivot is the price of pass-1 errors. *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or `azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot for NLLB-600M (all runs on the same local GPU). For NLLB-3.3B the official pivot was decoded on a Colab A100 and the ablations on a Colab L4, so the 3.3B Δs are against the English pivot re-decoded on the L4 (the control row). The control turned out byte-identical to the official A100 run (0/1012 outputs differ in either direction, same bf16 and batch size), so there is no hardware confound.
+*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output. The gain oracle − pivot is an optimistic diagnostic of what pass-1 errors cost, not a clean measurement (see the caveat below the table). *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or `azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot. NLLB-600M: all runs on the same local RTX 4070 SUPER. NLLB-3.3B: the official runs (2026-12-11) and these ablations (2026-12-13) were all decoded on a Colab L4; the control row re-decodes the English pivot in the ablation session and is byte-identical to the official run (0/1012 outputs differ in either direction).
 
 | Model | Direction | Route | Pass-1 BLEU vs human pivot text | BLEU | Δ BLEU vs English pivot | Δ chrF++ | Δ COMET | Archaic letters | Decodes to Bulgarian |
 |---|---|---|---|---|---|---|---|---|---|
@@ -250,7 +265,9 @@ Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_w
 | nllb3.3b | ka-tr | Russian pivot | 27.09 | 22.44 [21.43, 23.45] | -2.42 [-3.12, -1.71] * | -2.33 [-2.91, -1.74] * | -0.0077 [-0.0114, -0.0040] * |  |  |
 | nllb3.3b | ka-tr | Azerbaijani pivot | 19.01 | 21.68 [20.63, 22.74] | -3.17 [-3.92, -2.44] * | -3.21 [-3.83, -2.59] * | -0.0147 [-0.0191, -0.0106] * |  |  |
 
-Δ for the *direct* row is direct − English pivot (the §1 comparison). Caveat for the oracle row: FLORES-200 was translated *from* English, so the human English is the original that both the Turkish and the Georgian references were made from. The oracle gain is therefore an upper bound on what a perfect pass 1 would buy, not a pure measure of pass-1 error. The pseudo-Georgian columns are the cleaner evidence: the oracle pivot still writes Bulgarian in Georgian letters, so the bug lives in the English→Georgian pass itself.
+Δ for the *direct* row is direct − English pivot (the §1 comparison). Caveat for the oracle row: FLORES-200 was translated *from* English, so the human English is the original that both the Turkish and the Georgian references were made from. The oracle gain is therefore optimistic (pass 2 gets privileged information), not a pure measure of pass-1 error. The pseudo-Georgian columns are the cleaner evidence: the human English alone triggers Bulgarian-in-Georgian-letters, so the failure lives in the English→Georgian pass. It is not a fixed set of sentences, though: the flagged items turn over when the English input changes (NLLB-600M: 7 flagged with pass-1 English, 4 with human English, 1 shared; NLLB-3.3B: 39 and 34, 16 shared). Zero flags (Russian/Azerbaijani pivot) means the detectors found no Cyrillic-in-Georgian, not that the Georgian is correct.
+
+Hardware check: the same English inputs re-decoded on a Colab A100 (the `*-pivot-rerun` runs used as the §7 control) change 261/1012 (3.3B) and 289/1012 (600M) Georgian outputs against the official run, but corpus BLEU moves by +0.07 [-0.09, +0.22] (3.3B, A100 − L4) and -0.03 [-0.18, +0.11] (600M, A100 − RTX 4070), not significant (`runs/score_*_pivot_a100_rerun_vs_official_tr-ka_test_20261213.json`). Hardware matters for exact strings, not for the corpus scores. The NLLB-3.3B LoRA adapter (§2) was decoded on an A100 and its 3.3B baseline on an L4; its deltas (-0.57 / +1.34 BLEU) are several times this drift.
 
 ### 8b. Does the route winner depend on beam size? (NLLB-600M)
 
@@ -265,7 +282,7 @@ Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_w
 
 ## 9. Full fine-tune vs. LoRA adapter on NLLB-600M (Bonus #2), and what tuning does to the English pivot
 
-Same training data (license-clean OPUS tr↔ka, 28,290 pairs, both directions with NLLB source/target tags), same 2 epochs and dev-loss checkpoint selection. Full fine-tune: every weight trained (fp32 master weights, bf16 autocast, Adafactor, lr 5e-5). 615M trainable parameters, best dev loss 1.559 (LoRA: 1.895).
+Same training data (license-clean OPUS tr↔ka, 14,145 pairs = 28,290 directional examples with NLLB source/target tags), same 2 epochs and dev-loss checkpoint selection. Full fine-tune: every weight trained (fp32 master weights, bf16 autocast, Adafactor, lr 5e-5). 615M trainable parameters, best dev loss 1.559 (LoRA: 1.895).
 
 | Direction | Full-FT BLEU | Δ vs base direct | Δ vs LoRA | Δ vs English pivot | Δ COMET vs base direct |
 |---|---|---|---|---|---|
@@ -287,8 +304,8 @@ Forgetting check: the tuned models run the *English pivot* route too. Pass 1 (X�
 
 | Direction | Judge | Items voted | Swap κ | Picks first position | Votes: direct / pivot / tie / review | Net direct − pivot (95% CI) |
 |---|---|---|---|---|---|---|
-| tr-ka | gemini-3.8-flash | 200 | 0.797 | 0.527 | 62 / 62 / 12 / 64 | 0.000 [-0.102, 0.104] |
-| tr-ka | jev-1.14 | 200 | 0.605 | 0.456 | 29 / 19 / 3 / 149 | 0.050 [-0.020, 0.122] |
-| ka-tr | gemini-3.8-flash | 200 | 0.686 | 0.562 | 40 / 58 / 11 / 91 | -0.090 [-0.190, 0.005] |
-| ka-tr | jev-1.14 | 200 | 0.473 | 0.458 | 16 / 18 / 3 / 163 | -0.010 [-0.070, 0.049] |
+| tr-ka | gemini-3.8-flash | 200 | 0.797 | 0.527 [0.507, 0.548] | 62 / 62 / 12 / 64 | 0.000 [-0.102, 0.104] |
+| tr-ka | jev-1.14 | 200 | 0.605 | 0.456 [0.422, 0.488] | 29 / 19 / 3 / 149 | 0.050 [-0.020, 0.122] |
+| ka-tr | gemini-3.8-flash | 200 | 0.686 | 0.562 [0.538, 0.588] | 40 / 58 / 11 / 91 | -0.090 [-0.190, 0.005] |
+| ka-tr | jev-1.14 | 200 | 0.473 | 0.458 [0.417, 0.500] | 16 / 18 / 3 / 163 | -0.010 [-0.070, 0.049] |
 

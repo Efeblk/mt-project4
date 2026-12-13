@@ -117,7 +117,10 @@ def main() -> None:
           "Turkish and Georgian share features English lacks: formal vs. informal *you* (siz/sen ↔ თქვენ/შენ), "
           "reported evidentiality (-mış ↔ the Georgian evidential perfect), and gender-neutral third person (o ↔ ის). "
           "The pivot route has to squeeze each sentence through English. The English column shows the loss in a language "
-          "everyone in the room can read.", ""]
+          "everyone in the room can read. These losses are in the English *intermediate*. Georgian has no grammatical "
+          "gender, so when pass 2 writes real Georgian, 'he' becomes the neutral ის again; the gender loss reaches the "
+          "Georgian output only when pass 2 falls into Bulgarian (той 'he'). The 16 scenes were written for this project "
+          "and have no Georgian reference; 'fact kept' is judged by Gemini and Jev, with no human check.", ""]
     d600 = load(RUNS / f"subtitle_nllb600m-direct_tr-ka_{TS}" / "predictions.jsonl")
     p600 = load(RUNS / f"subtitle_nllb600m-pivot_tr-ka_{TS}" / "predictions.jsonl")
     checks = json.loads(sub.read_text(encoding="utf-8"))["results"] if sub.exists() else {}
@@ -153,20 +156,39 @@ def main() -> None:
         for sysid, v in s["summary"].items():
             L.append(f"| {sysid} | {v['gemini_fact_preserved']}/{v['n']} | {v['jev_fact_preserved_p_gt_0.5']}/{v['n']} | {v['gemini_is_georgian']}/{v['n']} |")
         from math import comb
-        L += ["", "Paired direct vs. pivot on the same 16 scenes (Gemini fact check; exact McNemar test on discordant scenes):", "",
-              "| Model | Direct kept, pivot lost | Pivot kept, direct lost | Exact McNemar p |", "|---|---|---|---|"]
+        mcn = lambda b_, c_: (min(1.0, 2 * sum(comb(b_ + c_, k) for k in range(0, min(b_, c_) + 1)) / 2 ** (b_ + c_))
+                              if b_ + c_ else 1.0)
+        L += ["", "Paired direct vs. pivot on the same 16 scenes, exact McNemar test on discordant scenes. 'Both Georgian' "
+              "keeps only the scenes where Gemini says both outputs are real Georgian.", "",
+              "| Model | Checker | Direct kept, pivot lost | of which pivot not Georgian | Pivot kept, direct lost | Exact p | Both Georgian: scenes | Both Georgian: discordant | Both Georgian: p |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for m in ("nllb600m", "nllb3.3b"):
-            b = c = 0
-            for sid in scenes:
-                rd, rp = checks.get(f"{m}-direct::{sid}"), checks.get(f"{m}-pivot::{sid}")
-                if not rd or not rp or "error" in rd["gemini"] or "error" in rp["gemini"]:
-                    continue
-                fd, fp = rd["gemini"]["fact_preserved"], rp["gemini"]["fact_preserved"]
-                b += fd and not fp
-                c += fp and not fd
-            n_ = b + c
-            pval = min(1.0, 2 * sum(comb(n_, k) for k in range(0, min(b, c) + 1)) / 2 ** n_) if n_ else 1.0
-            L.append(f"| {m} | {b} | {c} | {pval:.3f} |")
+            for chk in ("gemini", "jev"):
+                b = c = b_ng = 0
+                nb = bb = cb = 0
+                for sid in scenes:
+                    rd, rp = checks.get(f"{m}-direct::{sid}"), checks.get(f"{m}-pivot::{sid}")
+                    if not rd or not rp or "error" in rd["gemini"] or "error" in rp["gemini"]:
+                        continue
+                    if chk == "gemini":
+                        fd, fp = rd["gemini"]["fact_preserved"], rp["gemini"]["fact_preserved"]
+                    else:
+                        fd, fp = rd["jev"]["p_fact_preserved"] > 0.5, rp["jev"]["p_fact_preserved"] > 0.5
+                    b += fd and not fp
+                    c += fp and not fd
+                    b_ng += fd and not fp and not rp["gemini"]["is_georgian"]
+                    if rd["gemini"]["is_georgian"] and rp["gemini"]["is_georgian"]:
+                        nb += 1
+                        bb += fd and not fp
+                        cb += fp and not fd
+                L.append(f"| {m} | {chk} | {b} | {b_ng} | {c} | {mcn(b, c):.3f} | {nb} | {bb} vs {cb} | {mcn(bb, cb):.3f} |")
+        L += ["", "Reading: with Gemini as the checker the pivot loses the fact significantly more often, but most of those "
+              "scenes are the pseudo-Georgian failure of §A (the pivot output is not Georgian at all). Where both routes "
+              "wrote real Georgian the difference is small and not significant, and with Jev as the checker no difference "
+              "is significant. So on this slice the English pivot's main damage is the script failure, not lost meaning. "
+              "The failure is also far more frequent here than on FLORES: NLLB-600M pivot 8/16 scenes (50%, Wilson 95% CI "
+              "28–72%) vs. 7/1012 FLORES sentences (0.7%, 0.3–1.4%). Short informal dialogue triggers it much more often "
+              "than news and wiki text; 16 scenes is too few to say how much more."]
         L += ["", "Evidentiality (scenes 03, 12, 16) is lost on both routes: no NLLB system used the Georgian evidential "
               "perfect (e.g. ჩამონგრეულა for çökmüş); all produced the plain aorist ჩამოინგრა. The only kept case is "
               "NLLB-600M direct on scene 16, lexically, with აღმოჩნდა ('turned out'). The pivot cannot keep it at all; the "

@@ -1,0 +1,157 @@
+{
+ "rule": "Georgian side >= 0.65 Georgian letters; Turkish side >= 0.65 Latin letters, no Georgian/Cyrillic letters",
+ "splits": {
+  "adapter_train": {
+   "pairs_in": 14145,
+   "pairs_kept": 7442,
+   "examples_kept": 14884,
+   "reasons": {
+    "kept": 7442,
+    "georgian_side_not_georgian": 6654,
+    "turkish_side_not_latin": 1,
+    "turkish_side_has_georgian_or_cyrillic": 48
+   },
+   "pairs_by_corpus": {
+    "KDE4": 12605,
+    "GNOME": 536,
+    "wikimedia": 600,
+    "Tatoeba": 404
+   },
+   "kept_by_corpus": {
+    "KDE4": 5994,
+    "GNOME": 510,
+    "wikimedia": 534,
+    "Tatoeba": 404
+   },
+   "dropped_examples": {
+    "georgian_side_not_georgian": [
+     {
+      "tr": "Dario Abatianni tarafından \"LED\" Name",
+      "ka": "Comment=\" LED \"დარიო აბატიანის მიერ",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "Shintaro Matsuoka tarafından \"Basitlik\" Name",
+      "ka": "Comment=\" Simplistic \"შინტარო მაცუოკას მიერ",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "IRC İstemcisiName",
+      "ka": "GenericName=IRC საუბარი",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "KonversationName",
+      "ka": "Name=Konversation",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "Özel iletiComment",
+      "ka": "Name=ახალი შეტყობინებაComment",
+      "corpus": "KDE4"
+     }
+    ],
+    "turkish_side_not_latin": [
+     {
+      "tr": "-% 1 - >% 2 -% 3",
+      "ka": "-% 1% 2 -% 3- ს",
+      "corpus": "KDE4"
+     }
+    ],
+    "turkish_side_has_georgian_or_cyrillic": [
+     {
+      "tr": "İoseb Aleksis Kipşidze (Gürcüce: იოსებ ალექსის ძე ყიფშიძე; 25 Ağustos 1882, Rgan",
+      "ka": "იოსებ ალექსის ძე ყიფშიძე (დ. 25 აგვისტო, 1882, რგანი, ახლანდელი ჭიათურის მუნიციპ",
+      "corpus": "wikimedia"
+     },
+     {
+      "tr": "Grigol Veşapeli (Gürcüce: გრიგოლ ვეშაპელი; d.",
+      "ka": "გრიგოლ გიორგის ძე ვეშაპელი (დ.",
+      "corpus": "wikimedia"
+     },
+     {
+      "tr": "Sovyetlerle temas kurduktan sonra 5 Kasım 1924'te \"Yeni Gürcistan\" (ახალი საქართ",
+      "ka": "1916 წელს გრიგოლ ვეშაპელმა მოსკოვის უნივერსიტეტში სწავლა დაასრულა. ფლობდა რუსულ,",
+      "corpus": "wikimedia"
+     },
+     {
+      "tr": "ენციკლოპედია „საქართველო“, ტ. 1, თბ., 1997. — გვ. 304.",
+      "ka": "ენციკლოპედია „საქართველო“, ტ.",
+      "corpus": "wikimedia"
+     },
+     {
+      "tr": "Dğvani (Gürcüce: დღვანი), Acara'nın Şuahevi belediyesine bağlı bir köydür.[1] Şa",
+      "ka": "დღვანი — სოფელი საქართველოში, შუახევის მუნიციპალიტეტში, თემის ცენტრი (სოფლები: დ",
+      "corpus": "wikimedia"
+     }
+    ]
+   }
+  },
+  "adapter_dev": {
+   "pairs_in": 596,
+   "pairs_kept": 387,
+   "examples_kept": 774,
+   "reasons": {
+    "kept": 387,
+    "georgian_side_not_georgian": 206,
+    "turkish_side_has_georgian_or_cyrillic": 3
+   },
+   "pairs_by_corpus": {
+    "KDE4": 521,
+    "wikimedia": 27,
+    "Tatoeba": 48
+   },
+   "kept_by_corpus": {
+    "KDE4": 315,
+    "wikimedia": 24,
+    "Tatoeba": 48
+   },
+   "dropped_examples": {
+    "georgian_side_not_georgian": [
+     {
+      "tr": "(C) 2002- 2009 Konversation takımı",
+      "ka": "(C) 2002- 2005 Konversation გუნდი",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "Düzenleme, KDE adres defteri/ Kontact birleştirmesi",
+      "ka": "გადამუშავება, KAddressBook/ Kontact ინტეგრაცია",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "Konsole parçası görünümü",
+      "ka": "Konsole ნაწილის ხილვა",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "† (# 8224;) Kama",
+      "ka": "† (# 8224;)",
+      "corpus": "KDE4"
+     },
+     {
+      "tr": "‡ (# 8225;) İkili Kama",
+      "ka": "‡ (# 8225;)",
+      "corpus": "KDE4"
+     }
+    ],
+    "turkish_side_has_georgian_or_cyrillic": [
+     {
+      "tr": "Anton Kiziria (Gürcüce: ანტონ კიზირია; d.",
+      "ka": "ანტონ იოსების ძე კიზირია (დ. 8 იანვარი, 1914, სოფ. კოდორი, აბაშის რაიონი, — გ.",
+      "corpus": "wikimedia"
+     },
+     {
+      "tr": "Alexander Tereladze (Gürcüce: ალექსანდრე ტერელაძე; 18 Nisan 1922 - 1 Mart 1976) ",
+      "ka": "ალექსანდრე ტერელაძე (დ. 18 აპრილი, 1922 — გ. 1 მარტი, 1976) — ქართველი გეოგრაფი ",
+      "corpus": "wikimedia"
+     },
+     {
+      "tr": "Nodar Lomouri (Gürcüce: ნოდარ ლომოური; 9 Ağustos 1926, Tiflis - 3 Ağustos 2016),",
+      "ka": "ნოდარ ლომოური (დ. 9 აგვისტო, 1926, თბილისი — გ. 3 აგვისტო, 2016) — ქართველი ისტო",
+      "corpus": "wikimedia"
+     }
+    ]
+   }
+  }
+ }
+}

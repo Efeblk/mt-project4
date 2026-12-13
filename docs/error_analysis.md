@@ -63,7 +63,7 @@ NLLB-3.3B makes it starker: the English pivot is flagged on 39/1012, the oracle 
 
 ## B. What the English intermediate throws away (subtitle slice, NLLB-600M)
 
-Turkish and Georgian share features English lacks: formal vs. informal *you* (siz/sen ↔ თქვენ/შენ), reported evidentiality (-mış ↔ the Georgian evidential perfect), and gender-neutral third person (o ↔ ის). The pivot route has to squeeze each sentence through English. The English column shows the loss in a language everyone in the room can read.
+Turkish and Georgian share features English lacks: formal vs. informal *you* (siz/sen ↔ თქვენ/შენ), reported evidentiality (-mış ↔ the Georgian evidential perfect), and gender-neutral third person (o ↔ ის). The pivot route has to squeeze each sentence through English. The English column shows the loss in a language everyone in the room can read. These losses are in the English *intermediate*. Georgian has no grammatical gender, so when pass 2 writes real Georgian, 'he' becomes the neutral ის again; the gender loss reaches the Georgian output only when pass 2 falls into Bulgarian (той 'he'). The 16 scenes were written for this project and have no Georgian reference; 'fact kept' is judged by Gemini and Jev, with no human check.
 
 | Scene | Turkish source | English intermediate | What English lost | Fact kept? direct / pivot (Gemini; Jev p) |
 |---|---|---|---|---|
@@ -89,12 +89,16 @@ Facts kept per system (16 scenes; Gemini yes count, Jev p > 0.5 count, real Geor
 | madlad3b-direct | 0/16 | 3/16 | 0/16 |
 | madlad3b-pivot | 0/16 | 4/16 | 0/16 |
 
-Paired direct vs. pivot on the same 16 scenes (Gemini fact check; exact McNemar test on discordant scenes):
+Paired direct vs. pivot on the same 16 scenes, exact McNemar test on discordant scenes. 'Both Georgian' keeps only the scenes where Gemini says both outputs are real Georgian.
 
-| Model | Direct kept, pivot lost | Pivot kept, direct lost | Exact McNemar p |
-|---|---|---|---|
-| nllb600m | 7 | 0 | 0.016 |
-| nllb3.3b | 8 | 0 | 0.008 |
+| Model | Checker | Direct kept, pivot lost | of which pivot not Georgian | Pivot kept, direct lost | Exact p | Both Georgian: scenes | Both Georgian: discordant | Both Georgian: p |
+|---|---|---|---|---|---|---|---|---|
+| nllb600m | gemini | 7 | 6 | 0 | 0.016 | 8 | 1 vs 0 | 1.000 |
+| nllb600m | jev | 4 | 3 | 0 | 0.125 | 8 | 1 vs 0 | 1.000 |
+| nllb3.3b | gemini | 8 | 5 | 0 | 0.008 | 10 | 3 vs 0 | 0.250 |
+| nllb3.3b | jev | 3 | 1 | 1 | 0.625 | 10 | 2 vs 0 | 0.500 |
+
+Reading: with Gemini as the checker the pivot loses the fact significantly more often, but most of those scenes are the pseudo-Georgian failure of §A (the pivot output is not Georgian at all). Where both routes wrote real Georgian the difference is small and not significant, and with Jev as the checker no difference is significant. So on this slice the English pivot's main damage is the script failure, not lost meaning. The failure is also far more frequent here than on FLORES: NLLB-600M pivot 8/16 scenes (50%, Wilson 95% CI 28–72%) vs. 7/1012 FLORES sentences (0.7%, 0.3–1.4%). Short informal dialogue triggers it much more often than news and wiki text; 16 scenes is too few to say how much more.
 
 Evidentiality (scenes 03, 12, 16) is lost on both routes: no NLLB system used the Georgian evidential perfect (e.g. ჩამონგრეულა for çökmüş); all produced the plain aorist ჩამოინგრა. The only kept case is NLLB-600M direct on scene 16, lexically, with აღმოჩნდა ('turned out'). The pivot cannot keep it at all; the direct route could but mostly does not.
 

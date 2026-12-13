@@ -766,6 +766,20 @@
         "kappa": 0.8,
         "raw_agreement": 0.9,
         "undefined_reason": null
+      },
+      "clustered_bootstrap_ci": {
+        "num_resamples": 10000,
+        "n_clusters": 32,
+        "four_class": {
+          "ci_low": 0.05200577935888998,
+          "ci_high": 0.2701397876725457,
+          "n_undefined_replicates": 0
+        },
+        "decisive_only": {
+          "ci_low": 0.28571428571428564,
+          "ci_high": 1.0,
+          "n_undefined_replicates": 67
+        }
       }
     },
     "per_judge_vs_human_source": {
@@ -795,6 +809,20 @@
           "kappa": 0.4772727272727274,
           "raw_agreement": 0.6956521739130435,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": 0.09015048532457177,
+            "ci_high": 0.39653647280847015,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": 0.1801787812657378,
+            "ci_high": 0.7650637139753983,
+            "n_undefined_replicates": 0
+          }
         }
       },
       "qwen3-32b": {
@@ -823,6 +851,20 @@
           "kappa": 0.3508196721311475,
           "raw_agreement": 0.5909090909090909,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": -0.030055204272188045,
+            "ci_high": 0.28951149425287354,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": 0.03999372384937241,
+            "ci_high": 0.6326595195040041,
+            "n_undefined_replicates": 0
+          }
         }
       },
       "gemma3-27b": {
@@ -851,6 +893,20 @@
           "kappa": 0.4797297297297297,
           "raw_agreement": 0.6818181818181818,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": 0.09671010486595591,
+            "ci_high": 0.4098419624955772,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": 0.13355593607305938,
+            "ci_high": 0.7692508710801391,
+            "n_undefined_replicates": 0
+          }
         }
       },
       "phi4": {
@@ -879,6 +935,20 @@
           "kappa": 0.23076923076923084,
           "raw_agreement": 0.6,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 25,
+          "four_class": {
+            "ci_low": 0.010706147735259979,
+            "ci_high": 0.20958823094551626,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": -0.18628374136848688,
+            "ci_high": 0.7142857142857144,
+            "n_undefined_replicates": 34
+          }
         }
       },
       "jev-1.14": {
@@ -906,6 +976,20 @@
           "kappa": 0.5172413793103448,
           "raw_agreement": 0.7142857142857143,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": -0.05704937679769893,
+            "ci_high": 0.126169358497414,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": 0.0,
+            "ci_high": 1.0,
+            "n_undefined_replicates": 161
+          }
         }
       }
     }

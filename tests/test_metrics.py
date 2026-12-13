@@ -147,3 +147,29 @@ def test_verdict_rates_and_position_bias() -> None:
     pb = compute_position_bias(recs)
     assert pb["swap_consistency_rate"] == pytest.approx(0.5)
     assert pb["picked_A_rate"] == pytest.approx(0.75)
+
+
+def test_kappa_constant_raters_and_fast_kappa_matches_sklearn() -> None:
+    import numpy as np
+    from sklearn.metrics import cohen_kappa_score
+
+    from mtbench.metrics import _fast_kappa, bootstrap_kappa_ci, compute_kappa_report
+
+    same = compute_kappa_report(["pivot"] * 5, ["pivot"] * 5)
+    assert same["kappa"] is None and same["undefined_reason"] == "both_raters_constant"
+    diff = compute_kappa_report(["pivot"] * 5, ["direct"] * 5)
+    assert diff["kappa"] == 0.0
+
+    rng = np.random.default_rng(0)
+    a = rng.integers(0, 4, 60)
+    b = np.where(rng.random(60) < 0.6, a, rng.integers(0, 4, 60))
+    assert abs(_fast_kappa(a, b, 4) - cohen_kappa_score(a, b, labels=[0, 1, 2, 3])) < 1e-12
+
+    labs = ["direct", "pivot", "tie", "review"]
+    r1 = [labs[i] for i in a]
+    r2 = [labs[i] for i in b]
+    clusters = [f"c{i // 3}" for i in range(60)]
+    ci = bootstrap_kappa_ci(r1, r2, clusters, num_resamples=300, seed=1)
+    point = compute_kappa_report(r1, r2)["kappa"]
+    assert ci["n_clusters"] == 20
+    assert ci["four_class"]["ci_low"] <= point <= ci["four_class"]["ci_high"]

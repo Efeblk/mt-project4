@@ -771,6 +771,20 @@
         "kappa": 0.7777777777777778,
         "raw_agreement": 0.875,
         "undefined_reason": null
+      },
+      "clustered_bootstrap_ci": {
+        "num_resamples": 10000,
+        "n_clusters": 32,
+        "four_class": {
+          "ci_low": 0.014951627088830254,
+          "ci_high": 0.18815945901882783,
+          "n_undefined_replicates": 0
+        },
+        "decisive_only": {
+          "ci_low": 0.3333333333333333,
+          "ci_high": 1.0,
+          "n_undefined_replicates": 159
+        }
       }
     },
     "per_judge_vs_human_source": {
@@ -799,6 +813,20 @@
           "kappa": 0.6688311688311688,
           "raw_agreement": 0.8235294117647058,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": 0.07992408568037679,
+            "ci_high": 0.3419354838709678,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": 0.33333333333333337,
+            "ci_high": 1.0,
+            "n_undefined_replicates": 0
+          }
         }
       },
       "qwen3-32b": {
@@ -825,6 +853,20 @@
           "kappa": 0.33684210526315783,
           "raw_agreement": 0.6111111111111112,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": -0.04157695342245351,
+            "ci_high": 0.22184996549899583,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": 0.0,
+            "ci_high": 0.7142857142857142,
+            "n_undefined_replicates": 0
+          }
         }
       },
       "gemma3-27b": {
@@ -851,6 +893,20 @@
           "kappa": 0.17647058823529405,
           "raw_agreement": 0.5238095238095238,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": -0.07109872213480066,
+            "ci_high": 0.17781461249921637,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": -0.12411040145985379,
+            "ci_high": 0.4871794871794871,
+            "n_undefined_replicates": 0
+          }
         }
       },
       "phi4": {
@@ -877,6 +933,20 @@
           "kappa": 0.16666666666666663,
           "raw_agreement": 0.6,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 28,
+          "four_class": {
+            "ci_low": -0.0634463160804155,
+            "ci_high": 0.16666666666666666,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": -0.5217391304347827,
+            "ci_high": 0.782608695652174,
+            "n_undefined_replicates": 11
+          }
         }
       },
       "jev-1.14": {
@@ -903,6 +973,20 @@
           "kappa": 0.25,
           "raw_agreement": 0.6666666666666666,
           "undefined_reason": null
+        },
+        "clustered_bootstrap_ci": {
+          "num_resamples": 10000,
+          "n_clusters": 32,
+          "four_class": {
+            "ci_low": -0.03277704017043873,
+            "ci_high": 0.09315319476520392,
+            "n_undefined_replicates": 0
+          },
+          "decisive_only": {
+            "ci_low": -0.5000000000000001,
+            "ci_high": 1.0,
+            "n_undefined_replicates": 482
+          }
         }
       }
     }

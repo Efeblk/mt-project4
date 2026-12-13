@@ -332,9 +332,13 @@ def compute_kappa_report(
 
     kappa_val: float | None
     undefined_reason: str | None = None
-    if len(set(r1)) == 1 and len(set(r2)) == 1:
+    if len(set(r1)) == 1 and len(set(r2)) == 1 and r1[0] == r2[0]:
+        # Both raters always give the same single label: expected agreement is 1, kappa is 0/0.
         kappa_val = None
         undefined_reason = "both_raters_constant"
+    elif len(set(r1)) == 1 and len(set(r2)) == 1:
+        # Both constant but on different labels: observed and expected agreement are both 0, kappa = 0.
+        kappa_val = 0.0
     else:
         raw_k = float(cohen_kappa_score(r1, r2, labels=list(labels)))
         if math.isnan(raw_k):
@@ -350,8 +354,10 @@ def compute_kappa_report(
         dr1 = [a for a, _ in decisive_pairs]
         dr2 = [b for _, b in decisive_pairs]
         sec["raw_agreement"] = sum(a == b for a, b in decisive_pairs) / len(decisive_pairs)
-        if len(set(dr1)) == 1 and len(set(dr2)) == 1:
+        if len(set(dr1)) == 1 and len(set(dr2)) == 1 and dr1[0] == dr2[0]:
             sec["undefined_reason"] = "both_raters_constant_on_decisive_subset"
+        elif len(set(dr1)) == 1 and len(set(dr2)) == 1:
+            sec["kappa"] = 0.0
         else:
             dk = float(cohen_kappa_score(dr1, dr2, labels=list(DECISIVE_LABELS)))
             if math.isnan(dk):
@@ -371,6 +377,70 @@ def compute_kappa_report(
         "coverage_rater1": cov1,
         "coverage_rater2": cov2,
         "secondary_mutually_decisive": sec,
+    }
+
+
+def _fast_kappa(a: np.ndarray, b: np.ndarray, k: int) -> float | None:
+    """Unweighted Cohen's kappa on integer-coded labels 0..k-1; None when undefined (0/0)."""
+    n = len(a)
+    if n == 0:
+        return None
+    po = float(np.mean(a == b))
+    pe = float(np.sum(np.bincount(a, minlength=k) * np.bincount(b, minlength=k))) / (n * n)
+    if pe >= 1.0:
+        return None
+    return (po - pe) / (1.0 - pe)
+
+
+def bootstrap_kappa_ci(
+    rater1: Sequence[str | None],
+    rater2: Sequence[str | None],
+    cluster_ids: Sequence[str],
+    num_resamples: int = 10000,
+    seed: int = 20261209,
+    confidence_level: float = 0.95,
+) -> dict[str, Any]:
+    """Article-clustered percentile bootstrap CI for 4-class kappa and decisive-only kappa.
+
+    Replicates where kappa is undefined (e.g. one label only) are dropped and counted, not imputed.
+    """
+    keep = [i for i, (a, b) in enumerate(zip(rater1, rater2)) if a is not None and b is not None]
+    labels = list(CANONICAL_LABELS)
+    code = {lab: i for i, lab in enumerate(labels)}
+    a_all = np.array([code[rater1[i]] for i in keep], dtype=int)
+    b_all = np.array([code[rater2[i]] for i in keep], dtype=int)
+    clusters = _cluster_indices([cluster_ids[i] for i in keep])
+    rev = code["review"]
+    rng = np.random.default_rng(seed)
+    four, dec = [], []
+    und_four = und_dec = 0
+    for _ in range(num_resamples):
+        pick = rng.integers(0, len(clusters), size=len(clusters))
+        idx = np.concatenate([clusters[c] for c in pick]) if len(clusters) else np.array([], dtype=int)
+        a, b = a_all[idx], b_all[idx]
+        k4 = _fast_kappa(a, b, len(labels))
+        if k4 is None:
+            und_four += 1
+        else:
+            four.append(k4)
+        m = (a != rev) & (b != rev)
+        kd = _fast_kappa(a[m], b[m], len(labels))
+        if kd is None:
+            und_dec += 1
+        else:
+            dec.append(kd)
+    alpha = (1.0 - confidence_level) / 2.0
+
+    def ci(vals: list[float]) -> dict[str, float | None]:
+        if not vals:
+            return {"ci_low": None, "ci_high": None}
+        return {"ci_low": float(np.quantile(vals, alpha)), "ci_high": float(np.quantile(vals, 1 - alpha))}
+
+    return {
+        "num_resamples": num_resamples,
+        "n_clusters": len(clusters),
+        "four_class": {**ci(four), "n_undefined_replicates": und_four},
+        "decisive_only": {**ci(dec), "n_undefined_replicates": und_dec},
     }
 
 

@@ -454,7 +454,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_lora.add_argument("--output-dir", default="checkpoints/nllb600m_farabi_lora")
     p_lora.add_argument("--model-id", default="facebook/nllb-200-distilled-600M")
     p_lora.add_argument("--backbone-kind", choices=["madlad", "nllb"], default="nllb")
-    p_lora.add_argument("--lora-r", type=int, default=8)
+    p_lora.add_argument("--lora-r", type=int, default=16)
     p_lora.add_argument("--epochs", type=float, default=2.0)
     p_lora.add_argument("--learning-rate", type=float, default=2e-4)
     p_lora.add_argument("--batch-size", type=int, default=16)

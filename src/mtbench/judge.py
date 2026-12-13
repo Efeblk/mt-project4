@@ -15,7 +15,7 @@ import numpy as np
 from tqdm import tqdm
 
 from mtbench.config import JudgeCouncilConfig, JudgeSpec, LanguageSpec
-from mtbench.metrics import bootstrap_verdict_rates, compute_kappa_report, compute_position_bias
+from mtbench.metrics import bootstrap_kappa_ci, bootstrap_verdict_rates, compute_kappa_report, compute_position_bias
 from mtbench.schemas import (
     CanonicalLabel,
     CouncilVerdictRecord,
@@ -697,14 +697,20 @@ def summarize_council_evaluation(
         shared_ids = [iid for iid in item_ids if iid in h_by_id]
         h_source = [h_by_id[iid].source_decision for iid in shared_ids]
         council_by_id = {c.item_id: c.council_verdict for c in council_verdicts}
+        h_clusters = [h_by_id[iid].cluster_id for iid in shared_ids]
+
+        def with_ci(votes: list[str | None]) -> dict[str, Any]:
+            rep = compute_kappa_report(votes, h_source)
+            rep["clustered_bootstrap_ci"] = bootstrap_kappa_ci(
+                votes, h_source, h_clusters, num_resamples=num_resamples, seed=seed
+            )
+            return rep
+
         human_cal = {
             "n_shared": len(shared_ids),
-            "council_vs_human_source": compute_kappa_report(
-                [council_by_id[iid] for iid in shared_ids], h_source
-            ),
+            "council_vs_human_source": with_ci([council_by_id[iid] for iid in shared_ids]),
             "per_judge_vs_human_source": {
-                jid: compute_kappa_report([vote_lookup[jid].get(iid) for iid in shared_ids], h_source)
-                for jid in scheduled_judge_ids
+                jid: with_ci([vote_lookup[jid].get(iid) for iid in shared_ids]) for jid in scheduled_judge_ids
             },
         }
 
