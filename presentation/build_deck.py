@@ -500,9 +500,9 @@ def build() -> None:
 
     set_notes(
         s1,
-        "[0:00–0:20 · ~41w]\n"
-        "Turkey and Georgia are neighbours, but OPUS has only 1.4 million raw Turkish–Georgian pairs — two hundred times fewer than Turkish–English.\n"
-        "So should NLLB translate directly with forced target tags, or pivot through English? We froze 1,012 FLORES sentences per direction at beam 4."
+        "[0:00–0:18 · ~34w]\n"
+        "Turkey and Georgia are neighbours, yet OPUS has 200 times less Turkish–Georgian data than Turkish–English.\n"
+        "Using NLLB-200 at beam 4 on 1,012 frozen FLORES sentences: should we translate directly, or pivot through English?"
     )
 
     # =================================================================
@@ -566,35 +566,34 @@ def build() -> None:
     s2.shapes.add_picture(str(ch2), Inches(6.95), Inches(1.36), width=Inches(5.80))
 
     add_box(s2, 7.0, 5.20, 5.73, 1.66, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
-    tb2 = s2.shapes.add_textbox(Inches(7.18), Inches(5.28), Inches(5.40), Inches(1.50))
+    tb2 = s2.shapes.add_textbox(Inches(7.18), Inches(5.30), Inches(5.40), Inches(1.46))
     tf2 = tb2.text_frame
     tf2.word_wrap = True
     bullets = [
-        ("Script-ratio checks pass it: ", "Only reading the output catches it. Banning archaic tokens drops archaic flags 39→0, yet 22 outputs still decode as Bulgarian (vs 35 control)."),
-        ("Bug lives in en→ka: ", "Even human FLORES English triggers 27 decoded Bulgarian outputs (34 archaic). Direct & Russian pivot stay at 0."),
+        ("Script checks miss it: ", "Banning archaic tokens drops archaic flags 39→0, yet 22 outputs still decode as Bulgarian (vs 35 control)."),
+        ("Bug is in en→ka: ", "Even human English triggers 27 decoded Bulgarian outputs (34 archaic). Direct & Russian pivot = 0."),
     ]
     for idx, (lead, body) in enumerate(bullets):
         p = tf2.paragraphs[0] if idx == 0 else tf2.add_paragraph()
-        p.space_after = Pt(6)
+        p.space_after = Pt(8)
         r1 = p.add_run()
         r1.text = "• " + lead
         r1.font.name = FONT_BODY
-        r1.font.size = Pt(12.0)
+        r1.font.size = Pt(12.5)
         r1.font.bold = True
         r1.font.color.rgb = rgb(C_RED if idx == 0 else C_TEXT)
         r2 = p.add_run()
         r2.text = body
         r2.font.name = FONT_BODY
-        r2.font.size = Pt(12.0)
+        r2.font.size = Pt(12.5)
         r2.font.color.rgb = rgb(C_TEXT_MUTED)
 
     set_notes(
         s2,
-        "[0:20–0:48 · ~58w]\n"
-        "Look at this output. The Georgian-script ratio passes, yet it is Bulgarian — Cyrillic letters swapped to Georgian by alphabet position. "
-        "Two archaic letters give it away.\n"
-        "Only the English pivot does this: 7 at 600M, 36 at 3.3B, and half our subtitles — zero on Direct. "
-        "Human English triggers it too, and banning archaic tokens leaves 22 Bulgarian outputs."
+        "[0:18–0:45 · ~48w]\n"
+        "Our main finding: NLLB's English pivot sometimes writes Bulgarian using Georgian letters by alphabet position. "
+        "Script checks miss it; two archaic letters expose it.\n"
+        "It hits 7 at 600M, 36 at 3.3B, and half our subtitles — zero on Direct. Even human English triggers it."
     )
 
     # =================================================================
@@ -616,26 +615,26 @@ def build() -> None:
         size=10.8, color=C_TEXT,
     )
 
-    # Right: 3 clean, uncluttered single-idea cards (max ~22 words each!)
+    # Right: 3 airy, super-scannable cards (2 crisp lines each!)
     cards_s3 = [
         (
             "+2.32 swing",
-            "tr→ka flips across checkpoints",
-            "600M favors Pivot (−1.35*); 3.3B flips to Direct (+0.97*), swing = +0.97 − (−1.35) [+1.44, +3.24]*. ka→tr favors Pivot at both sizes (stable across beams 1, 4, 8 at 600M).",
+            "tr→ka flips across models",
+            "600M favors Pivot (−1.35*); 3.3B flips to Direct (+0.97*), CI [+1.44, +3.24]*.\nka→tr favors Pivot at both sizes (same across beams 1, 4, 8).",
             C_TEAL,
             C_GOOD_BG,
         ),
         (
             "+0.58* BLEU",
-            "Bonus #2: FARABI LoRA > Full FT",
-            "Official 600M LoRA (0.38% weights) beats full fine-tuning (−0.46* / −0.71* vs LoRA; ka→en fell 0.98 BLEU). Exploratory script-filter (47% noisy pairs dropped) lifts LoRA to +0.96* (+0.38* vs orig.).",
+            "Bonus #2: LoRA > Full FT",
+            "Frozen 600M LoRA (0.38% weights) beats full fine-tuning (−0.46* / −0.71*).\nExploratory script-filter (47% noisy pairs cut) reaches +0.96*.",
             C_NAVY,
             C_LIGHT_CARD,
         ),
         (
             "+1.34* BLEU",
             "3.3B LoRA closes ka→tr gap",
-            "Same LoRA recipe on frozen 3.3B gains +1.34* BLEU on ka→tr, reaching no significant difference from Pivot (24.84 vs 24.86; A100 LoRA vs L4 baseline).",
+            "Same LoRA on 3.3B matches Pivot on ka→tr (24.84 vs 24.86, n.s.;\nA100 LoRA vs L4 baseline).",
             C_TEAL,
             C_LIGHT_CARD,
         ),
@@ -648,17 +647,17 @@ def build() -> None:
         bar_c.fill.fore_color.rgb = rgb(accent)
         bar_c.line.fill.background()
 
-        add_text(s3, 7.58, yc + 0.08, 2.35, 0.45, big, size=22, bold=True, color=accent, font=FONT_HEAD)
-        add_text(s3, 9.85, yc + 0.15, 2.75, 0.35, subhead, size=11.0, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
-        add_text(s3, 7.58, yc + 0.56, 5.02, 1.08, desc, size=11.2, color=C_TEXT_MUTED)
+        add_text(s3, 7.58, yc + 0.12, 2.35, 0.45, big, size=23, bold=True, color=accent, font=FONT_HEAD)
+        add_text(s3, 9.85, yc + 0.19, 2.75, 0.35, subhead, size=11.5, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
+        add_text(s3, 7.58, yc + 0.68, 5.02, 0.92, desc, size=12.0, color=C_TEXT_MUTED)
         yc += 1.86
 
     set_notes(
         s3,
-        "[0:50–1:14 · ~49w]\n"
-        "On corpus BLEU with ten thousand clustered bootstrap resamples, the winner depends on model and direction. "
-        "At 600M, pivot wins both ways. At 3.3B, Turkish-to-Georgian flips — direct wins by plus 0.97, a 2.32-point swing, and COMET agrees.\n"
-        "For Bonus 2, our tiny LoRA adapter beats full fine-tuning, especially after removing noisy training pairs."
+        "[0:45–1:08 · ~41w]\n"
+        "On BLEU with 95% clustered CIs, 600M favors pivot both ways, "
+        "but 3.3B flips Turkish-to-Georgian to Direct by plus 0.97 — and COMET agrees.\n"
+        "Our tiny LoRA adapter beats full fine-tuning, and filtering noisy pairs boosts it to plus 0.96."
     )
 
     # =================================================================
@@ -679,26 +678,26 @@ def build() -> None:
         size=10.6, color=C_TEXT,
     )
 
-    # Right: 3 clean single-idea cards (Subtitles moved to Slide 2!)
+    # Right: 3 airy, super-scannable cards (2 crisp lines each!)
     cards_s4 = [
         (
             "No sig. winner",
             "BLEU says Pivot; judges disagree",
-            "Gemini 600M net D−P: −0.07 [−0.16, +0.04] (tr→ka) & −0.07 [−0.16, +0.02] (ka→tr). Council sends 77% to review. At 3.3B tr→ka, Gemini votes 62 direct / 62 pivot / 12 tie / 64 review.",
+            "Gemini 600M net D−P: −0.07 [−0.16, +0.04] (tr→ka) & −0.07 [−0.16, +0.02] (ka→tr).\nCouncil: 77% review. 3.3B tr→ka: 62 direct / 62 pivot / 12 tie / 64 review.",
             C_NAVY,
             C_LIGHT_CARD,
         ),
         (
             "n = 40 / dir",
-            "Declared change: no Georgian reader",
-            "Author labels: back-translation (tr→ka) & ref-only (ka→tr), Wikinews. Gemini 4-class κ: 0.25 [0.09, 0.40] / 0.20 [0.08, 0.34] (abstains more); decisive-only: 0.48 / 0.67 (n=23 / 17). Consistency check only.",
+            "Declared change: no Georgian",
+            "Back-translation (tr→ka) & ref-only (ka→tr), Wikinews (consistency check).\nGemini 4-class κ: 0.25 / 0.20 (abstains more); decisive-only: 0.48 / 0.67.",
             C_AMBER,
             C_WARN_BG,
         ),
         (
             "Jev & Graph",
-            "Bonus #3 (Jev) & Bonus #5 (Fact Graph)",
-            "Jev 1.14 abstains ~80% when p_max < 0.67 (swap κ 0.60 / 0.54; stays off council).\nFacts-as-a-Graph (Qwen3-32B, n=50): +0.72 n.s. (tr→ka), −2.49* ΔBLEU (ka→tr) vs plain Qwen.",
+            "Bonus #3 (Jev) & Bonus #5 (Graph)",
+            "Jev 1.14 abstains ~80% when p_max < 0.67 (swap κ 0.60 / 0.54).\nFacts-as-a-Graph (n=50): +0.72 n.s. (tr→ka), −2.49* ΔBLEU (ka→tr).",
             C_TEAL,
             C_GOOD_BG,
         ),
@@ -711,17 +710,17 @@ def build() -> None:
         bar_c.fill.fore_color.rgb = rgb(accent)
         bar_c.line.fill.background()
 
-        add_text(s4, 7.58, yc + 0.08, 2.35, 0.45, big, size=22, bold=True, color=accent, font=FONT_HEAD)
-        add_text(s4, 9.80, yc + 0.15, 2.80, 0.35, subhead, size=10.8, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
-        add_text(s4, 7.58, yc + 0.56, 5.02, 1.08, desc, size=11.0, color=C_TEXT_MUTED)
+        add_text(s4, 7.58, yc + 0.12, 2.35, 0.45, big, size=23, bold=True, color=accent, font=FONT_HEAD)
+        add_text(s4, 9.80, yc + 0.19, 2.80, 0.35, subhead, size=11.2, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
+        add_text(s4, 7.58, yc + 0.68, 5.02, 0.92, desc, size=11.8, color=C_TEXT_MUTED)
         yc += 1.86
 
     set_notes(
         s4,
-        "[1:12–1:38 · ~52w]\n"
-        "BLEU is only the floor, so we ran three-round judges. Open models failed the swap test by mostly picking position one. "
-        "Gemini and Jev stay consistent; Jev abstains 80 percent, and no judge finds a significant 600M winner.\n"
-        "I read no Georgian, so calibration is a declared change: low overall, good when both decide."
+        "[1:08–1:32 · ~44w]\n"
+        "With three-round judges, open models fail the swap test because they mostly pick position one. "
+        "Gemini and Jev stay consistent, and neither finds a significant 600M winner.\n"
+        "Since I read no Georgian, calibration is a declared change — low overall, solid when both decide."
     )
 
     # =================================================================
@@ -799,10 +798,9 @@ def build() -> None:
 
     set_notes(
         s5,
-        "[1:42–1:56 · ~31w]\n"
-        "Three lessons: check the actual output language, not just the script; "
-        "route choice depends on scale and direction; and audit your judges while disclosing caveats. "
-        "All seven bonuses and error tables are public on GitHub. Thank you."
+        "[1:32–1:46 · ~26w]\n"
+        "Three lessons: check the output language, not just the script; "
+        "route choice depends on scale; and audit your judges. Everything is public on GitHub. Thank you."
     )
 
     prs.save(str(OUT_PPTX))
