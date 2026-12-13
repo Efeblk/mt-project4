@@ -44,6 +44,10 @@ C_TEAL = "#0F766E"
 C_AMBER = "#B45309"
 C_SLATE = "#64748B"
 C_NAVY = "#1E293B"
+# Dark-slide bright semantic accents (same meaning, high contrast on C_DARK)
+C_TEAL_LT = "#5EEAD4"
+C_RED_LT = "#FDA4AF"
+C_AMBER_LT = "#FCD34D"
 
 FONT_HEAD = "Georgia"
 FONT_BODY = "Calibri"
@@ -373,7 +377,57 @@ def add_text(
     return tb
 
 
-def add_header_and_footer(slide, title: str, slide_num: int, kicker: str = "") -> None:
+def add_rich_text(
+    slide,
+    x,
+    y,
+    w,
+    h,
+    paragraphs,
+    size: float = 14,
+    default_color: str = C_TEXT,
+    default_bold: bool = False,
+    default_italic: bool = False,
+    font: str = FONT_BODY,
+    align=PP_ALIGN.LEFT,
+    valign=MSO_ANCHOR.TOP,
+    space_after: float = 0,
+):
+    """Add a textbox with inline semantic color/bold/italic runs.
+
+    Each item in `paragraphs` is a list of span tuples:
+      (text,) or (text, color) or (text, color, bold) or (text, color, bold, italic)
+    Use None in any slot to inherit the default.
+    """
+    tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = valign
+    tf.margin_left = Inches(0.02)
+    tf.margin_right = Inches(0.02)
+    tf.margin_top = Inches(0.02)
+    tf.margin_bottom = Inches(0.02)
+    for p_idx, spans in enumerate(paragraphs):
+        p = tf.paragraphs[0] if p_idx == 0 else tf.add_paragraph()
+        p.alignment = align
+        if space_after:
+            p.space_after = Pt(space_after)
+        for span in spans:
+            txt = span[0]
+            col = span[1] if len(span) > 1 and span[1] is not None else default_color
+            bld = span[2] if len(span) > 2 and span[2] is not None else default_bold
+            itl = span[3] if len(span) > 3 and span[3] is not None else default_italic
+            run = p.add_run()
+            run.text = txt
+            run.font.name = font
+            run.font.size = Pt(size)
+            run.font.bold = bld
+            run.font.italic = itl
+            run.font.color.rgb = rgb(col)
+    return tb
+
+
+def add_header_and_footer(slide, title, slide_num: int, kicker: str = "") -> None:
     set_bg(slide, C_LIGHT)
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(0.08))
     bar.fill.solid()
@@ -382,9 +436,15 @@ def add_header_and_footer(slide, title: str, slide_num: int, kicker: str = "") -
 
     if kicker:
         add_text(slide, 0.6, 0.22, 11.0, 0.28, kicker.upper(), size=10.5, bold=True, color=C_TEAL)
-        add_text(slide, 0.6, 0.48, 12.1, 0.65, title, size=27.5, bold=True, color=C_TEXT, font=FONT_HEAD)
+        if isinstance(title, str):
+            add_text(slide, 0.6, 0.48, 12.1, 0.65, title, size=27.5, bold=True, color=C_TEXT, font=FONT_HEAD)
+        else:
+            add_rich_text(slide, 0.6, 0.48, 12.1, 0.65, [title], size=27.5, default_color=C_TEXT, default_bold=True, font=FONT_HEAD)
     else:
-        add_text(slide, 0.6, 0.30, 12.1, 0.72, title, size=30, bold=True, color=C_TEXT, font=FONT_HEAD)
+        if isinstance(title, str):
+            add_text(slide, 0.6, 0.30, 12.1, 0.72, title, size=30, bold=True, color=C_TEXT, font=FONT_HEAD)
+        else:
+            add_rich_text(slide, 0.6, 0.30, 12.1, 0.72, [title], size=30, default_color=C_TEXT, default_bold=True, font=FONT_HEAD)
 
     div = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.6), Inches(1.18), Inches(12.133), Inches(0.018))
     div.fill.solid()
@@ -430,20 +490,35 @@ def build() -> None:
     strip.line.fill.background()
 
     add_text(s1, 0.7, 0.42, 9.0, 0.35, "NLP PROJECT 4 · GROUP STRAY · İSMET EFE BALIK", size=12, bold=True, color=C_TEXT_SUB)
-    add_text(
+    add_rich_text(
         s1, 0.7, 0.86, 11.8, 1.50,
-        "Turkish ↔ Georgian:\ndirect, or through English?",
-        size=44, bold=True, color="#FFFFFF", font=FONT_HEAD,
+        [
+            [("Turkish ↔ Georgian:", "#FFFFFF", True)],
+            [("direct", C_TEAL_LT, True), (", or ", "#FFFFFF", True), ("through English", C_RED_LT, True), ("?", "#FFFFFF", True)],
+        ],
+        size=44, default_color="#FFFFFF", default_bold=True, font=FONT_HEAD,
     )
 
     # Slide 19 "Who needs it & What counts as success" box
     add_box(s1, 0.7, 2.48, 6.1, 1.15, C_DARK_CARD, border_hex=C_DARK_BORDER, radius=0.10)
-    add_text(s1, 0.9, 2.57, 5.7, 0.26, "WHO NEEDS IT & SUCCESS CRITERION (SLIDE 19)", size=10, bold=True, color="#5EEAD4")
-    add_text(
+    add_text(s1, 0.9, 2.57, 5.7, 0.26, "WHO NEEDS IT & SUCCESS CRITERION (SLIDE 19)", size=10, bold=True, color=C_TEAL_LT)
+    add_rich_text(
         s1, 0.9, 2.84, 5.7, 0.74,
-        "Artvin/Trabzon–Batumi border trade, medical tourism & community subtitles (tur_Latn ↔ kat_Geor).\n"
-        "Success: preserve roles, formality & reveals; flag ambiguous fragments for context.",
-        size=12.0, color=C_TEXT_LIGHT,
+        [
+            [
+                ("Artvin/Trabzon–Batumi", "#FFFFFF", True),
+                (" border trade, medical tourism & community subtitles (", C_TEXT_LIGHT, False),
+                ("tur_Latn ↔ kat_Geor", C_TEAL_LT, True),
+                (").", C_TEXT_LIGHT, False),
+            ],
+            [
+                ("Success: ", C_AMBER_LT, True),
+                ("preserve ", C_TEXT_LIGHT, False),
+                ("roles, formality & reveals", "#FFFFFF", True),
+                ("; flag ambiguous fragments for context.", C_TEXT_LIGHT, False),
+            ],
+        ],
+        size=12.0, default_color=C_TEXT_LIGHT,
     )
 
     # Route diagram
@@ -485,20 +560,36 @@ def build() -> None:
     # Right scarcity chart (wave 1)
     pic1 = s1.shapes.add_picture(str(ch1), Inches(7.2), Inches(2.48), width=Inches(5.55))
     pic1.name = "wave_1_chart1"
-    cap1 = add_text(
+    cap1 = add_rich_text(
         s1, 7.25, 5.62, 5.4, 0.40,
-        "tr–ka has ~202× fewer raw OPUS pairs than tr–en (1.37M vs 276.5M)",
-        size=12, italic=True, color=C_TEXT_SUB, align=PP_ALIGN.CENTER,
+        [[
+            ("tr–ka has ", C_TEXT_SUB, False, True),
+            ("~202× fewer", C_RED_LT, True, True),
+            (" raw OPUS pairs than tr–en (", C_TEXT_SUB, False, True),
+            ("1.37M", C_RED_LT, True, True),
+            (" vs 276.5M)", C_TEXT_SUB, False, True),
+        ]],
+        size=12, default_color=C_TEXT_SUB, default_italic=True, align=PP_ALIGN.CENTER,
     )
     cap1.name = "wave_1_cap1"
 
     # Concise bottom setup bar (wave 2)
     bbar1 = add_box(s1, 0.7, 6.42, 11.95, 0.62, C_DARK_CARD, border_hex=C_DARK_BORDER, radius=0.14)
     bbar1.name = "wave_2_bar1"
-    btxt1 = add_text(
+    btxt1 = add_rich_text(
         s1, 0.9, 6.53, 11.55, 0.38,
-        "NLLB-600M official baseline (+ 3.3B, LoRA, MADLAD-3B)  ·  FLORES-200 devtest 1,012 × 2 dirs  ·  beam 4  ·  frozen first",
-        size=13, bold=True, color=C_TEXT_LIGHT, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
+        [[
+            ("NLLB-600M", "#FFFFFF", True),
+            (" official baseline (+ 3.3B, LoRA, MADLAD-3B)", C_TEXT_SUB, False),
+            ("  ·  ", "#475569", True),
+            ("FLORES-200 devtest ", C_TEXT_LIGHT, False),
+            ("1,012 × 2 dirs", C_TEAL_LT, True),
+            ("  ·  ", "#475569", True),
+            ("beam 4", "#FFFFFF", True),
+            ("  ·  ", "#475569", True),
+            ("frozen first", C_AMBER_LT, True),
+        ]],
+        size=13, default_color=C_TEXT_LIGHT, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
     )
     btxt1.name = "wave_2_bartxt1"
 
@@ -513,21 +604,42 @@ def build() -> None:
     # SLIDE 2 — Main Discovery: Bulgarian in Georgian Letters (0:20–0:50)
     # =================================================================
     s2 = prs.slides.add_slide(blank)
-    add_header_and_footer(s2, "The English pivot hides Bulgarian behind Georgian letters", 2, kicker="Finding 1 · Output-language audit (Slide 18) & Subtitles")
+    add_header_and_footer(
+        s2,
+        [("The English pivot hides ", C_TEXT, True), ("Bulgarian", C_RED, True), (" behind Georgian letters", C_TEXT, True)],
+        2,
+        kicker="Finding 1 · Output-language audit (Slide 18) & Subtitles",
+    )
 
     # Left: 4-step forensic trace — compact steps 1-2, larger hero steps 3-4!
     add_box(s2, 0.6, 1.38, 6.1, 0.88, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
-    add_text(s2, 0.8, 1.45, 5.7, 0.25, "1  TURKISH SOURCE (flores_test_0006)", size=10.0, bold=True, color=C_TEXT_MUTED)
+    add_rich_text(
+        s2, 0.8, 1.45, 5.7, 0.25,
+        [[("1  TURKISH SOURCE ", C_NAVY, True), ("(flores_test_0006)", C_TEXT_MUTED, False)]],
+        size=10.0,
+    )
     add_text(s2, 0.8, 1.72, 5.7, 0.44, "WiFi ile çalışan bir kapı zili yaptığını söyledi.", size=14.0, color=C_TEXT)
 
     add_box(s2, 0.6, 2.38, 6.1, 0.88, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
-    add_text(s2, 0.8, 2.45, 5.7, 0.25, "2  PASS 1 → ENGLISH (CORRECT)", size=10.0, bold=True, color=C_TEXT_MUTED)
+    add_rich_text(
+        s2, 0.8, 2.45, 5.7, 0.25,
+        [[("2  PASS 1 → ENGLISH ", C_NAVY, True), ("(CORRECT)", C_TEAL, True)]],
+        size=10.0,
+    )
     add_text(s2, 0.8, 2.72, 5.7, 0.44, "He said he made a doorbell that worked with WiFi.", size=14.0, color=C_TEXT)
 
     # Step 3 hero card (wave 1)
     s2_b3 = add_box(s2, 0.6, 3.38, 6.1, 1.45, C_BAD_BG, border_hex=C_BAD_BORDER, radius=0.08)
     s2_b3.name = "wave_1_s2_step3_box"
-    s2_l3 = add_text(s2, 0.8, 3.47, 5.7, 0.26, "3  PASS 2 → “GEORGIAN” (NLLB-600M PIVOT)  ·  DIRECT WRITES REAL GEORGIAN", size=10.0, bold=True, color=C_RED)
+    s2_l3 = add_rich_text(
+        s2, 0.8, 3.47, 5.7, 0.26,
+        [[
+            ("3  PASS 2 → “GEORGIAN” (NLLB-600M PIVOT)", C_RED, True),
+            ("  ·  ", C_TEXT_MUTED, True),
+            ("DIRECT WRITES REAL GEORGIAN", C_TEAL, True),
+        ]],
+        size=10.0,
+    )
     s2_l3.name = "wave_1_s2_step3_lbl"
     tb_geo = s2.shapes.add_textbox(Inches(0.8), Inches(3.78), Inches(5.7), Inches(0.65))
     tb_geo.name = "wave_1_s2_step3_geo"
@@ -558,20 +670,36 @@ def build() -> None:
     s2_b4.name = "wave_2_s2_step4_box"
     s2_l4 = add_text(s2, 0.8, 5.04, 5.7, 0.25, "4  READ BACK BY ALPHABET POSITION → BULGARIAN FRAGMENTS", size=10.0, bold=True, color=C_RED)
     s2_l4.name = "wave_2_s2_step4_lbl"
-    s2_t4 = add_text(
+    s2_t4 = add_rich_text(
         s2, 0.8, 5.32, 5.7, 0.62,
-        "каза, че направи … с Wi-Fi\nBulgarian: “said that he made … with Wi-Fi”",
-        size=13.5, bold=True, color=C_TEXT,
+        [
+            [("каза, че направи … с Wi-Fi", C_RED, True)],
+            [("Bulgarian: ", C_TEXT_MUTED, True), ("“said that he made … with Wi-Fi”", C_TEXT, True)],
+        ],
+        size=13.5,
     )
     s2_t4.name = "wave_2_s2_step4_txt"
 
     # Compact Subtitle proof strip (wave 3)
     s2_sb = add_box(s2, 0.6, 6.14, 6.1, 0.72, C_GOOD_BG, border_hex="#99F6E4", radius=0.08)
     s2_sb.name = "wave_3_s2_sub_box"
-    s2_st = add_text(
+    s2_st = add_rich_text(
         s2, 0.8, 6.22, 5.7, 0.56,
-        "Subtitle slice (16 AI scenes, verified natural): 600M Direct keeps key fact 12 vs 5 (Gemini, p = 0.016; Jev n.s.) — driven by 8/16 archaic pivot failures vs 0/16 Direct.",
-        size=11.0, bold=True, color=C_TEXT,
+        [[
+            ("Subtitle slice", C_TEAL, True),
+            (" (16 AI scenes, verified natural): ", C_TEXT_MUTED, False),
+            ("600M Direct", C_TEAL, True),
+            (" keeps key fact ", C_TEXT, False),
+            ("12 vs 5", C_TEAL, True),
+            (" (Gemini, ", C_TEXT_MUTED, False),
+            ("p\u00A0=\u00A00.016", C_TEXT, True),
+            ("; Jev n.s.) — driven by ", C_TEXT_MUTED, False),
+            ("8/16 archaic pivot failures", C_RED, True),
+            (" vs ", C_TEXT_MUTED, False),
+            ("0/16 Direct", C_TEAL, True),
+            (".", C_TEXT_MUTED, False),
+        ]],
+        size=11.0,
     )
     s2_st.name = "wave_3_s2_sub_txt"
 
@@ -581,28 +709,30 @@ def build() -> None:
 
     s2_rb = add_box(s2, 7.0, 5.20, 5.73, 1.66, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
     s2_rb.name = "wave_3_s2_rbox"
-    tb2 = s2.shapes.add_textbox(Inches(7.18), Inches(5.30), Inches(5.40), Inches(1.46))
+    tb2 = add_rich_text(
+        s2, 7.18, 5.30, 5.40, 1.46,
+        [
+            [
+                ("• Script checks miss it: ", C_RED, True),
+                ("Banning archaic tokens drops archaic flags ", C_TEXT_MUTED, False),
+                ("39→0", C_AMBER, True),
+                (", yet ", C_TEXT_MUTED, False),
+                ("22 outputs still decode as Bulgarian", C_RED, True),
+                (" (vs 35 control).", C_TEXT_MUTED, False),
+            ],
+            [
+                ("• Bug is in en→ka: ", C_NAVY, True),
+                ("Even ", C_TEXT_MUTED, False),
+                ("human English", C_TEXT, True),
+                (" triggers ", C_TEXT_MUTED, False),
+                ("27 decoded Bulgarian", C_RED, True),
+                (" outputs (34 archaic). ", C_TEXT_MUTED, False),
+                ("Direct & Russian pivot = 0.", C_TEAL, True),
+            ],
+        ],
+        size=12.3, default_color=C_TEXT_MUTED, space_after=8,
+    )
     tb2.name = "wave_3_s2_rtxt"
-    tf2 = tb2.text_frame
-    tf2.word_wrap = True
-    bullets = [
-        ("Script checks miss it: ", "Banning archaic tokens drops archaic flags 39→0, yet 22 outputs still decode as Bulgarian (vs 35 control)."),
-        ("Bug is in en→ka: ", "Even human English triggers 27 decoded Bulgarian outputs (34 archaic). Direct & Russian pivot = 0."),
-    ]
-    for idx, (lead, body) in enumerate(bullets):
-        p = tf2.paragraphs[0] if idx == 0 else tf2.add_paragraph()
-        p.space_after = Pt(8)
-        r1 = p.add_run()
-        r1.text = "• " + lead
-        r1.font.name = FONT_BODY
-        r1.font.size = Pt(12.5)
-        r1.font.bold = True
-        r1.font.color.rgb = rgb(C_RED if idx == 0 else C_TEXT)
-        r2 = p.add_run()
-        r2.text = body
-        r2.font.name = FONT_BODY
-        r2.font.size = Pt(12.5)
-        r2.font.color.rgb = rgb(C_TEXT_MUTED)
 
     set_notes(
         s2,
@@ -625,42 +755,116 @@ def build() -> None:
     # Official 600M floor + MADLAD failure strip (wave 1)
     s3_fb = add_box(s3, 0.62, 5.95, 6.42, 0.90, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
     s3_fb.name = "wave_1_s3_fbox"
-    s3_fl = add_text(s3, 0.78, 6.01, 6.15, 0.24, "600M FLOOR (DIRECT / PIVOT) & EXPLORATORY BACKBONE CHECK", size=9.5, bold=True, color=C_TEXT_MUTED)
+    s3_fl = add_rich_text(
+        s3, 0.78, 6.01, 6.15, 0.24,
+        [[
+            ("600M FLOOR (", C_TEXT_MUTED, True),
+            ("DIRECT", C_TEAL, True),
+            (" / ", C_TEXT_MUTED, True),
+            ("PIVOT", C_RED, True),
+            (") & EXPLORATORY BACKBONE CHECK", C_TEXT_MUTED, True),
+        ]],
+        size=9.5,
+    )
     s3_fl.name = "wave_1_s3_flbl"
-    s3_ft = add_text(
+    s3_ft = add_rich_text(
         s3, 0.78, 6.26, 6.15, 0.54,
-        "tr→ka: 24.57 / 25.92 BLEU (chrF++ 40.6 / 41.7) · ka→tr: 18.69 / 19.84 (40.0 / 40.8)\n"
-        "3.3B tr→ka COMET: 0.839 vs 0.799 (+0.040*). MADLAD-3B collapses (4.3 / 2.9 BLEU; 673 BG).",
-        size=10.8, color=C_TEXT,
+        [
+            [
+                ("tr→ka: ", C_NAVY, True),
+                ("24.57", C_TEAL, True),
+                (" / ", C_TEXT_MUTED, False),
+                ("25.92", C_RED, True),
+                (" BLEU (chrF++ 40.6 / 41.7)  ·  ", C_TEXT_MUTED, False),
+                ("ka→tr: ", C_NAVY, True),
+                ("18.69", C_TEAL, True),
+                (" / ", C_TEXT_MUTED, False),
+                ("19.84", C_RED, True),
+                (" (40.0 / 40.8)", C_TEXT_MUTED, False),
+            ],
+            [
+                ("3.3B tr→ka COMET: ", C_NAVY, True),
+                ("0.839 vs 0.799 (+0.040*)", C_TEAL, True),
+                (". ", C_TEXT_MUTED, False),
+                ("MADLAD-3B collapses", C_RED, True),
+                (" (4.3 / 2.9 BLEU; 673 BG).", C_RED, False),
+            ],
+        ],
+        size=10.7,
     )
     s3_ft.name = "wave_1_s3_ftxt"
 
-    # Right: 3 airy, super-scannable cards (waves 2, 3, 4)
+    # Right: 3 airy, super-scannable cards with inline semantic color-coding (waves 2, 3, 4)
     cards_s3 = [
         (
             "+2.32 swing",
             "tr→ka flips across models",
-            "600M favors Pivot (−1.35*); 3.3B flips to Direct (+0.97*), CI [+1.44, +3.24]*.\nka→tr favors Pivot at both sizes (same across beams 1, 4, 8).",
+            [
+                [
+                    ("600M: ", C_TEXT_MUTED, False),
+                    ("Pivot (−1.35*)", C_RED, True),
+                    (" → 3.3B: ", C_TEXT_MUTED, False),
+                    ("Direct (+0.97*)", C_TEAL, True),
+                    (", CI ", C_TEXT_MUTED, False),
+                    ("[+1.44,\u00A0+3.24]*", C_TEAL, True),
+                    (".", C_TEXT_MUTED, False),
+                ],
+                [
+                    ("ka→tr", C_TEXT, True),
+                    (" favors ", C_TEXT_MUTED, False),
+                    ("Pivot", C_RED, True),
+                    (" at both sizes (same across beams 1, 4, 8).", C_TEXT_MUTED, False),
+                ],
+            ],
             C_TEAL,
             C_GOOD_BG,
         ),
         (
             "+0.58* BLEU",
             "Bonus #2: LoRA > Full FT",
-            "Frozen 600M LoRA (0.38% weights) beats full fine-tuning (−0.46* / −0.71*).\nExploratory script-filter (47% noisy pairs cut) reaches +0.96*.",
+            [
+                [
+                    ("Frozen 600M ", C_TEXT_MUTED, False),
+                    ("LoRA (0.38% weights)", C_NAVY, True),
+                    (" beats full FT (", C_TEXT_MUTED, False),
+                    ("−0.46*\u00A0/\u00A0−0.71*", C_RED, True),
+                    (").", C_TEXT_MUTED, False),
+                ],
+                [
+                    ("Exploratory ", C_TEXT_MUTED, False),
+                    ("script-filter", C_AMBER, True),
+                    (" (47% noisy pairs cut) reaches ", C_TEXT_MUTED, False),
+                    ("+0.96*", C_TEAL, True),
+                    (".", C_TEXT_MUTED, False),
+                ],
+            ],
             C_NAVY,
             C_LIGHT_CARD,
         ),
         (
             "+1.34* BLEU",
             "3.3B LoRA closes ka→tr gap",
-            "Same LoRA on 3.3B matches Pivot on ka→tr (24.84 vs 24.86, n.s.;\nA100 LoRA vs L4 baseline).",
+            [
+                [
+                    ("Same LoRA on ", C_TEXT_MUTED, False),
+                    ("3.3B", C_NAVY, True),
+                    (" matches ", C_TEXT_MUTED, False),
+                    ("Pivot on ka→tr", C_RED, True),
+                    (" (", C_TEXT_MUTED, False),
+                    ("24.84 vs 24.86", C_TEAL, True),
+                    (", n.s.;", C_TEXT_MUTED, False),
+                ],
+                [
+                    ("A100 LoRA vs L4 baseline", C_AMBER, True),
+                    (").", C_TEXT_MUTED, False),
+                ],
+            ],
             C_TEAL,
             C_LIGHT_CARD,
         ),
     ]
     yc = 1.40
-    for ci, (big, subhead, desc, accent, bg) in enumerate(cards_s3, start=2):
+    for ci, (big, subhead, desc_paras, accent, bg) in enumerate(cards_s3, start=2):
         cb = add_box(s3, 7.35, yc, 5.38, 1.70, bg, border_hex="#E2E8F0", radius=0.08)
         cb.name = f"wave_{ci}_s3_cbox"
         bar_c = s3.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(7.35), Inches(yc), Inches(0.10), Inches(1.70))
@@ -673,7 +877,7 @@ def build() -> None:
         t1.name = f"wave_{ci}_s3_cbig"
         t2 = add_text(s3, 9.85, yc + 0.19, 2.75, 0.35, subhead, size=11.5, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
         t2.name = f"wave_{ci}_s3_csub"
-        t3 = add_text(s3, 7.58, yc + 0.68, 5.02, 0.92, desc, size=12.0, color=C_TEXT_MUTED)
+        t3 = add_rich_text(s3, 7.58, yc + 0.68, 5.06, 0.92, desc_paras, size=11.5, default_color=C_TEXT_MUTED, space_after=5)
         t3.name = f"wave_{ci}_s3_cdesc"
         yc += 1.86
 
@@ -700,39 +904,104 @@ def build() -> None:
     s4_fb.name = "wave_1_s4_fbox"
     s4_fl = add_text(s4, 0.78, 6.01, 6.15, 0.24, "3-ROUND PROTOCOL (SLIDE 15) & INTER-JUDGE DIVERSITY (BONUS #4)", size=9.5, bold=True, color=C_TEXT_MUTED)
     s4_fl.name = "wave_1_s4_flbl"
-    s4_ft = add_text(
+    s4_ft = add_rich_text(
         s4, 0.78, 6.26, 6.15, 0.54,
-        "Blind → fresh A/B swap → reference check. Open judges pick position 1 55–77% of the time (κ −0.11 to 0.19). Pairwise κ is low (Gemini–Qwen 0.15 / 0.25); Gemini's 54% bias is filtered by swap.",
-        size=10.6, color=C_TEXT,
+        [[
+            ("Blind → fresh A/B swap → reference check.", C_NAVY, True),
+            (" Open judges pick position 1 ", C_TEXT_MUTED, False),
+            ("55–77%", C_RED, True),
+            (" (", C_TEXT_MUTED, False),
+            ("κ −0.11 to 0.19", C_RED, True),
+            ("). Pairwise κ is low (Gemini–Qwen ", C_TEXT_MUTED, False),
+            ("0.15 / 0.25", C_AMBER, True),
+            ("); ", C_TEXT_MUTED, False),
+            ("Gemini's 54% bias is filtered by swap.", C_TEAL, True),
+        ]],
+        size=10.6,
     )
     s4_ft.name = "wave_1_s4_ftxt"
 
-    # Right: 3 airy, super-scannable cards (waves 2, 3, 4)
+    # Right: 3 airy, super-scannable cards with inline semantic color-coding (waves 2, 3, 4)
     cards_s4 = [
         (
             "No sig. winner",
             "BLEU says Pivot; judges disagree",
-            "Gemini 600M net D−P: −0.07 [−0.16, +0.04] (tr→ka) & −0.07 [−0.16, +0.02] (ka→tr).\nCouncil: 77% review. 3.3B tr→ka: 62 direct / 62 pivot / 12 tie / 64 review.",
+            [
+                [
+                    ("Gemini 600M", C_NAVY, True),
+                    (" D−P: ", C_TEXT_MUTED, False),
+                    ("−0.07 [−0.16, +0.04]", C_TEXT, True),
+                    (" (tr→ka) · ", C_TEXT_MUTED, False),
+                    ("−0.07 [−0.16, +0.02]", C_TEXT, True),
+                    (" (ka→tr).", C_TEXT_MUTED, False),
+                ],
+                [
+                    ("Council: ", C_TEXT_MUTED, False),
+                    ("77% review", C_AMBER, True),
+                    (". 3.3B tr→ka: ", C_TEXT_MUTED, False),
+                    ("62 direct", C_TEAL, True),
+                    (" / ", C_TEXT_MUTED, False),
+                    ("62 pivot", C_RED, True),
+                    (" / 12 tie / ", C_TEXT_MUTED, False),
+                    ("64 review", C_AMBER, True),
+                    (".", C_TEXT_MUTED, False),
+                ],
+            ],
             C_NAVY,
             C_LIGHT_CARD,
         ),
         (
             "n = 40 / dir",
             "Declared change: no Georgian",
-            "Back-translation (tr→ka) & ref-only (ka→tr), Wikinews (consistency check).\nGemini 4-class κ: 0.25 / 0.20 (abstains more); decisive-only: 0.48 / 0.67.",
+            [
+                [
+                    ("Back-translation (tr→ka)", C_TEXT, True),
+                    (" & ", C_TEXT_MUTED, False),
+                    ("ref-only (ka→tr)", C_TEXT, True),
+                    (", Wikinews (", C_TEXT_MUTED, False),
+                    ("consistency check", C_AMBER, True),
+                    (").", C_TEXT_MUTED, False),
+                ],
+                [
+                    ("Gemini 4-class κ: ", C_TEXT_MUTED, False),
+                    ("0.25 / 0.20", C_AMBER, True),
+                    (" (abstains more); decisive-only: ", C_TEXT_MUTED, False),
+                    ("0.48 / 0.67", C_TEAL, True),
+                    (".", C_TEXT_MUTED, False),
+                ],
+            ],
             C_AMBER,
             C_WARN_BG,
         ),
         (
             "Jev & Graph",
             "Bonus #3 (Jev) & Bonus #5 (Graph)",
-            "Jev 1.14 abstains ~80% when p_max < 0.67 (swap κ 0.60 / 0.54).\nFacts-as-a-Graph (n=50): +0.72 n.s. (tr→ka), −2.49* ΔBLEU (ka→tr).",
+            [
+                [
+                    ("Jev 1.14", C_NAVY, True),
+                    (" abstains ", C_TEXT_MUTED, False),
+                    ("~80%", C_AMBER, True),
+                    (" when ", C_TEXT_MUTED, False),
+                    ("p_max < 0.67", C_AMBER, True),
+                    (" (swap κ ", C_TEXT_MUTED, False),
+                    ("0.60 / 0.54", C_TEAL, True),
+                    (").", C_TEXT_MUTED, False),
+                ],
+                [
+                    ("Facts-as-a-Graph", C_NAVY, True),
+                    (" (n=50): ", C_TEXT_MUTED, False),
+                    ("+0.72 n.s.", C_TEXT, True),
+                    (" (tr→ka), ", C_TEXT_MUTED, False),
+                    ("−2.49* ΔBLEU", C_RED, True),
+                    (" (ka→tr).", C_TEXT_MUTED, False),
+                ],
+            ],
             C_TEAL,
             C_GOOD_BG,
         ),
     ]
     yc = 1.40
-    for ci, (big, subhead, desc, accent, bg) in enumerate(cards_s4, start=2):
+    for ci, (big, subhead, desc_paras, accent, bg) in enumerate(cards_s4, start=2):
         cb = add_box(s4, 7.35, yc, 5.38, 1.70, bg, border_hex="#E2E8F0", radius=0.08)
         cb.name = f"wave_{ci}_s4_cbox"
         bar_c = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(7.35), Inches(yc), Inches(0.10), Inches(1.70))
@@ -745,7 +1014,7 @@ def build() -> None:
         t1.name = f"wave_{ci}_s4_cbig"
         t2 = add_text(s4, 10.05, yc + 0.19, 2.55, 0.35, subhead, size=11.0, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
         t2.name = f"wave_{ci}_s4_csub"
-        t3 = add_text(s4, 7.58, yc + 0.68, 5.02, 0.92, desc, size=11.8, color=C_TEXT_MUTED)
+        t3 = add_rich_text(s4, 7.58, yc + 0.68, 5.06, 0.92, desc_paras, size=11.1, default_color=C_TEXT_MUTED, space_after=5)
         t3.name = f"wave_{ci}_s4_cdesc"
         yc += 1.86
 
@@ -767,16 +1036,57 @@ def build() -> None:
     strip5.fill.fore_color.rgb = rgb(C_RED)
     strip5.line.fill.background()
 
-    add_text(s5, 0.7, 0.40, 8.0, 0.30, "TAKEAWAYS & TRANSPARENCY", size=11, bold=True, color="#5EEAD4")
-    add_text(s5, 0.7, 0.74, 11.8, 0.78, "Read the output, not just the script", size=38, bold=True, color="#FFFFFF", font=FONT_HEAD)
+    add_text(s5, 0.7, 0.40, 8.0, 0.30, "TAKEAWAYS & TRANSPARENCY", size=11, bold=True, color=C_TEAL_LT)
+    add_rich_text(
+        s5, 0.7, 0.74, 11.8, 0.78,
+        [[
+            ("Read the ", "#FFFFFF", True),
+            ("output", C_TEAL_LT, True),
+            (", not just the ", "#FFFFFF", True),
+            ("script", C_RED_LT, True),
+        ]],
+        size=38, default_color="#FFFFFF", default_bold=True, font=FONT_HEAD,
+    )
 
     takeaways = [
-        ("1", C_RED, "Verify the language, not the Unicode block", "NLLB's English pivot hides Bulgarian behind Georgian letters — passing script checks and surviving an archaic-token ban."),
-        ("2", C_TEAL, "Route choice depends on scale, direction & clean data", "tr→ka flips from Pivot (600M) to Direct (3.3B); 0.38%-weight LoRA beats full fine-tuning."),
-        ("3", C_AMBER, "BLEU is the floor — audit the judges too", "Open judges collapse on swap consistency; Gemini & Jev see no significant 600M winner where BLEU does."),
+        (
+            "1", C_RED, "Verify the language, not the Unicode block",
+            [[
+                ("NLLB's ", C_TEXT_SUB, False),
+                ("English pivot", C_RED_LT, True),
+                (" hides ", C_TEXT_SUB, False),
+                ("Bulgarian behind Georgian letters", C_RED_LT, True),
+                (" — passing script checks and surviving an ", C_TEXT_SUB, False),
+                ("archaic-token ban", C_AMBER_LT, True),
+                (".", C_TEXT_SUB, False),
+            ]],
+        ),
+        (
+            "2", C_TEAL, "Route choice depends on scale, direction & clean data",
+            [[
+                ("tr→ka flips from ", C_TEXT_SUB, False),
+                ("Pivot (600M)", C_RED_LT, True),
+                (" to ", C_TEXT_SUB, False),
+                ("Direct (3.3B)", C_TEAL_LT, True),
+                ("; ", C_TEXT_SUB, False),
+                ("0.38%-weight LoRA", C_TEAL_LT, True),
+                (" beats full fine-tuning.", C_TEXT_SUB, False),
+            ]],
+        ),
+        (
+            "3", C_AMBER, "BLEU is the floor — audit the judges too",
+            [[
+                ("Open judges collapse", C_RED_LT, True),
+                (" on swap consistency; ", C_TEXT_SUB, False),
+                ("Gemini & Jev", C_TEAL_LT, True),
+                (" see ", C_TEXT_SUB, False),
+                ("no significant 600M winner", C_AMBER_LT, True),
+                (" where BLEU does.", C_TEXT_SUB, False),
+            ]],
+        ),
     ]
     yt = 1.78
-    for wi, (num, col, head, body) in enumerate(takeaways, start=1):
+    for wi, (num, col, head, body_paras) in enumerate(takeaways, start=1):
         ov = s5.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.7), Inches(yt + 0.08), Inches(0.60), Inches(0.60))
         ov.name = f"wave_{wi}_s5_ov"
         ov.fill.solid()
@@ -795,37 +1105,55 @@ def build() -> None:
 
         th = add_text(s5, 1.48, yt, 6.75, 0.34, head, size=16.5, bold=True, color="#FFFFFF")
         th.name = f"wave_{wi}_s5_head"
-        tb = add_text(s5, 1.48, yt + 0.36, 6.75, 0.62, body, size=12.5, color=C_TEXT_SUB)
+        tb = add_rich_text(s5, 1.48, yt + 0.36, 6.75, 0.62, body_paras, size=12.5, default_color=C_TEXT_SUB)
         tb.name = f"wave_{wi}_s5_body"
         yt += 1.12
 
     # Honest Caveats box (bottom-left)
     add_box(s5, 0.7, 5.20, 7.55, 1.30, C_DARK_CARD, border_hex=C_DARK_BORDER, radius=0.08)
-    add_text(s5, 0.9, 5.28, 7.2, 0.26, "DISCLOSED LIMITATIONS (FULL AUDIT IN REPO)", size=9.8, bold=True, color="#FCD34D")
-    add_text(
-        s5, 0.9, 5.56, 7.2, 0.88,
-        "• Non-bilingual calibration (author reads Turkish, no Georgian) on 40 Wikinews items; shared A/B key was opened for tr→ka import before ka→tr labeling (disclosed).\n"
-        "• 16 subtitle scenes AI-authored & native-verified natural; exploratory ablations separated from pre-planned 600M baseline.",
-        size=10.6, color=C_TEXT_LIGHT,
+    add_text(s5, 0.9, 5.28, 7.2, 0.26, "DISCLOSED LIMITATIONS (FULL AUDIT IN REPO)", size=9.8, bold=True, color=C_AMBER_LT)
+    add_rich_text(
+        s5, 0.9, 5.56, 7.26, 0.88,
+        [
+            [
+                ("• ", C_AMBER_LT, True),
+                ("Non-bilingual calibration", "#FFFFFF", True),
+                (" (author reads Turkish, no Georgian) on 40 Wikinews items; ", C_TEXT_LIGHT, False),
+                ("shared A/B key", C_AMBER_LT, True),
+                (" was opened for tr→ka import before ka→tr labeling (disclosed).", C_TEXT_LIGHT, False),
+            ],
+            [
+                ("• ", C_AMBER_LT, True),
+                ("16 subtitle scenes", "#FFFFFF", True),
+                (" AI-authored & native-verified natural; ", C_TEXT_LIGHT, False),
+                ("exploratory ablations", C_AMBER_LT, True),
+                (" separated from pre-planned 600M baseline.", C_TEXT_LIGHT, False),
+            ],
+        ],
+        size=10.3, default_color=C_TEXT_LIGHT, space_after=4,
     )
 
     # Right column: Official Bonus Tracks (exact official #1-#8 numbering, accurate 3-vendor count!)
     add_box(s5, 8.60, 1.76, 4.12, 4.74, C_DARK_CARD, border_hex=C_DARK_BORDER, radius=0.08)
-    add_text(s5, 8.85, 1.90, 3.65, 0.30, "7 OF 8 OFFICIAL BONUSES IN REPO", size=10.8, bold=True, color="#5EEAD4")
+    add_text(s5, 8.85, 1.90, 3.65, 0.30, "7 OF 8 OFFICIAL BONUSES IN REPO", size=10.8, bold=True, color=C_TEAL_LT)
     bonuses = [
-        ("#1 Both directions", "tr→ka & ka→tr + pivots"),
-        ("#2 FARABI LoRA + FT", "600M, 3.3B & filtered"),
-        ("#3 Jev as judge", "jev-1.14.0 calibrated"),
-        ("#4 Judge council + κ", "4 judges · 3 vendors"),
-        ("#5 Facts as a graph", "Qwen3-32B, 50 items"),
-        ("#6 Subtitle reveals", "16 scenes, fact-checked"),
-        ("#8 Cross-group test", "runnable, self-tested"),
+        ("#1", " Both directions", "tr→ka & ka→tr + pivots"),
+        ("#2", " FARABI LoRA + FT", "600M, 3.3B & filtered"),
+        ("#3", " Jev as judge", "jev-1.14.0 calibrated"),
+        ("#4", " Judge council + κ", "4 judges · 3 vendors"),
+        ("#5", " Facts as a graph", "Qwen3-32B, 50 items"),
+        ("#6", " Subtitle reveals", "16 scenes, fact-checked"),
+        ("#8", " Cross-group test", "runnable, self-tested"),
     ]
     yb = 2.30
-    for title_b, detail_b in bonuses:
+    for tag_b, title_b, detail_b in bonuses:
         add_box(s5, 8.82, yb, 3.68, 0.50, "#1A2233", border_hex="#334155", radius=0.14)
-        add_text(s5, 8.96, yb + 0.08, 1.95, 0.34, title_b, size=10.8, bold=True, color="#FFFFFF", valign=MSO_ANCHOR.MIDDLE)
-        add_text(s5, 10.90, yb + 0.08, 1.50, 0.34, detail_b, size=9.8, color=C_TEXT_SUB, align=PP_ALIGN.RIGHT, valign=MSO_ANCHOR.MIDDLE)
+        add_rich_text(
+            s5, 8.96, yb + 0.08, 2.02, 0.34,
+            [[(tag_b, C_TEAL_LT, True), (title_b, "#FFFFFF", True)]],
+            size=10.8, valign=MSO_ANCHOR.MIDDLE,
+        )
+        add_text(s5, 10.95, yb + 0.08, 1.45, 0.34, detail_b, size=9.8, color="#CBD5E1", align=PP_ALIGN.RIGHT, valign=MSO_ANCHOR.MIDDLE)
         yb += 0.58
 
     # Sleek dark-theme GitHub link badge (teal outline, no glaring white/blue!)
