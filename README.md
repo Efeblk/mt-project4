@@ -24,7 +24,7 @@ Türkiye and Georgia share a land border, heavy trade and tourism traffic, and a
 | Judge sample | 200 devtest items (same IDs both directions, seed 20261209) | 3-round LLM judges |
 | Human calibration | 40 judged items per direction | Cohen's κ, reviewer vs. judges |
 | OPUS `tr–ka` adapter data | 27,192 raw pairs (KDE4, GNOME, Wikimedia, Tatoeba; license-traceable) → 14,145 train / 596 dev cleaned pairs = 28,290 / 1,192 bidirectional examples | LoRA adapter and full fine-tune. 0 overlap with FLORES dev or devtest. 89% KDE4 UI strings; 14% have no Georgian letters on the Georgian side (audit and a script-filtered retrain: [`data/CLEANING.md`](data/CLEANING.md) §4). |
-| Subtitle slice | 16 Turkish one-line scenes (13 written for this project, 3 adapted from lecture examples), each with one fact to preserve; English glosses; **no Georgian reference** | Dramatic-reveal / phenomenon check, judged by fact preservation, not BLEU |
+| Subtitle slice | 16 Turkish one-line scenes (written by an AI assistant for this project, 3 adapted from lecture examples), each with one fact to preserve; English glosses; **no Georgian reference** | Dramatic-reveal / phenomenon check, judged by fact preservation, not BLEU |
 
 `data/` is gitignored; manifests, item IDs and the overlap audit are committed under [`data/manifests/`](data/manifests/).
 

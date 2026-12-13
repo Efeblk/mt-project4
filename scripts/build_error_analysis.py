@@ -119,7 +119,7 @@ def main() -> None:
           "The pivot route has to squeeze each sentence through English. The English column shows the loss in a language "
           "everyone in the room can read. These losses are in the English *intermediate*. Georgian has no grammatical "
           "gender, so when pass 2 writes real Georgian, 'he' becomes the neutral ის again; the gender loss reaches the "
-          "Georgian output only when pass 2 falls into Bulgarian (той 'he'). The 16 scenes were written for this project "
+          "Georgian output only when pass 2 falls into Bulgarian (той 'he'). The 16 scenes were written by an AI assistant for this project "
           "and have no Georgian reference; 'fact kept' is judged by Gemini and Jev, with no human check.", ""]
     d600 = load(RUNS / f"subtitle_nllb600m-direct_tr-ka_{TS}" / "predictions.jsonl")
     p600 = load(RUNS / f"subtitle_nllb600m-pivot_tr-ka_{TS}" / "predictions.jsonl")
