@@ -43,14 +43,25 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | madlad3b-pivot | 640/1012 | 561/1012 | 14/16 | 14/16 |
 | nllb3.3b-direct | 0/1012 | 0/1012 | 0/16 | 0/16 |
 | nllb3.3b-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb3.3b-oracle-pivot_tr-ka_test_20261213 | – | – | – | – |
 | nllb3.3b-pivot | 39/1012 | 36/1012 | 6/16 | 4/16 |
+| nllb3.3b-pivot-aze_tr-ka_test_20261213 | – | – | – | – |
+| nllb3.3b-pivot-control_tr-ka_test_20261213 | – | – | – | – |
 | nllb3.3b-pivot-noarchaic | 0/1012 | 22/1012 | 0/16 | 3/16 |
 | nllb3.3b-pivot-rerun | 39/1012 | 35/1012 | 6/16 | 4/16 |
+| nllb3.3b-pivot-rus_tr-ka_test_20261213 | – | – | – | – |
 | nllb600m-direct | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb600m-direct-beam1_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-direct-beam8_tr-ka_test_20261213 | – | – | – | – |
 | nllb600m-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
+| nllb600m-farabi-lora-pivot_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-fullft-direct_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-fullft-pivot_tr-ka_test_20261213 | – | – | – | – |
 | nllb600m-oracle-pivot_tr-ka_test_20261213 | – | – | – | – |
 | nllb600m-pivot | 7/1012 | 7/1012 | 8/16 | 5/16 |
 | nllb600m-pivot-aze_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-pivot-beam1_tr-ka_test_20261213 | – | – | – | – |
+| nllb600m-pivot-beam8_tr-ka_test_20261213 | – | – | – | – |
 | nllb600m-pivot-noarchaic | 0/1012 | 1/1012 | 0/16 | 4/16 |
 | nllb600m-pivot-rerun | 7/1012 | 6/1012 | 8/16 | 6/16 |
 | nllb600m-pivot-rus_tr-ka_test_20261213 | – | – | – | – |
@@ -63,6 +74,19 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | madlad3b_direct_vs_pivot | tr-ka | 0.3725 [0.3569, 0.3887] | 0.4032 [0.3878, 0.4190] | -0.0307 [-0.0413, -0.0205] * |
 | nllb3.3b_direct_vs_pivot | ka-tr | 0.8290 [0.8220, 0.8357] | 0.8317 [0.8257, 0.8377] | -0.0027 [-0.0066, +0.0009] |
 | nllb3.3b_direct_vs_pivot | tr-ka | 0.8387 [0.8321, 0.8450] | 0.7987 [0.7870, 0.8095] | +0.0400 [+0.0306, +0.0498] * |
+| nllb3.3b_farabi_vs_direct | ka-tr | 0.8330 [0.8265, 0.8394] | 0.8290 [0.8220, 0.8357] | +0.0040 [+0.0014, +0.0066] * |
+| nllb3.3b_farabi_vs_direct | tr-ka | 0.8403 [0.8340, 0.8465] | 0.8387 [0.8321, 0.8450] | +0.0016 [-0.0019, +0.0051] |
+| nllb3.3b_farabi_vs_pivot | ka-tr | 0.8330 [0.8265, 0.8394] | 0.8317 [0.8257, 0.8377] | +0.0013 [-0.0024, +0.0047] |
+| nllb3.3b_farabi_vs_pivot | tr-ka | 0.8403 [0.8340, 0.8465] | 0.7987 [0.7870, 0.8095] | +0.0416 [+0.0321, +0.0516] * |
+| nllb3.3b_oracle_pivot_vs_pivot | ka-tr | 0.8679 [0.8624, 0.8733] | 0.8317 [0.8257, 0.8377] | +0.0362 [+0.0318, +0.0405] * |
+| nllb3.3b_oracle_pivot_vs_pivot | tr-ka | 0.8183 [0.8082, 0.8279] | 0.7987 [0.7870, 0.8095] | +0.0196 [+0.0105, +0.0289] * |
+| nllb3.3b_pivot_aze_vs_pivot | ka-tr | 0.8170 [0.8095, 0.8242] | 0.8317 [0.8257, 0.8377] | -0.0147 [-0.0191, -0.0106] * |
+| nllb3.3b_pivot_aze_vs_pivot | tr-ka | 0.8304 [0.8240, 0.8367] | 0.7987 [0.7870, 0.8095] | +0.0317 [+0.0224, +0.0415] * |
+| nllb3.3b_pivot_control_vs_pivot | ka-tr | 0.8317 [0.8257, 0.8377] | 0.8317 [0.8257, 0.8377] | +0.0000 [+0.0000, +0.0000] |
+| nllb3.3b_pivot_control_vs_pivot | tr-ka | 0.7987 [0.7870, 0.8095] | 0.7987 [0.7870, 0.8095] | +0.0000 [+0.0000, +0.0000] |
+| nllb3.3b_pivot_noarchaic_vs_rerun | tr-ka | 0.8041 [0.7934, 0.8141] | 0.7992 [0.7877, 0.8100] | +0.0049 [+0.0020, +0.0082] * |
+| nllb3.3b_pivot_rus_vs_pivot | ka-tr | 0.8241 [0.8174, 0.8306] | 0.8317 [0.8257, 0.8377] | -0.0077 [-0.0114, -0.0040] * |
+| nllb3.3b_pivot_rus_vs_pivot | tr-ka | 0.8403 [0.8342, 0.8461] | 0.7987 [0.7870, 0.8095] | +0.0416 [+0.0324, +0.0514] * |
 | nllb3.3b_vs_nllb600m_direct | ka-tr | 0.8290 [0.8220, 0.8357] | 0.7892 [0.7809, 0.7972] | +0.0399 [+0.0356, +0.0443] * |
 | nllb3.3b_vs_nllb600m_direct | tr-ka | 0.8387 [0.8321, 0.8450] | 0.7970 [0.7882, 0.8055] | +0.0417 [+0.0361, +0.0473] * |
 | nllb600m_direct_vs_pivot | ka-tr | 0.7892 [0.7809, 0.7972] | 0.7980 [0.7902, 0.8058] | -0.0089 [-0.0128, -0.0050] * |
@@ -71,6 +95,19 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | nllb600m_farabi_vs_direct | tr-ka | 0.7971 [0.7884, 0.8054] | 0.7970 [0.7882, 0.8055] | +0.0001 [-0.0047, +0.0050] |
 | nllb600m_farabi_vs_pivot | ka-tr | 0.7932 [0.7851, 0.8012] | 0.7980 [0.7902, 0.8058] | -0.0048 [-0.0089, -0.0008] * |
 | nllb600m_farabi_vs_pivot | tr-ka | 0.7971 [0.7884, 0.8054] | 0.8031 [0.7948, 0.8112] | -0.0059 [-0.0122, +0.0004] |
+| nllb600m_fullft_vs_direct | ka-tr | 0.7809 [0.7727, 0.7890] | 0.7892 [0.7809, 0.7972] | -0.0083 [-0.0128, -0.0038] * |
+| nllb600m_fullft_vs_direct | tr-ka | 0.7928 [0.7836, 0.8014] | 0.7970 [0.7882, 0.8055] | -0.0042 [-0.0100, +0.0016] |
+| nllb600m_fullft_vs_lora | ka-tr | 0.7809 [0.7727, 0.7890] | 0.7932 [0.7851, 0.8012] | -0.0123 [-0.0158, -0.0087] * |
+| nllb600m_fullft_vs_lora | tr-ka | 0.7928 [0.7836, 0.8014] | 0.7971 [0.7884, 0.8054] | -0.0044 [-0.0096, +0.0007] |
+| nllb600m_fullft_vs_pivot | ka-tr | 0.7809 [0.7727, 0.7890] | 0.7980 [0.7902, 0.8058] | -0.0171 [-0.0217, -0.0126] * |
+| nllb600m_fullft_vs_pivot | tr-ka | 0.7928 [0.7836, 0.8014] | 0.8031 [0.7948, 0.8112] | -0.0103 [-0.0172, -0.0035] * |
+| nllb600m_oracle_pivot_vs_pivot | ka-tr | 0.8419 [0.8351, 0.8485] | 0.7980 [0.7902, 0.8058] | +0.0439 [+0.0391, +0.0486] * |
+| nllb600m_oracle_pivot_vs_pivot | tr-ka | 0.8213 [0.8130, 0.8294] | 0.8031 [0.7948, 0.8112] | +0.0183 [+0.0126, +0.0238] * |
+| nllb600m_pivot_aze_vs_pivot | ka-tr | 0.7716 [0.7627, 0.7805] | 0.7980 [0.7902, 0.8058] | -0.0264 [-0.0316, -0.0214] * |
+| nllb600m_pivot_aze_vs_pivot | tr-ka | 0.7806 [0.7720, 0.7890] | 0.8031 [0.7948, 0.8112] | -0.0225 [-0.0284, -0.0166] * |
+| nllb600m_pivot_noarchaic_vs_rerun | tr-ka | 0.8050 [0.7972, 0.8128] | 0.8026 [0.7943, 0.8107] | +0.0024 [+0.0002, +0.0055] * |
+| nllb600m_pivot_rus_vs_pivot | ka-tr | 0.7820 [0.7729, 0.7909] | 0.7980 [0.7902, 0.8058] | -0.0160 [-0.0207, -0.0115] * |
+| nllb600m_pivot_rus_vs_pivot | tr-ka | 0.8034 [0.7955, 0.8114] | 0.8031 [0.7948, 0.8112] | +0.0003 [-0.0048, +0.0057] |
 
 ## 5. LLM judges: 3 rounds (blind, fresh swap, reveal reference), NLLB-600M direct vs. pivot
 
@@ -141,24 +178,32 @@ Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_w
 
 ## 8. Where does the pivot lose? Oracle pivot and other pivot languages
 
-*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output, so the gap oracle − pivot is the price of pass-1 errors. *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or `azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot.
+*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output, so the gap oracle − pivot is the price of pass-1 errors. *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or `azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot for NLLB-600M (all runs on the same local GPU). For NLLB-3.3B the official pivot was decoded on a Colab A100 and the ablations on a Colab L4, so the 3.3B Δs are against the English pivot re-decoded on the L4 (the control row). The control turned out byte-identical to the official A100 run (0/1012 outputs differ in either direction, same bf16 and batch size), so there is no hardware confound.
 
 | Model | Direction | Route | Pass-1 BLEU vs human pivot text | BLEU | Δ BLEU vs English pivot | Δ chrF++ | Δ COMET | Archaic letters | Decodes to Bulgarian |
 |---|---|---|---|---|---|---|---|---|---|
 | nllb600m | tr-ka | direct |  | 24.57 [23.67, 25.45] | -1.35 [-1.95, -0.76] * | -1.10 [-1.66, -0.55] * | -0.0061 [-0.0121, +0.0001] | 0/1012 | 0/1012 |
 | nllb600m | tr-ka | English pivot (official) | 39.99 | 25.92 [24.96, 26.86] |  |  |  | 7/1012 | 7/1012 |
-| nllb600m | tr-ka | oracle pivot (human English) | (human) | 30.82 [29.88, 31.75] | +4.90 [+4.26, +5.54] * | +5.00 [+4.47, +5.55] * | – | 4/1012 | 4/1012 |
-| nllb600m | tr-ka | Russian pivot | 25.55 | 25.07 [24.10, 26.04] | -0.85 [-1.47, -0.25] * | -0.56 [-1.06, -0.06] * | – | 0/1012 | 0/1012 |
-| nllb600m | tr-ka | Azerbaijani pivot | 19.03 | 22.92 [22.03, 23.81] | -3.00 [-3.61, -2.39] * | -2.66 [-3.17, -2.14] * | – | 0/1012 | 0/1012 |
+| nllb600m | tr-ka | oracle pivot (human English) | (human) | 30.82 [29.88, 31.75] | +4.90 [+4.26, +5.54] * | +5.00 [+4.47, +5.55] * | +0.0183 [+0.0126, +0.0238] * | 4/1012 | 4/1012 |
+| nllb600m | tr-ka | Russian pivot | 25.55 | 25.07 [24.10, 26.04] | -0.85 [-1.47, -0.25] * | -0.56 [-1.06, -0.06] * | +0.0003 [-0.0048, +0.0057] | 0/1012 | 0/1012 |
+| nllb600m | tr-ka | Azerbaijani pivot | 19.03 | 22.92 [22.03, 23.81] | -3.00 [-3.61, -2.39] * | -2.66 [-3.17, -2.14] * | -0.0225 [-0.0284, -0.0166] * | 0/1012 | 0/1012 |
 | nllb600m | ka-tr | direct |  | 18.69 [17.77, 19.64] | -1.15 [-1.76, -0.53] * | -0.80 [-1.32, -0.29] * | -0.0089 [-0.0128, -0.0050] * |  |  |
 | nllb600m | ka-tr | English pivot (official) | 29.14 | 19.84 [18.88, 20.82] |  |  |  |  |  |
-| nllb600m | ka-tr | oracle pivot (human English) | (human) | 33.35 [32.20, 34.50] | +13.51 [+12.58, +14.45] * | +11.94 [+11.18, +12.68] * | – |  |  |
-| nllb600m | ka-tr | Russian pivot | 23.02 | 17.52 [16.60, 18.51] | -2.32 [-2.94, -1.69] * | -2.05 [-2.56, -1.54] * | – |  |  |
-| nllb600m | ka-tr | Azerbaijani pivot | 16.18 | 16.92 [16.01, 17.84] | -2.92 [-3.59, -2.25] * | -2.87 [-3.46, -2.30] * | – |  |  |
+| nllb600m | ka-tr | oracle pivot (human English) | (human) | 33.35 [32.20, 34.50] | +13.51 [+12.58, +14.45] * | +11.94 [+11.18, +12.68] * | +0.0439 [+0.0391, +0.0486] * |  |  |
+| nllb600m | ka-tr | Russian pivot | 23.02 | 17.52 [16.60, 18.51] | -2.32 [-2.94, -1.69] * | -2.05 [-2.56, -1.54] * | -0.0160 [-0.0207, -0.0115] * |  |  |
+| nllb600m | ka-tr | Azerbaijani pivot | 16.18 | 16.92 [16.01, 17.84] | -2.92 [-3.59, -2.25] * | -2.87 [-3.46, -2.30] * | -0.0264 [-0.0316, -0.0214] * |  |  |
 | nllb3.3b | tr-ka | direct |  | 29.54 [28.63, 30.43] | +0.97 [+0.21, +1.75] * | +1.61 [+0.89, +2.38] * | +0.0400 [+0.0306, +0.0498] * | 0/1012 | 0/1012 |
 | nllb3.3b | tr-ka | English pivot (official) | 44.85 | 28.57 [27.51, 29.62] |  |  |  | 39/1012 | 36/1012 |
+| nllb3.3b | tr-ka | English pivot re-decoded on the ablation GPU (control; Δ = hardware effect) | 44.85 | 28.57 [27.51, 29.62] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.0000 [+0.0000, +0.0000] | 39/1012 | 36/1012 |
+| nllb3.3b | tr-ka | oracle pivot (human English) | (human) | 33.46 [32.34, 34.57] | +4.89 [+4.11, +5.67] * | +4.59 [+3.78, +5.40] * | +0.0196 [+0.0105, +0.0289] * | 34/1012 | 27/1012 |
+| nllb3.3b | tr-ka | Russian pivot | 30.62 | 29.05 [28.03, 30.06] | +0.48 [-0.35, +1.33] | +1.30 [+0.51, +2.10] * | +0.0416 [+0.0324, +0.0514] * | 0/1012 | 0/1012 |
+| nllb3.3b | tr-ka | Azerbaijani pivot | 22.27 | 27.84 [26.84, 28.83] | -0.73 [-1.51, +0.05] | +0.16 [-0.60, +0.93] | +0.0317 [+0.0224, +0.0415] * | 0/1012 | 0/1012 |
 | nllb3.3b | ka-tr | direct |  | 23.49 [22.49, 24.49] | -1.36 [-2.09, -0.64] * | -1.28 [-1.87, -0.70] * | -0.0027 [-0.0066, +0.0009] |  |  |
 | nllb3.3b | ka-tr | English pivot (official) | 33.42 | 24.86 [23.81, 25.91] |  |  |  |  |  |
+| nllb3.3b | ka-tr | English pivot re-decoded on the ablation GPU (control; Δ = hardware effect) | 33.42 | 24.86 [23.81, 25.91] | +0.00 [+0.00, +0.00] | +0.00 [+0.00, +0.00] | +0.0000 [+0.0000, +0.0000] |  |  |
+| nllb3.3b | ka-tr | oracle pivot (human English) | (human) | 40.48 [39.28, 41.68] | +15.63 [+14.58, +16.65] * | +12.99 [+12.18, +13.79] * | +0.0362 [+0.0318, +0.0405] * |  |  |
+| nllb3.3b | ka-tr | Russian pivot | 27.09 | 22.44 [21.43, 23.45] | -2.42 [-3.12, -1.71] * | -2.33 [-2.91, -1.74] * | -0.0077 [-0.0114, -0.0040] * |  |  |
+| nllb3.3b | ka-tr | Azerbaijani pivot | 19.01 | 21.68 [20.63, 22.74] | -3.17 [-3.92, -2.44] * | -3.21 [-3.83, -2.59] * | -0.0147 [-0.0191, -0.0106] * |  |  |
 
 Δ for the *direct* row is direct − English pivot (the §1 comparison). Caveat for the oracle row: FLORES-200 was translated *from* English, so the human English is the original that both the Turkish and the Georgian references were made from. The oracle gain is therefore an upper bound on what a perfect pass 1 would buy, not a pure measure of pass-1 error. The pseudo-Georgian columns are the cleaner evidence: the oracle pivot still writes Bulgarian in Georgian letters, so the bug lives in the English→Georgian pass itself.
 
@@ -172,4 +217,33 @@ Pass 1 (tr→en) is reused unchanged; pass 2 (en→ka) is re-decoded with `bad_w
 | ka-tr | 1 | 16.79 [15.95, 17.63] | 18.02 [17.10, 18.99] | -1.23 [-1.90, -0.58] * | -0.43 [-1.00, +0.12] |
 | ka-tr | 4 (official) | 18.69 [17.77, 19.64] | 19.84 [18.88, 20.82] | -1.15 [-1.76, -0.53] * | -0.80 [-1.32, -0.29] * |
 | ka-tr | 8 | 18.92 [18.01, 19.84] | 20.06 [19.08, 21.05] | -1.14 [-1.80, -0.51] * | -0.95 [-1.53, -0.37] * |
+
+## 9. Full fine-tune vs. LoRA adapter on NLLB-600M (Bonus #2), and what tuning does to the English pivot
+
+Same training data (license-clean OPUS tr↔ka, 28,290 pairs, both directions with NLLB source/target tags), same 2 epochs and dev-loss checkpoint selection. Full fine-tune: every weight trained (fp32 master weights, bf16 autocast, Adafactor, lr 5e-5). 615M trainable parameters, best dev loss 1.559 (LoRA: 1.895).
+
+| Direction | Full-FT BLEU | Δ vs base direct | Δ vs LoRA | Δ vs English pivot | Δ COMET vs base direct |
+|---|---|---|---|---|---|
+| tr-ka | 24.69 [23.79, 25.56] | +0.12 [-0.37, +0.61] | -0.46 [-0.91, -0.02] * | -1.23 [-1.85, -0.64] * | -0.0042 [-0.0100, +0.0016] |
+| ka-tr | 18.27 [17.41, 19.14] | -0.41 [-0.95, +0.13] | -0.71 [-1.22, -0.21] * | -1.56 [-2.29, -0.84] * | -0.0083 [-0.0128, -0.0038] * |
+
+Forgetting check: the tuned models run the *English pivot* route too. Pass 1 (X→English) is scored against the human FLORES English; the pivot BLEU is the final target.
+
+| Direction | Model | Pass-1 BLEU (X→English) | Pivot-route BLEU | Δ pivot BLEU vs base pivot |
+|---|---|---|---|---|
+| tr-ka | base | 39.99 | 25.92 [24.96, 26.86] |  |
+| tr-ka | LoRA adapter | 40.04 | 26.72 [25.80, 27.64] | +0.80 [+0.33, +1.27] * |
+| tr-ka | full fine-tune | 39.64 | 25.95 [25.06, 26.83] | +0.03 [-0.49, +0.57] |
+| ka-tr | base | 29.14 | 19.84 [18.88, 20.82] |  |
+| ka-tr | LoRA adapter | 28.87 | 20.14 [19.18, 21.11] | +0.30 [-0.18, +0.81] |
+| ka-tr | full fine-tune | 28.16 | 19.50 [18.62, 20.37] | -0.34 [-0.93, +0.24] |
+
+## 10. Main judge on NLLB-3.3B direct vs. pivot (same 200 items, same 3-round protocol)
+
+| Direction | Judge | Items voted | Swap κ | Picks first position | Votes: direct / pivot / tie / review | Net direct − pivot (95% CI) |
+|---|---|---|---|---|---|---|
+| tr-ka | gemini-3.8-flash | 200 | 0.797 | 0.527 | 62 / 62 / 12 / 64 | 0.000 [-0.102, 0.104] |
+| tr-ka | jev-1.14 | 200 | 0.605 | 0.456 | 29 / 19 / 3 / 149 | 0.050 [-0.020, 0.122] |
+| ka-tr | gemini-3.8-flash | 200 | 0.686 | 0.562 | 40 / 58 / 11 / 91 | -0.090 [-0.190, 0.005] |
+| ka-tr | jev-1.14 | 200 | 0.473 | 0.458 | 16 / 18 / 3 / 163 | -0.010 [-0.070, 0.049] |
 

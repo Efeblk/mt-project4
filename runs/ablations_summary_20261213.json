@@ -1426,7 +1426,103 @@
       "either": 0,
       "item_ids": []
     },
+    "nllb3.3b-oracle-pivot": {
+      "n": 1012,
+      "archaic": 34,
+      "decoded_bulgarian": 27,
+      "either": 34,
+      "item_ids": [
+        "flores_test_0006",
+        "flores_test_0039",
+        "flores_test_0070",
+        "flores_test_0075",
+        "flores_test_0080",
+        "flores_test_0084",
+        "flores_test_0103",
+        "flores_test_0110",
+        "flores_test_0126",
+        "flores_test_0134",
+        "flores_test_0149",
+        "flores_test_0178",
+        "flores_test_0192",
+        "flores_test_0198",
+        "flores_test_0221",
+        "flores_test_0245",
+        "flores_test_0260",
+        "flores_test_0263",
+        "flores_test_0269",
+        "flores_test_0287",
+        "flores_test_0311",
+        "flores_test_0319",
+        "flores_test_0383",
+        "flores_test_0461",
+        "flores_test_0473",
+        "flores_test_0478",
+        "flores_test_0653",
+        "flores_test_0693",
+        "flores_test_0794",
+        "flores_test_0804",
+        "flores_test_0883",
+        "flores_test_0898",
+        "flores_test_0900",
+        "flores_test_1003"
+      ]
+    },
     "nllb3.3b-pivot": {
+      "n": 1012,
+      "archaic": 39,
+      "decoded_bulgarian": 36,
+      "either": 39,
+      "item_ids": [
+        "flores_test_0006",
+        "flores_test_0040",
+        "flores_test_0081",
+        "flores_test_0084",
+        "flores_test_0086",
+        "flores_test_0103",
+        "flores_test_0104",
+        "flores_test_0126",
+        "flores_test_0178",
+        "flores_test_0192",
+        "flores_test_0218",
+        "flores_test_0253",
+        "flores_test_0254",
+        "flores_test_0260",
+        "flores_test_0262",
+        "flores_test_0263",
+        "flores_test_0269",
+        "flores_test_0279",
+        "flores_test_0281",
+        "flores_test_0287",
+        "flores_test_0311",
+        "flores_test_0319",
+        "flores_test_0327",
+        "flores_test_0439",
+        "flores_test_0473",
+        "flores_test_0478",
+        "flores_test_0652",
+        "flores_test_0729",
+        "flores_test_0755",
+        "flores_test_0779",
+        "flores_test_0794",
+        "flores_test_0831",
+        "flores_test_0898",
+        "flores_test_0899",
+        "flores_test_0918",
+        "flores_test_0923",
+        "flores_test_0954",
+        "flores_test_0961",
+        "flores_test_0969"
+      ]
+    },
+    "nllb3.3b-pivot-aze": {
+      "n": 1012,
+      "archaic": 0,
+      "decoded_bulgarian": 0,
+      "either": 0,
+      "item_ids": []
+    },
+    "nllb3.3b-pivot-control": {
       "n": 1012,
       "archaic": 39,
       "decoded_bulgarian": 36,
@@ -1550,6 +1646,13 @@
         "flores_test_0969"
       ]
     },
+    "nllb3.3b-pivot-rus": {
+      "n": 1012,
+      "archaic": 0,
+      "decoded_bulgarian": 0,
+      "either": 0,
+      "item_ids": []
+    },
     "nllb600m-direct": {
       "n": 1012,
       "archaic": 0,
@@ -1572,6 +1675,29 @@
       "item_ids": []
     },
     "nllb600m-farabi-lora": {
+      "n": 1012,
+      "archaic": 0,
+      "decoded_bulgarian": 0,
+      "either": 0,
+      "item_ids": []
+    },
+    "nllb600m-farabi-lora-pivot": {
+      "n": 1012,
+      "archaic": 1,
+      "decoded_bulgarian": 0,
+      "either": 1,
+      "item_ids": [
+        "flores_test_0653"
+      ]
+    },
+    "nllb600m-fullft-direct": {
+      "n": 1012,
+      "archaic": 0,
+      "decoded_bulgarian": 0,
+      "either": 0,
+      "item_ids": []
+    },
+    "nllb600m-fullft-pivot": {
       "n": 1012,
       "archaic": 0,
       "decoded_bulgarian": 0,
@@ -1709,6 +1835,30 @@
       "bleu": 33.4237949543685,
       "chrf_pp": 56.020066456110676
     },
+    "nllb3.3b-pivot-aze|tr-ka": {
+      "pivot_lang": "azj_Latn",
+      "n": 1012,
+      "bleu": 22.270785072559715,
+      "chrf_pp": 41.14399453645974
+    },
+    "nllb3.3b-pivot-aze|ka-tr": {
+      "pivot_lang": "azj_Latn",
+      "n": 1012,
+      "bleu": 19.00609019344873,
+      "chrf_pp": 38.07918013829931
+    },
+    "nllb3.3b-pivot-control|tr-ka": {
+      "pivot_lang": "eng_Latn",
+      "n": 1012,
+      "bleu": 44.84639490632515,
+      "chrf_pp": 63.90397354144326
+    },
+    "nllb3.3b-pivot-control|ka-tr": {
+      "pivot_lang": "eng_Latn",
+      "n": 1012,
+      "bleu": 33.4237949543685,
+      "chrf_pp": 56.020066456110676
+    },
     "nllb3.3b-pivot-noarchaic|tr-ka": {
       "pivot_lang": "eng_Latn",
       "n": 1012,
@@ -1720,6 +1870,42 @@
       "n": 1012,
       "bleu": 44.84639490632515,
       "chrf_pp": 63.90397354144326
+    },
+    "nllb3.3b-pivot-rus|tr-ka": {
+      "pivot_lang": "rus_Cyrl",
+      "n": 1012,
+      "bleu": 30.620802786508843,
+      "chrf_pp": 47.854513069541554
+    },
+    "nllb3.3b-pivot-rus|ka-tr": {
+      "pivot_lang": "rus_Cyrl",
+      "n": 1012,
+      "bleu": 27.08817319215284,
+      "chrf_pp": 45.64627779844544
+    },
+    "nllb600m-farabi-lora-pivot|tr-ka": {
+      "pivot_lang": "eng_Latn",
+      "n": 1012,
+      "bleu": 40.040583121809604,
+      "chrf_pp": 60.37276001598342
+    },
+    "nllb600m-farabi-lora-pivot|ka-tr": {
+      "pivot_lang": "eng_Latn",
+      "n": 1012,
+      "bleu": 28.873917620230287,
+      "chrf_pp": 52.638023377892566
+    },
+    "nllb600m-fullft-pivot|tr-ka": {
+      "pivot_lang": "eng_Latn",
+      "n": 1012,
+      "bleu": 39.642377861628276,
+      "chrf_pp": 60.04690338353921
+    },
+    "nllb600m-fullft-pivot|ka-tr": {
+      "pivot_lang": "eng_Latn",
+      "n": 1012,
+      "bleu": 28.155304318292725,
+      "chrf_pp": 52.26352081512579
     },
     "nllb600m-pivot|tr-ka": {
       "pivot_lang": "eng_Latn",

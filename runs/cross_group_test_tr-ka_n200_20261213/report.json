@@ -1,0 +1,438 @@
+{
+  "meta": {
+    "date_utc": "2026-12-13T11:11:39.724486+00:00",
+    "model": "facebook/nllb-200-distilled-600M",
+    "model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "num_beams": 4,
+    "seed": 20261213,
+    "items": "FLORES-200 devtest first 200",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.6",
+    "sacrebleu": "2.6.0",
+    "device": "cuda"
+  },
+  "reports": [
+    {
+      "direction": "tur_Latn->kat_Geor",
+      "n": 200,
+      "elapsed_s": 171.6,
+      "corpus": {
+        "direct": {
+          "bleu": 25.184236515161224,
+          "chrf_pp": 40.29580199294397
+        },
+        "pivot": {
+          "bleu": 27.1177430193445,
+          "chrf_pp": 42.06357019464743
+        },
+        "oracle_pivot": {
+          "bleu": 31.804178701732557,
+          "chrf_pp": 46.62176191101653
+        },
+        "pivot_pass1_vs_human_english": {
+          "bleu": 39.69107583004,
+          "chrf_pp": 60.313322531894464
+        }
+      },
+      "direct_minus_pivot": {
+        "bleu": {
+          "delta": -1.9335065041832742,
+          "ci95": [
+            -3.658375971264289,
+            -0.4185245683149699
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        },
+        "chrf_pp": {
+          "delta": -1.7677682017034613,
+          "ci95": [
+            -3.375438999127351,
+            -0.4017447579430659
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        }
+      },
+      "oracle_minus_pivot": {
+        "bleu": {
+          "delta": 4.686435682388058,
+          "ci95": [
+            3.41039057919529,
+            6.0886051165479325
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        },
+        "chrf_pp": {
+          "delta": 4.558191716369095,
+          "ci95": [
+            3.472557057797176,
+            5.709596149568739
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        }
+      },
+      "audit": {
+        "direct": {
+          "target_script": "GEORGIAN",
+          "mean_script_share": 0.9824830918652293,
+          "n_low_script_share": 4,
+          "n_unseen_chars": 2,
+          "n_source_copy": 0,
+          "n_english_leak": 0,
+          "flagged": [
+            {
+              "i": 8,
+              "script_share": 0.784,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "2017 წლის ბოლოს, Siminoff გამოვიდა სავაჭრო სატელევიზიო არხ QVC-ზე."
+            },
+            {
+              "i": 23,
+              "script_share": 0.712,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "ფილმიდან ორი სიმღერა, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა 26 ნომინაცია მიიღო - რაც ყველა სხვა სტუდიაზე მეტია."
+            },
+            {
+              "i": 43,
+              "script_share": 0.96,
+              "unseen_chars": "бит",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "802.11n-ის სიჩქარე მნიშვნელოვნად უფრო სწრაფია, ვიდრე მისი წინამორბედი, რომლის მაქსიმალური თეორიული სამუშაო მოცულობა 600 მбит/ს-ია."
+            },
+            {
+              "i": 71,
+              "script_share": 0.966,
+              "unseen_chars": "Y",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "პრემიერ-მინისტრმა, სტივენ ჰარპერმა PYO-ში HSYH-ის ლიდერ ჯეკ ლაიტონთან 25 წუთიანი შეხვედრის შემდეგ მიიღო გადაწყვეტილება, რომ მთავრობის მიერ \"სუფთა ჰაერის კანონის\" მეორე შეფასებამდე ყველა მხარის მიერ განსახილველ კომიტეტს გადაუგზავნოს განსახილველად."
+            },
+            {
+              "i": 109,
+              "script_share": 0.654,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "პოლიციამ 150 მეტრში შავი Oldsmobile Intrigue-ის მანქანა დააყენა."
+            },
+            {
+              "i": 171,
+              "script_share": 0.623,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "2015 წლის ბოლოს TogiNet-მა AstroNet Radio შექმნა გვერდითი სადგურად."
+            }
+          ]
+        },
+        "pivot": {
+          "target_script": "GEORGIAN",
+          "mean_script_share": 0.9837653569355127,
+          "n_low_script_share": 2,
+          "n_unseen_chars": 4,
+          "n_source_copy": 0,
+          "n_english_leak": 0,
+          "flagged": [
+            {
+              "i": 6,
+              "script_share": 0.889,
+              "unseen_chars": "ჱჲ",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "კაჱა, ფვ ნაოპაგთ ჟჲბჲნკა, კჲი ოპვრთგა ჟ Wi-Fi-ს."
+            },
+            {
+              "i": 23,
+              "script_share": 0.72,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate-მა მიიღო 26 ნომინაცია - მეტი, ვიდრე ნებისმიერი სხვა სტუდია."
+            },
+            {
+              "i": 71,
+              "script_share": 0.963,
+              "unseen_chars": "Y",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "პრემიერ-მინისტრმა სტივენ ჰარპერმა, ორშაბათს PYO-ში HSYH-ის ლიდერ ჯეკ ლეიტონთან 25 წუთიანი შეხვედრის შემდეგ შეთანხმდა, რომ მთავრობის მიერ სუფთა ჰაერის კანონის მეორე მიმოხილვის წინ ეს საკითხი გადაეგზავნა ყველა პარტიის კომიტეტს."
+            },
+            {
+              "i": 109,
+              "script_share": 1.0,
+              "unseen_chars": "ჱჲ",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "რჲი ოპაგთ პჲლთჱა ნა ოლდჟმჲბლთ-ნტპთგრა კჲლაგარა 150 მეტრ წინ."
+            },
+            {
+              "i": 171,
+              "script_share": 0.63,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "2015 წლის ბოლოს, TogiNet-მა დააარსა AstroNet Radio გვერდითი სადგურად."
+            },
+            {
+              "i": 178,
+              "script_share": 1.0,
+              "unseen_chars": "ჱჲ",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "ჱა სპრინგბჲკნთრვ, ოჲჟლვეა ოჲჟლვეა ოჲჟლვეა ჱა ოჲჟლვეა."
+            }
+          ]
+        },
+        "oracle_pivot": {
+          "target_script": "GEORGIAN",
+          "mean_script_share": 0.9808798322295027,
+          "n_low_script_share": 4,
+          "n_unseen_chars": 0,
+          "n_source_copy": 0,
+          "n_english_leak": 0,
+          "flagged": [
+            {
+              "i": 8,
+              "script_share": 0.78,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "2017 წლის ბოლოს, Siminoff გამოჩნდა სავაჭრო ტელევიზიის არხზე QVC."
+            },
+            {
+              "i": 23,
+              "script_share": 0.712,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, მიიღეს ნომინაცია საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate სტუდიამ მიიღო 26 ნომინაცია  მეტი, ვიდრე სხვა სტუდიამ."
+            },
+            {
+              "i": 150,
+              "script_share": 0.799,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "სამედიცინო საქველმოქმედო ორგანიზაცია Mangola, Medecines Sans Frontieres და ჯანდაცვის მსოფლიო ორგანიზაცია აცხადებენ, რომ ეს ქვეყანაში დაფიქსირებული ყველაზე ცუდი აფეთქებაა."
+            },
+            {
+              "i": 171,
+              "script_share": 0.672,
+              "unseen_chars": "",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "2015 წლის ბოლოს, TogiNet-მა AstroNet Radio დააფუძნა როგორც შვილობილი სადგური."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "direction": "kat_Geor->tur_Latn",
+      "n": 200,
+      "elapsed_s": 144.6,
+      "corpus": {
+        "direct": {
+          "bleu": 19.49821475332796,
+          "chrf_pp": 40.06764180505202
+        },
+        "pivot": {
+          "bleu": 21.188376126206194,
+          "chrf_pp": 41.32974951953786
+        },
+        "oracle_pivot": {
+          "bleu": 33.933363973948865,
+          "chrf_pp": 52.97042981205207
+        },
+        "pivot_pass1_vs_human_english": {
+          "bleu": 29.041967204255027,
+          "chrf_pp": 52.586143847075476
+        }
+      },
+      "direct_minus_pivot": {
+        "bleu": {
+          "delta": -1.690161372878233,
+          "ci95": [
+            -2.9373866039170284,
+            -0.35670478195269695
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        },
+        "chrf_pp": {
+          "delta": -1.2621077144858432,
+          "ci95": [
+            -2.3359261830063764,
+            -0.21228539183126918
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        }
+      },
+      "oracle_minus_pivot": {
+        "bleu": {
+          "delta": 12.74498784774267,
+          "ci95": [
+            10.818650389104107,
+            14.742609913773014
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        },
+        "chrf_pp": {
+          "delta": 11.640680292514205,
+          "ci95": [
+            10.245209699112158,
+            13.053851271837404
+          ],
+          "significant": true,
+          "resamples": 2000,
+          "clusters": 60
+        }
+      },
+      "audit": {
+        "direct": {
+          "target_script": "LATIN",
+          "mean_script_share": 0.9997101449275363,
+          "n_low_script_share": 0,
+          "n_unseen_chars": 4,
+          "n_source_copy": 0,
+          "n_english_leak": 0,
+          "flagged": [
+            {
+              "i": 23,
+              "script_share": 0.942,
+              "unseen_chars": "ემნოს城星",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Filmden iki şarkı, მოსმენ (Rüya gören insanlar) ve 星城, en iyi orijinal şarkı nominasyonlarını kazandı. Lionsgate 26 nominasyonda diğer stüdyolardan daha fazla ödül aldı."
+            },
+            {
+              "i": 133,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Ortaklar durumu düzeltmeye çalıştılar, ama mahkûmların talepleri anlaşılmamıştı."
+            },
+            {
+              "i": 135,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Kısa bir süre sonra, demonstrasyonlarla donatılmış bir grup mahkumlar mahalleye girdi ve mahkûmları su akıtımı gazıyla köşelere götürdüler."
+            },
+            {
+              "i": 189,
+              "script_share": 1.0,
+              "unseen_chars": "ë",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Fransız operasında Camille Saint-Saëns'in gösterdiği film, uyuşturucu ve Japonya sevgisiyle ilgili Roma'daki bir sanatçının hayatını anlatıyor."
+            }
+          ]
+        },
+        "pivot": {
+          "target_script": "LATIN",
+          "mean_script_share": 1.0,
+          "n_low_script_share": 0,
+          "n_unseen_chars": 5,
+          "n_source_copy": 0,
+          "n_english_leak": 0,
+          "flagged": [
+            {
+              "i": 74,
+              "script_share": 1.0,
+              "unseen_chars": "$",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Ancak Başbakan John Howard'ın söylediği gibi, bu eylem sadece hastane binalarının Tasmaniya hükümeti tarafından değerlendirilmesini korumak için yapıldı ve 45 milyon A$ ek ödeme yapıldı."
+            },
+            {
+              "i": 132,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Yaralılar hastaneye götürüldükten sonra, savaşlar bittikten sonra, bahçede kalan yaklaşık 40 mahkûm evlerine dönmeyi reddetti."
+            },
+            {
+              "i": 133,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Ortacılar durumu çözmeye çalıştılar, ama mahkûmların talepleri net değildi."
+            },
+            {
+              "i": 135,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Kısa süre sonra protestocuların bir yürüyüşü avluya geldi ve mahkûmları gözyaşı gazı kullanarak köşeye götürdüler."
+            },
+            {
+              "i": 189,
+              "script_share": 1.0,
+              "unseen_chars": "ë",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Camille Saint-Saëns'in Fransız operası, uyuşturucu ve Japonya sevgisiyle hayatı tahmin edilemez bir sanatçının hikayesini anlatıyor."
+            }
+          ]
+        },
+        "oracle_pivot": {
+          "target_script": "LATIN",
+          "mean_script_share": 1.0,
+          "n_low_script_share": 0,
+          "n_unseen_chars": 3,
+          "n_source_copy": 0,
+          "n_english_leak": 0,
+          "flagged": [
+            {
+              "i": 133,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Konuşmacılar durumu düzeltmeye çalıştılar, ama mahkûmların talepleri net değil."
+            },
+            {
+              "i": 134,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "MDT'de saat 10:00 ile 11:00 arasında mahkûmlar tarafından bir yangın başlatıldı."
+            },
+            {
+              "i": 135,
+              "script_share": 1.0,
+              "unseen_chars": "û",
+              "source_copy": false,
+              "english_leak": false,
+              "hypothesis": "Kısa süre sonra ayaklanmalara karşı silahlı polisler bahçeye girdi ve mahkûmları gözyaşları akan gazla köşeye soktular."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "model": "Unbabel/wmt22-comet-da",
+  "n_items": 1012,
+  "n_clusters": 281,
+  "system_a_id": "nllb600m-fullft-direct",
+  "system_b_id": "nllb600m-direct",
+  "system_a": {
+    "point": 0.7808734279847428,
+    "ci_low": 0.7727461565527141,
+    "ci_high": 0.7889990890598396
+  },
+  "system_b": {
+    "point": 0.7891587654180207,
+    "ci_low": 0.7809188609906874,
+    "ci_high": 0.7971612490152977
+  },
+  "delta_a_minus_b": {
+    "point": -0.008285337433277862,
+    "ci_low": -0.012763857042124838,
+    "ci_high": -0.0037729914316658336,
+    "p_a_gt_b": 0.0001
+  }
+}

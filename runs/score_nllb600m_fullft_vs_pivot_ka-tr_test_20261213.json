@@ -1,0 +1,122 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-fullft-direct",
+  "system_b_id": "nllb600m-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 18.272958572914444,
+    "bleu_bp": 0.9718803783591404,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 39.60247166599932,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 19.83764305679348,
+    "bleu_bp": 0.8903314636721475,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.77006876786147,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0099",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.5352,
+        "source": "ზოგიერთი პაციენტი, დოქტორ მოლის მოსაზრებით, ინფექციური დაავადებით საავადმყოფოში დაინფიცირდა და მინიმუმ ორი მათგანი საავადმყოფოს თანამშრომელია.",
+        "hypothesis": "Dr. Moli' nin görüşüne göre bazı hastalar hastanede bulaşıcı bir hastane hastanesi hastanesi hastanesi hastanesi çalışanlarından en az ikisi olarak bulaşıcı bir hastane hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastanesi hastane hastanesi hastane hastanesi hastane hastanesi hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane hastane"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9999888345503674,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0352",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2195,
+        "source": "ასევე ძველ ეგვიპტეში, სპარსეთსა და ჩინეთში არსებობდა საპირფარეშოები. რომაულ ცივილიზაციაში საპირფარეშოები ზოგჯერ საზოგადოებრივი აბანოების ნაწილს წარმოადგენდა, რითაც მამაკაცები და ქალები ერთად სარგებლობდნენ.",
+        "hypothesis": "Eski Mısır, Pers ve Çin'de de banyolar vardı."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 18.272958572914444,
+      "ci_low": 17.408594148935872,
+      "ci_high": 19.13629554626581
+    },
+    "system_b": {
+      "point": 19.83764305679348,
+      "ci_low": 18.875625024214077,
+      "ci_high": 20.822620439311986
+    },
+    "delta_a_minus_b": {
+      "point": -1.5646844838790344,
+      "ci_low": -2.2850434980582497,
+      "ci_high": -0.8421721836255746,
+      "p_a_gt_b": 0.0,
+      "p_b_gt_a": 1.0
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 39.60247166599932,
+      "ci_low": 38.90145945375053,
+      "ci_high": 40.29601535656273
+    },
+    "system_b": {
+      "point": 40.77006876786147,
+      "ci_low": 39.973656506342,
+      "ci_high": 41.57928715134941
+    },
+    "delta_a_minus_b": {
+      "point": -1.1675971018621496,
+      "ci_low": -1.7364518215804818,
+      "ci_high": -0.5952977170619326,
+      "p_a_gt_b": 0.0001,
+      "p_b_gt_a": 0.9999
+    }
+  }
+}

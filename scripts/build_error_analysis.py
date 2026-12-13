@@ -93,7 +93,16 @@ def main() -> None:
               f"the real pivot gives it on {len(bp)}, and only {len(set(bo) & set(bp))} of them overlap. The trigger is the "
               "exact English wording (often informal speech or quotations), not a pass-1 mistake. The same Turkish sentences "
               f"routed through Russian (`rus_Cyrl`) give real Georgian: "
-              f"{sum(bad(rus[k]['hypothesis']) for k in rus)}/1012 flagged. See `docs/results.md` §8.", "",
+              f"{sum(bad(rus[k]['hypothesis']) for k in rus)}/1012 flagged. See `docs/results.md` §8.", ""]
+        o33 = load(RUNS / "nllb3.3b-oracle-pivot_tr-ka_test_20261213" / "predictions.jsonl")
+        r33 = load(RUNS / "nllb3.3b-pivot-rus_tr-ka_test_20261213" / "predictions.jsonl")
+        p33 = load(RUNS / f"nllb3.3b-pivot_tr-ka_test_{TS}" / "predictions.jsonl")
+        if o33 and r33 and p33:
+            L += [f"NLLB-3.3B makes it starker: the English pivot is flagged on {sum(bad(v['hypothesis']) for v in p33.values())}/1012, "
+                  f"the oracle pivot from human English still on {sum(bad(v['hypothesis']) for v in o33.values())}/1012, and the "
+                  f"Russian pivot on {sum(bad(v['hypothesis']) for v in r33.values())}/1012, so a perfect pass 1 removes almost "
+                  "none of it. The defect is in NLLB's English→Georgian direction itself.", ""]
+        L += [
               "| Item | Human English (oracle pass-1) | Oracle pivot output, read back as Cyrillic | Same item via Russian pivot | What happened? |",
               "|---|---|---|---|---|"]
         for k in bo[:4]:

@@ -1,0 +1,330 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb3.3b-direct",
+  "system_b_id": "nllb3.3b-pivot-rus",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 29.53658692447639,
+    "bleu_bp": 0.9456885968484517,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 44.397232486352415,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 29.049652945140508,
+    "bleu_bp": 0.9255347758262533,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 44.08125955398656,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9916251522449027,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 8,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 10,
+    "any_flag_rate": 0.009881422924901186,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7197,
+        "source_script_ratio": 0.2803,
+        "source_copy_jaccard": 0.164,
+        "length_ratio": 1.0265,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, ნომინირებულია საუკეთესო ორიგინალური სიმღერისთვის. სტუდია Lionsgate-მა მიიღო 26 ნომინაცია - და ეს ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7465,
+        "source_script_ratio": 0.2535,
+        "source_copy_jaccard": 0.1278,
+        "length_ratio": 0.9341,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "მან პოლიციელებს 150 მეტრის მოშორებით მდებარე შავი Oldsmobile Intrigue-ისკენ მიიყვანა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6552,
+        "source_script_ratio": 0.3448,
+        "source_copy_jaccard": 0.156,
+        "length_ratio": 1.0,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს, TogiNet- მა შექმნა AstroNet Radio, როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5972,
+        "source_script_ratio": 0.4028,
+        "source_copy_jaccard": 0.2456,
+        "length_ratio": 1.2105,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა ისეთ გადაცემებზე, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5294,
+        "source_script_ratio": 0.4706,
+        "source_copy_jaccard": 0.2642,
+        "length_ratio": 0.9756,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "ლაკჰა სინგმა იმღერა chhappan bhog bhajan მომღერალ Raju Khandelwal- ის თანხლებით."
+      },
+      {
+        "item_id": "flores_test_0294",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.0651,
+        "source": "Deneme gözlemlenirken ve verimliliği değerlendirilirken tamamlayıcı böcek ilaçlama denemesinde görev alan avcıların korucular tarafından yakından denetlenmesi planlandı.",
+        "hypothesis": "ექსპერიმენტის დაკვირვებისა და ეფექტურობის შეფასების დროს, მტაცებლების მკაცრი კონტროლი დაგეგმილი იყო მფარველების მიერ, რომლებიც მონაწილეობდნენ სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო სარეალიზაციო"
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7055,
+        "source_script_ratio": 0.2945,
+        "source_copy_jaccard": 0.1825,
+        "length_ratio": 1.0385,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS და Sporting Shooters Association of Australia (NSW) Inc-ის ერთობლივი მუშაობით, სპორტული ნადირობის გაერთიანების ნადირობის პროგრამის ფარგლებში, გუნდს კვალიფიციური მოხალისეები შეუერთდნენ."
+      },
+      {
+        "item_id": "flores_test_0753",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7312,
+        "source_script_ratio": 0.2688,
+        "source_copy_jaccard": 0.1465,
+        "length_ratio": 0.9224,
+        "source": "Turnuvalar ve polo maçlarına nereden bilet alınacağı hakkındaki haberler için Asociacion Argentina de Polo'ya bakın.",
+        "hypothesis": "ტურნირებისა და პოლო მატჩების ბილეთების შესახებ ინფორმაციის მისაღებად ეწვიეთ Asociacion Argentina de Polo-ს."
+      },
+      {
+        "item_id": "flores_test_0774",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6911,
+        "source_script_ratio": 0.3089,
+        "source_copy_jaccard": 0.1343,
+        "length_ratio": 1.0741,
+        "source": "North Shore plajları (North Harbour bölgesindeki) Pasifik Okyanusu'ndadır ve kuzeyde bulunan Long Bay'den güneydeki Devonport'a uzanır.",
+        "hypothesis": "North Shore-ის სანაპიროები (North Harbour-ის ტერიტორიაზე) მდებარეობს წყნარ ოკეანეში და გრძელდება ჩრდილოეთით Long Bay-დან სამხრეთით Devonport-მდე."
+      },
+      {
+        "item_id": "flores_test_0833",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.7273,
+        "source": "Yıl boyunca hamur işlerinin içine konularak pişirilen elmalar ve yazın kendini gösteren kirazlar ve erikler ile meyveli hamur işleri yaygındır.",
+        "hypothesis": "ნამცხვარი, რომელიც მთელი წლის განმავლობაში ნამცხვარში შედის, ხილის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვრის ნამცხვ"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9912262046624136,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 9,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 9,
+    "any_flag_rate": 0.008893280632411068,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6569,
+        "source_script_ratio": 0.3431,
+        "source_copy_jaccard": 0.1707,
+        "length_ratio": 0.6508,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ორი სიმღერა ფილმიდან, Audition (The Fools Who Dream) და City of Stars, ნომინირებული იყო საუკეთესო ორიგინალური სიმღერისთვის."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7188,
+        "source_script_ratio": 0.2812,
+        "source_copy_jaccard": 0.136,
+        "length_ratio": 0.8462,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "მან პოლიციელებს მიუთითა შავი Oldsmobile Intrigue მისგან 150 მეტრის მოშორებით."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6364,
+        "source_script_ratio": 0.3636,
+        "source_copy_jaccard": 0.1619,
+        "length_ratio": 0.9211,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა AstroNet Radio დააფუძნა, როგორც ქვესადგური."
+      },
+      {
+        "item_id": "flores_test_0203",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7135,
+        "source_script_ratio": 0.2865,
+        "source_copy_jaccard": 0.1343,
+        "length_ratio": 0.9954,
+        "source": "Polonya erkekler görme engelli kayakçısı Maciej Krezel ve rehber Anna Ogarzynska, Super-G.'yi on üçüncü olarak bitirdi. Güney Koreli Jong Seork Park, Super-G. erkekler oturan kategorisini yirmi dördüncü olarak bitirdi.",
+        "hypothesis": "პოლონელმა მამაკაცმა უსინათლო მოთხილამურეებმა Maciej Krezel-მა და მწვრთნელმა Anna Ogarzynska-მ Super-G-ში მე-13 ადგილი დაიკავეს. სამხრეთ კორეელმა Jong Seork Park-მა Super-G-ის მჯდომარე კატეგორიაში მე-24 ადგილი დაიკავა."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6081,
+        "source_script_ratio": 0.3919,
+        "source_copy_jaccard": 0.2456,
+        "length_ratio": 1.25,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში ის მუშაობდა ისეთ გადაცემებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0235",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7391,
+        "source_script_ratio": 0.2609,
+        "source_copy_jaccard": 0.1345,
+        "length_ratio": 0.9756,
+        "source": "Lakkha Singh, şarkıcı Raju Khandelwal’ın eşliğinde chhappan bhog bhajan'ı söyledi.",
+        "hypothesis": "ლაკჰა სინგჰმა chhappan bhog bhajan-ი იმღერა მომღერალ რაჯუ ქანდელველის თანხლებით."
+      },
+      {
+        "item_id": "flores_test_0236",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6953,
+        "source_script_ratio": 0.3047,
+        "source_copy_jaccard": 0.1233,
+        "length_ratio": 0.9484,
+        "source": "Perşembe günkü Tokyo Game Show'un açılış sunumunda Nintendo başkanı Satoru Iwata, şirketin yeni Nintendo Revolution konsolunun kumanda tasarımını açıkladı.",
+        "hypothesis": "ხუთშაბათს Tokyo Game Show-ის გახსნაზე Nintendo-ს პრეზიდენტმა, სატორუ ივატამ გამოაქვეყნა კონტროლერის დიზაინი ახალი კონსოლისთვის Nintendo Revolution."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.716,
+        "source_script_ratio": 0.284,
+        "source_copy_jaccard": 0.1762,
+        "length_ratio": 1.0879,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS-ისა და Sporting Shooters Association of Australia (NSW) Inc.-ის ერთობლივი მუშაობის შედეგად, სპორტული ნადირობის კავშირის ნადირობის პროგრამის ფარგლებში, გუნდს კვალიფიციური მოხალისეები შეუერთდნენ."
+      },
+      {
+        "item_id": "flores_test_0753",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7312,
+        "source_script_ratio": 0.2688,
+        "source_copy_jaccard": 0.1456,
+        "length_ratio": 0.9224,
+        "source": "Turnuvalar ve polo maçlarına nereden bilet alınacağı hakkındaki haberler için Asociacion Argentina de Polo'ya bakın.",
+        "hypothesis": "ტურნირებისა და პოლო მატჩების ბილეთების ყიდვის შესახებ ინფორმაციას მიიღებთ Asociacion Argentina de Polo-დან."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 29.53658692447639,
+      "ci_low": 28.62500234160939,
+      "ci_high": 30.43016842198465
+    },
+    "system_b": {
+      "point": 29.049652945140508,
+      "ci_low": 28.03269501573706,
+      "ci_high": 30.06278233033543
+    },
+    "delta_a_minus_b": {
+      "point": 0.48693397933588045,
+      "ci_low": -0.1168244057022884,
+      "ci_high": 1.1119107406923383,
+      "p_a_gt_b": 0.9412,
+      "p_b_gt_a": 0.0588
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 44.397232486352415,
+      "ci_low": 43.69755326459041,
+      "ci_high": 45.08836589408935
+    },
+    "system_b": {
+      "point": 44.08125955398656,
+      "ci_low": 43.30780170129407,
+      "ci_high": 44.85690948313969
+    },
+    "delta_a_minus_b": {
+      "point": 0.31597293236585244,
+      "ci_low": -0.17483540318587365,
+      "ci_high": 0.8029720508796269,
+      "p_a_gt_b": 0.8946,
+      "p_b_gt_a": 0.1054
+    }
+  }
+}

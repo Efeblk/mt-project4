@@ -1,0 +1,402 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "tr-ka",
+  "system_a_id": "nllb600m-fullft-direct",
+  "system_b_id": "nllb600m-farabi-lora",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 24.68789786318362,
+    "bleu_bp": 0.9568710937671366,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.696241139414546,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 25.14547726798034,
+    "bleu_bp": 0.9532637204976332,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 41.202578653713076,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9916747777164077,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 8,
+    "source_copy_count": 0,
+    "length_anomaly_count": 5,
+    "any_flag_count": 13,
+    "any_flag_rate": 0.012845849802371542,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7197,
+        "source_script_ratio": 0.2803,
+        "source_copy_jaccard": 0.1694,
+        "length_ratio": 1.0212,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ფილმიდან ორი სიმღერა, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისთვის. Lionsgate სტუდიამ მიიღო 26 ნომინაცია - რაც ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7188,
+        "source_script_ratio": 0.2812,
+        "source_copy_jaccard": 0.136,
+        "length_ratio": 0.8571,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "პოლიციამ 150 მეტრი წინ მდგარი შავი Oldsmobile Intrigue მარკის მანქანა დააყენა."
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.661,
+        "source_script_ratio": 0.339,
+        "source_copy_jaccard": 0.1574,
+        "length_ratio": 0.9737,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა დააარსა AstroNet Radio როგორც გვერდითი სადგური."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.5797,
+        "source_script_ratio": 0.4203,
+        "source_copy_jaccard": 0.2642,
+        "length_ratio": 1.1579,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980 წლებში მუშაობდა ისეთი სერიალებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7037,
+        "source_script_ratio": 0.2963,
+        "source_copy_jaccard": 0.184,
+        "length_ratio": 1.044,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS- ის და Sporting Shooters Association of Australia (NSW) Inc- ის ერთობლივი მუშაობით მან ჩაერთო კვალიფიციური მოხალისეთა გუნდში სპორტული ნადირობის ასოციაციის ნადირობის პროგრამის ფარგლებში."
+      },
+      {
+        "item_id": "flores_test_0308",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6747,
+        "source_script_ratio": 0.3253,
+        "source_copy_jaccard": 0.0444,
+        "length_ratio": 1.2439,
+        "source": "Ayrıca Pasifik Tsunami Uyarı Merkezi hiçbir Tsunami göstergesi olmadığını söyledi.",
+        "hypothesis": "მან ასევე განაცხადა, რომ წყნარი ოკეანის Tsunami Warning Center- ს Tsunami- ის არანაირი ნიშანი არ აქვს."
+      },
+      {
+        "item_id": "flores_test_0469",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.8736,
+        "source": "Üst yay genellikle daha yumuşak bir ses üretirken, alt yay daha güçlü ve daha kesindir.",
+        "hypothesis": "ზედა ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმ"
+      },
+      {
+        "item_id": "flores_test_0514",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6716,
+        "source_script_ratio": 0.3284,
+        "source_copy_jaccard": 0.0152,
+        "length_ratio": 0.9512,
+        "source": "Koruyucu Aile Sistemi'ni bu çocuklar için bir güvenlik bölgesi olduğunu görüyoruz.",
+        "hypothesis": "ჩვენ ვხედავთ რომ Protective Family System არის უსაფრთხო ზონა ამ ბავშვებისთვის."
+      },
+      {
+        "item_id": "flores_test_0736",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.0621,
+        "source": "Sundarbans 1966 yılından beri vahşi hayatı koruma bölgesidir ve şu anda bölgede 400 Royal Bengal kaplanı ve yaklaşık 30.000 benekli geyik olduğu düşünülmektedir.",
+        "hypothesis": "სუნდარბანი"
+      },
+      {
+        "item_id": "flores_test_0754",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 0.9918,
+        "source_script_ratio": 0.0082,
+        "source_copy_jaccard": 0.0234,
+        "length_ratio": 3.6417,
+        "source": "Falklands resmi para birimi değeri bir İngiliz sterlinine (GBP) denk şekilde ayarlanmış olan Falkland sterlinidir (FKP).",
+        "hypothesis": "ფოლკლენდური ლარი (FKP), ფოლკლენდური ლარი, ფოლკლენდური ლარის ოფიციალური ვალუტა. ფოლკლენდური ლარი ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი, ფოლკლენდური ლარი."
+      },
+      {
+        "item_id": "flores_test_0811",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6489,
+        "source_script_ratio": 0.3511,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.7815,
+        "source": "Yürüyerek safari (\"doğa yürüyüşü\", \"doğa yürüyüş safarisi\" veya \"ayaklama\" olarak da adlandırılır) birkaç saat veya birkaç günlük yürüyüşten ibarettir.",
+        "hypothesis": "გასეირნება ფეხით (ინგლ. walk-in-nature, \"natural-walking\" ან \"walking\") რამდენიმე საათის ან რამდენიმე დღის გასეირნება."
+      },
+      {
+        "item_id": "flores_test_0833",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.1329,
+        "source": "Yıl boyunca hamur işlerinin içine konularak pişirilen elmalar ve yazın kendini gösteren kirazlar ve erikler ile meyveli hamur işleri yaygındır.",
+        "hypothesis": "ხილის მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული. მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეული და მარცვლეული მარცვლეულია."
+      },
+      {
+        "item_id": "flores_test_0976",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 0.9957,
+        "source_script_ratio": 0.0043,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.3387,
+        "source": "Telaffuzları, sonrasında gelen sesli harfe göre değişiklik gösterdiği için dikkat edilmesi gereken temel harfler c ve g'dir.",
+        "hypothesis": "ძირითადი ასოები, რომლებიც უნდა გაითვალისწინოთ, არის c და g, რადგან ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი ხმოვანი"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9898772805011348,
+    "empty_count": 0,
+    "low_target_script_count": 2,
+    "high_source_script_count": 7,
+    "source_copy_count": 0,
+    "length_anomaly_count": 5,
+    "any_flag_count": 12,
+    "any_flag_rate": 0.011857707509881422,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0023",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7197,
+        "source_script_ratio": 0.2803,
+        "source_copy_jaccard": 0.17,
+        "length_ratio": 1.0212,
+        "source": "Filmden iki şarkı, Audition (The Fools Who Dream) ve City of Stars, en iyi orijinal şarkı için aday gösterildi. Lionsgate stüdyosu 26 adaylık aldı - ve bu diğer tüm stüdyolardan daha fazla.",
+        "hypothesis": "ფილმიდან ორი სიმღერა, Audition (The Fools Who Dream) და City of Stars, იყო ნომინირებული საუკეთესო ორიგინალური სიმღერისათვის. Lionsgate სტუდიამ მიიღო 26 ნომინაცია - ეს ყველა სხვა სტუდიაზე მეტია."
+      },
+      {
+        "item_id": "flores_test_0109",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.7391,
+        "source_script_ratio": 0.2609,
+        "source_copy_jaccard": 0.1318,
+        "length_ratio": 0.9121,
+        "source": "Polisleri, 150 metre ileride bulunan siyah Oldsmobile Intrigue marka arabasına yönlendirdi.",
+        "hypothesis": "პოლიციამ 150 მეტრის წინ მდებარე შავი Oldsmobile Intrigue მარკის მანქანაში მიიყვანა."
+      },
+      {
+        "item_id": "flores_test_0152",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0172,
+        "length_ratio": 3.6803,
+        "source": "Oyunlar gündüz saat 10:00'da başladı, hava harikaydı ve erken saatlerde hafifçe çiseleyen yağmurun dışında gün 7's ragbi için harikulade bir gündü.",
+        "hypothesis": "თამაშები დღის 10:00 საათზე დაიწყეს, ამინდი შესანიშნავი იყო და დღე შესანიშნავი იყო რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგის რიგ"
+      },
+      {
+        "item_id": "flores_test_0171",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6296,
+        "source_script_ratio": 0.3704,
+        "source_copy_jaccard": 0.1635,
+        "length_ratio": 0.9079,
+        "source": "2015'in sonlarında TogiNet, bir yan istasyon olarak AstroNet Radio'yu kurdu.",
+        "hypothesis": "2015 წლის ბოლოს TogiNet-მა AstroNet Radio-ს შექმნა გვერდითი სადგურად."
+      },
+      {
+        "item_id": "flores_test_0213",
+        "flags": [
+          "low_target_script_ratio",
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6027,
+        "source_script_ratio": 0.3973,
+        "source_copy_jaccard": 0.2478,
+        "length_ratio": 1.2237,
+        "source": "1980'lerde Taxi, Cheers ve The Tracey Ullman Show gibi programlarda çalıştı.",
+        "hypothesis": "1980-იან წლებში მუშაობდა ისეთი გადაცემებში, როგორიცაა Taxi, Cheers და The Tracey Ullman Show."
+      },
+      {
+        "item_id": "flores_test_0295",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6981,
+        "source_script_ratio": 0.3019,
+        "source_copy_jaccard": 0.1862,
+        "length_ratio": 1.022,
+        "source": "NPWS ve Sporting Shooters Association of Australia (NSW) Inc’in birlikte yaptığı çalışmayla Sportif Avcılık Birliği’nin avcılık programı kapsamında kalifiye gönüllüler ekibe katıldı.",
+        "hypothesis": "NPWS- ის და Sporting Shooters Association of Australia (NSW) Inc- ის ერთობლივი მუშაობით სპორტული ნადირობის კავშირის ნადირობის პროგრამის ფარგლებში კვალიფიციური მოხალისეების გუნდში ჩაერთო."
+      },
+      {
+        "item_id": "flores_test_0514",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.6716,
+        "source_script_ratio": 0.3284,
+        "source_copy_jaccard": 0.015,
+        "length_ratio": 0.9634,
+        "source": "Koruyucu Aile Sistemi'ni bu çocuklar için bir güvenlik bölgesi olduğunu görüyoruz.",
+        "hypothesis": "ჩვენ ვხედავთ, რომ Protective Family System არის უსაფრთხო ზონა ამ ბავშვებისთვის."
+      },
+      {
+        "item_id": "flores_test_0694",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.8304,
+        "source": "Tüm bunlar ve dahası, Ontario'nun yabancılar tarafından özbeöz Kanadalı olarak nitelendirilmesinin altını çizer.",
+        "hypothesis": "ეს ყველაფერი და მეტი ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასმით ხაზგასული კანადელი კანადელი."
+      },
+      {
+        "item_id": "flores_test_0754",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.5917,
+        "source": "Falklands resmi para birimi değeri bir İngiliz sterlinine (GBP) denk şekilde ayarlanmış olan Falkland sterlinidir (FKP).",
+        "hypothesis": "ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდის ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლკლანდიური ფოლოლოლანდიური ფოლანდიური ფოლანდი"
+      },
+      {
+        "item_id": "flores_test_0846",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.4634,
+        "source": "Bazı eyerler, özellikle de İngiliz eyerleri, düşmekte olan bir binicinin geriye çekmesiyle üzengi derisinin eyerden düşmesine izin veren güvenlik çubukları bulunur.",
+        "hypothesis": "ზოგიერთი ტერიტორია, განსაკუთრებით ინგლისური ტერიტორია, მოიცავს საშიშროების ბარკებს, რომლებიც საშუალებას აძლევენ მოთავსებული ტერიტორიის ტერიტორიაზე მოთავსებული ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიაზე ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიაზე ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიაზე ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიაზე ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორიის ტერიტორი"
+      },
+      {
+        "item_id": "flores_test_0851",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.1444,
+        "source": "Kayak fikri çok eskidir — kayakçıları betimleyen mağara resimleri MÖ 5000'e kadar dayanır!",
+        "hypothesis": "სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე სანაპიროზე"
+      },
+      {
+        "item_id": "flores_test_0908",
+        "flags": [
+          "source_script_leakage"
+        ],
+        "target_script_ratio": 0.656,
+        "source_script_ratio": 0.344,
+        "source_copy_jaccard": 0.0837,
+        "length_ratio": 1.0629,
+        "source": "Kuzey kısım, ya da Sentinel Dağları, Antarktika'nın en yüksek dağları olan Vinson Masifi'ni içerir ve zirve noktası 4892 m'lik Vinson Dağı'dır.",
+        "hypothesis": "ჩრდილოეთ ნაწილში, ან Sentinel Mountains მოიცავს Vinson Massif-ს, ანტარქტიდის უმაღლესი მთებს, რომლის უმაღლესი წერტილი არის 4892 მეტრიანი Vinson Mountain."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 24.68789786318362,
+      "ci_low": 23.790303915716397,
+      "ci_high": 25.55500607989776
+    },
+    "system_b": {
+      "point": 25.14547726798034,
+      "ci_low": 24.243337519669364,
+      "ci_high": 26.023475814935345
+    },
+    "delta_a_minus_b": {
+      "point": -0.45757940479672143,
+      "ci_low": -0.906028209612206,
+      "ci_high": -0.02121913735401553,
+      "p_a_gt_b": 0.0195,
+      "p_b_gt_a": 0.9805
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 40.696241139414546,
+      "ci_low": 39.982770958445634,
+      "ci_high": 41.39977409481225
+    },
+    "system_b": {
+      "point": 41.202578653713076,
+      "ci_low": 40.480779474001714,
+      "ci_high": 41.929952635360294
+    },
+    "delta_a_minus_b": {
+      "point": -0.5063375142985294,
+      "ci_low": -0.9180332806236371,
+      "ci_high": -0.09331890641365732,
+      "p_a_gt_b": 0.008,
+      "p_b_gt_a": 0.992
+    }
+  }
+}

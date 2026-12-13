@@ -210,7 +210,11 @@ def section_8(aud: dict | None) -> list[str]:
          "*Oracle pivot*: pass 2 reads the human FLORES English instead of pass 1's output, so the gap oracle − pivot is "
          "the price of pass-1 errors. *Russian / Azerbaijani pivot*: the same two-pass route through `rus_Cyrl` or "
          "`azj_Latn` instead of English. Pass-1 quality is the pivot string scored against the human FLORES text in "
-         "that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot.", "",
+         "that language. Same checkpoint, beam 4, frozen devtest (N = 1,012). Δ is against the official English pivot "
+         "for NLLB-600M (all runs on the same local GPU). For NLLB-3.3B the official pivot was decoded on a Colab A100 and "
+         "the ablations on a Colab L4, so the 3.3B Δs are against the English pivot re-decoded on the L4 "
+         "(the control row). The control turned out byte-identical to the official A100 run (0/1012 outputs differ in "
+         "either direction, same bf16 and batch size), so there is no hardware confound.", "",
          "| Model | Direction | Route | Pass-1 BLEU vs human pivot text | BLEU | Δ BLEU vs English pivot | Δ chrF++ | Δ COMET | Archaic letters | Decodes to Bulgarian |",
          "|---|---|---|---|---|---|---|---|---|---|"]
     for m in ("nllb600m", "nllb3.3b"):
@@ -219,6 +223,9 @@ def section_8(aud: dict | None) -> list[str]:
             if not base:
                 continue
             rows = [("direct", f"{m}-direct", "20261211", None), ("English pivot (official)", f"{m}-pivot", "20261211", None)]
+            if m == "nllb3.3b":
+                rows.append(("English pivot re-decoded on the ablation GPU (control; Δ = hardware effect)",
+                             f"{m}-pivot-control", "20261213", "nllb3.3b_pivot_control_vs_pivot"))
             rows += [(lbl, f"{m}-{v}", "20261213", f"{m}_{v.replace('-', '_')}_vs_pivot")
                      for lbl, v in (("oracle pivot (human English)", "oracle-pivot"), ("Russian pivot", "pivot-rus"),
                                     ("Azerbaijani pivot", "pivot-aze"))]

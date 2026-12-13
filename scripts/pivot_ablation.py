@@ -5,10 +5,14 @@ official runs; the intermediate string is kept in `pivot_english` and its langua
 
   <m>-pivot-rus      src -> rus_Cyrl -> tgt      (is English the right pivot? Cyrillic pivot)
   <m>-pivot-aze      src -> azj_Latn -> tgt      (a Turkic pivot next door to Georgia)
+  <m>-pivot-control  src -> eng_Latn -> tgt re-decoded on this GPU (same-hardware control for 3.3B,
+                     whose official pivot ran on a Colab A100)
   <m>-oracle-pivot   human English (FLORES eng_Latn) -> tgt   (pass 2 only: isolates pass-1 error)
   <m>-direct-beamK / <m>-pivot-beamK             (decoding sensitivity, K in {1, 8})
 
 Usage: python scripts/pivot_ablation.py --model 600m --steps rus aze oracle beam1 beam8
+       PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/pivot_ablation.py --model 3.3b --steps eng oracle rus aze
+       (without expandable_segments 3.3B fragments 12 GB and spills into shared memory)
 """
 from __future__ import annotations
 
@@ -69,10 +73,12 @@ def main() -> None:
     ap.add_argument("--model", choices=list(MODELS), required=True)
     ap.add_argument("--steps", nargs="+", default=["rus", "aze", "oracle"])
     ap.add_argument("--directions", nargs="+", default=["tr-ka", "ka-tr"])
+    ap.add_argument("--batch-size", type=int, default=None, help="3.3B on a 12 GB GPU needs 2 (8 spills into shared memory)")
     args = ap.parse_args()
 
     pair = load_pair_config("configs/pair_tr_ka.yaml")
     model_id, prefix, bs = MODELS[args.model]
+    bs = args.batch_size or bs
     translators: dict[int, Seq2SeqTranslator] = {}
 
     def get_tr(beams: int) -> Seq2SeqTranslator:
@@ -92,9 +98,10 @@ def main() -> None:
         items = read_jsonl(f"data/processed/flores_test_{direction}.jsonl", ParallelItem)
         sources = [it.source for it in items]
         for step in args.steps:
-            if step in ("rus", "aze"):
-                mid = RUS if step == "rus" else AZE
-                sid, beams, route = f"{prefix}-pivot-{step}", 4, "pivot"
+            if step in ("rus", "aze", "eng"):
+                # "eng" = the official English pivot re-decoded on this GPU: a same-hardware control
+                mid = {"rus": RUS, "aze": AZE, "eng": pair.pivot_lang}[step]
+                sid, beams, route = f"{prefix}-pivot-{'control' if step == 'eng' else step}", 4, "pivot"
             elif step == "oracle":
                 sid, beams, route = f"{prefix}-oracle-pivot", 4, "pivot"
             elif step.startswith("beam"):

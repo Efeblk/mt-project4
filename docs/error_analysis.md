@@ -21,9 +21,14 @@ Counts (outputs containing ჱ–ჶ):
 |---|---|
 | madlad3b-direct_tr-ka_test_20261211 | 756 / 1012 |
 | madlad3b-pivot_tr-ka_test_20261211 | 640 / 1012 |
+| nllb3.3b-oracle-pivot_tr-ka_test_20261213 | 34 / 1012 |
+| nllb3.3b-pivot-control_tr-ka_test_20261213 | 39 / 1012 |
 | nllb3.3b-pivot-rerun_tr-ka_test_20261211 | 39 / 1012 |
 | nllb3.3b-pivot_tr-ka_test_20261211 | 39 / 1012 |
+| nllb600m-farabi-lora-pivot_tr-ka_test_20261213 | 1 / 1012 |
 | nllb600m-oracle-pivot_tr-ka_test_20261213 | 4 / 1012 |
+| nllb600m-pivot-beam1_tr-ka_test_20261213 | 19 / 1012 |
+| nllb600m-pivot-beam8_tr-ka_test_20261213 | 5 / 1012 |
 | nllb600m-pivot-rerun_tr-ka_test_20261211 | 7 / 1012 |
 | nllb600m-pivot_tr-ka_test_20261211 | 7 / 1012 |
 | subtitle_madlad3b-direct_tr-ka_20261211 | 15 / 16 |
@@ -46,6 +51,8 @@ With every token containing ჱ–ჶ banned, 22 of the 39 flagged outputs are s
 ### A3. Root cause: the English→Georgian pass does it even from human English (NLLB-600M)
 
 Feeding pass 2 the human FLORES English (no pass-1 error at all) still gives pseudo-Georgian on 4 items; the real pivot gives it on 7, and only 1 of them overlap. The trigger is the exact English wording (often informal speech or quotations), not a pass-1 mistake. The same Turkish sentences routed through Russian (`rus_Cyrl`) give real Georgian: 0/1012 flagged. See `docs/results.md` §8.
+
+NLLB-3.3B makes it starker: the English pivot is flagged on 39/1012, the oracle pivot from human English still on 34/1012, and the Russian pivot on 0/1012, so a perfect pass 1 removes almost none of it. The defect is in NLLB's English→Georgian direction itself.
 
 | Item | Human English (oracle pass-1) | Oracle pivot output, read back as Cyrillic | Same item via Russian pivot | What happened? |
 |---|---|---|---|---|

@@ -1,0 +1,122 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-farabi-lora-pivot",
+  "system_b_id": "nllb600m-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 20.141056332551845,
+    "bleu_bp": 0.9050257908539677,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 41.49584658783524,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 19.83764305679348,
+    "bleu_bp": 0.8903314636721475,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.77006876786147,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9999604743083005,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0352",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2195,
+        "source": "ასევე ძველ ეგვიპტეში, სპარსეთსა და ჩინეთში არსებობდა საპირფარეშოები. რომაულ ცივილიზაციაში საპირფარეშოები ზოგჯერ საზოგადოებრივი აბანოების ნაწილს წარმოადგენდა, რითაც მამაკაცები და ქალები ერთად სარგებლობდნენ.",
+        "hypothesis": "Eski Mısır, Pers ve Çin'de de banyolar vardı."
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9999888345503674,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0352",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2195,
+        "source": "ასევე ძველ ეგვიპტეში, სპარსეთსა და ჩინეთში არსებობდა საპირფარეშოები. რომაულ ცივილიზაციაში საპირფარეშოები ზოგჯერ საზოგადოებრივი აბანოების ნაწილს წარმოადგენდა, რითაც მამაკაცები და ქალები ერთად სარგებლობდნენ.",
+        "hypothesis": "Eski Mısır, Pers ve Çin'de de banyolar vardı."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 20.141056332551845,
+      "ci_low": 19.180056831101606,
+      "ci_high": 21.105341350536833
+    },
+    "system_b": {
+      "point": 19.83764305679348,
+      "ci_low": 18.875625024214077,
+      "ci_high": 20.822620439311986
+    },
+    "delta_a_minus_b": {
+      "point": 0.3034132757583663,
+      "ci_low": -0.18133634588477568,
+      "ci_high": 0.8074591518018244,
+      "p_a_gt_b": 0.892,
+      "p_b_gt_a": 0.108
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 41.49584658783524,
+      "ci_low": 40.70898513003696,
+      "ci_high": 42.29559100424037
+    },
+    "system_b": {
+      "point": 40.77006876786147,
+      "ci_low": 39.973656506342,
+      "ci_high": 41.57928715134941
+    },
+    "delta_a_minus_b": {
+      "point": 0.7257778199737714,
+      "ci_low": 0.30819004313777065,
+      "ci_high": 1.1609337241028732,
+      "p_a_gt_b": 0.9994,
+      "p_b_gt_a": 0.0006
+    }
+  }
+}

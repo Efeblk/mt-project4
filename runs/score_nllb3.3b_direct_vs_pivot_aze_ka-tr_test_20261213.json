@@ -1,0 +1,121 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb3.3b-direct",
+  "system_b_id": "nllb3.3b-pivot-aze",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 23.494876214794527,
+    "bleu_bp": 0.9591237902354871,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 43.473534536536725,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 21.68164733477105,
+    "bleu_bp": 0.9202706789729213,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 41.546694355155125,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 0,
+    "any_flag_rate": 0.0,
+    "flagged_examples": []
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 2,
+    "any_flag_rate": 0.001976284584980237,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0140",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 3.9746,
+        "source": "წყლის დონის წყალდიდობის შემდეგ მხოლოდ რამდენიმე ფუტით მომატების მიუხედავად, ხელისუფლება იმედოვნებს, რომ ეს საკმარისი იქნება გადარეცხილი ნარიყი ქვიშის კუნძულის აღსადგენად დინების ქვედა მიმართულებით.",
+        "hypothesis": "Selden sonra su seviyesi sadece birkaç metre yükselmesine rağmen, hükümet suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyunun suyu."
+      },
+      {
+        "item_id": "flores_test_0342",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 4.3806,
+        "source": "მისგან შესაძლებელია თხელი მავთულის დამზადება, რომელიც შეიძლება დაიგრიხოს და დაიწნას. შესაძლებელია მისი მიჭედება ან ფირფიტებად დახვევა.",
+        "hypothesis": "Kırmızı sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak, sarımsak."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 23.494876214794527,
+      "ci_low": 22.494476432182886,
+      "ci_high": 24.48867273793682
+    },
+    "system_b": {
+      "point": 21.68164733477105,
+      "ci_low": 20.62953762038413,
+      "ci_high": 22.744373082329346
+    },
+    "delta_a_minus_b": {
+      "point": 1.8132288800234768,
+      "ci_low": 1.2091695430211322,
+      "ci_high": 2.410927856610151,
+      "p_a_gt_b": 1.0,
+      "p_b_gt_a": 0.0
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 43.473534536536725,
+      "ci_low": 42.67111160992084,
+      "ci_high": 44.2908880099381
+    },
+    "system_b": {
+      "point": 41.546694355155125,
+      "ci_low": 40.6205547749979,
+      "ci_high": 42.46594566003947
+    },
+    "delta_a_minus_b": {
+      "point": 1.9268401813815998,
+      "ci_low": 1.3953051846446043,
+      "ci_high": 2.476935537135929,
+      "p_a_gt_b": 1.0,
+      "p_b_gt_a": 0.0
+    }
+  }
+}

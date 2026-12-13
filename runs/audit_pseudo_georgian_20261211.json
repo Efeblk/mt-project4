@@ -9809,6 +9809,546 @@
     "references_decoded_bulgarian": 0,
     "examples": []
   },
+  "nllb3.3b-oracle-pivot_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 34,
+    "rate": 0.03359683794466403,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 27,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0006",
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "pivot_english": "He built a WiFi door bell, he said.",
+        "hypothesis": "რჲი კაჱა, ფვ ნაოპაგა ვეთნ ოვფაი კარჲგ.",
+        "decoded_cyrillic": "той каза, че направа един печай катов."
+      },
+      {
+        "item_id": "flores_test_0039",
+        "source": "Iwasaki, seyahati sırasında pek çok olayda başını belaya soktu.",
+        "pivot_english": "During his trip, Iwasaki ran into trouble on many occasions.",
+        "hypothesis": "ჟლვე რსკ, ივჟაკი ოჲგვფვ ოჲეჲბპვ ოპვჟრთდა გ ოპჲბლვმ.",
+        "decoded_cyrillic": "след тук, йесакй повече подобре престига в проблем."
+      },
+      {
+        "item_id": "flores_test_0070",
+        "source": "Bush, ara dönem seçiminde yenilgiyle geçen haftanın ardından bir dinleyici kitlesine Asya'daki ticaretin genişletilmesinden bahsetti.",
+        "pivot_english": "After a week of losses in the midterm election, Bush told an audience about the expansion of trade in Asia.",
+        "hypothesis": "ოჲჟლვე ჟვემთწრა ნა თჱბჲპთრვ, ბჲჟ დჲგჲპთ ნა ჟლსფვნთრვ ჱა გჟთფკთრვ ჟრანთ ჲრ აჱთკა.",
+        "decoded_cyrillic": "послед седмията на изборите, бос говори на случените за всичките стани от азика."
+      },
+      {
+        "item_id": "flores_test_0075",
+        "source": "Son bültene göre, deniz seviyesi ölçümleri bir tsunami oluştuğunu gösterdi. Pago Pago ve Niue yakınlarında kaydedilen birtakım belirli tsunami faaliyetleri vardı.",
+        "pivot_english": "According to the latest bulletin, sea level readings indicated a tsunami was generated. There was some definite tsunami activity recorded near Pago Pago and Niue.",
+        "hypothesis": "გ ოჲჟლვენთრვ ბვლთვნთ, ჟრანთრვ ნა დთგჲპყრ ნა ზთგჲრარა ჱნაფთჳა, ფვ ჟრანთჳა ჟრანთჳა ჟრანთჳა, თ ჟრანთჳა ჟრანთჳა ჟრანთჳა ჟრანთჳა ჟრანთჳა ჟრანთჳა, თ ჟრანთჳა ჟრანთჳა ჟრანთჳა ჟრანთჳა ჟრანთჳა, თ ჟრანთჳა ჟრანთჳა ჟრანთჳა ჟრანთჳა.",
+        "decoded_cyrillic": "в последните белиени, станите на гиворът на животата значиха, че станиха станиха станиха, и станиха станиха станиха станиха станиха станиха, и станиха станиха станиха станиха станиха, и станиха станиха станиха станиха."
+      },
+      {
+        "item_id": "flores_test_0080",
+        "source": "Atlantik Kasırga Mevsimi'nin isim verilen onuncu fırtınası olan Jerry Alt Tropik Fırtınası, bugün Atlantik Okyanusu'nda ortaya çıktı.",
+        "pivot_english": "The tenth named storm of the Atlantic Hurricane season, Subtropical Storm Jerry, formed in the Atlantic Ocean today.",
+        "hypothesis": "ოაპთრჲპთკარა ქთბარა ჟვპრჲპთკარა ქთბარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა ჟვპრჲპთკარა",
+        "decoded_cyrillic": "париториката шибата серториката шибата серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката серториката"
+      },
+      {
+        "item_id": "flores_test_0084",
+        "source": "Su 100 fit genişlikteki bir kesitten setin üzerine dökülüyor.",
+        "pivot_english": "Water is spilling over the levee in a section 100 feet wide.",
+        "hypothesis": "ვ ჟვ გყპნვ გჲეა ჲე ვჟჲპარა.",
+        "decoded_cyrillic": "е се върне вода од есората."
+      },
+      {
+        "item_id": "flores_test_0103",
+        "source": "Bilim insanları, çarpışmanın çok büyük bir patlamaya neden olduğunu söylüyorlar.",
+        "pivot_english": "Scientists say the explosion caused by the collision was massive.",
+        "hypothesis": "ჱნამნთრვ კაზაარ, ფვ ეპსდჟპლაჟა ნა კჲლაჟჲნა ვ ბთლა მნჲდჲ მნჲდჲ.",
+        "decoded_cyrillic": "знамните кажаат, че другсрласа на коласона е била много много."
+      },
+      {
+        "item_id": "flores_test_0110",
+        "source": "Orada, 53 yaşındaki Saroja Balasubramanian'ın ölü bedenini kanlı battaniyelerle örtülü olarak buldular.",
+        "pivot_english": "There, they found the body of Saroja Balasubramanian, 53, covered with blood-stained blankets.",
+        "hypothesis": "ჲჟრაგაჳა გვფვჟრგჲრჲ ნა ჟარჲჟა ბალჲჟბჲპრამანთწ, 53 დჲეთნთ.",
+        "decoded_cyrillic": "оставаха вечеството на сатоса балосбортамания, 53 години."
+      },
+      {
+        "item_id": "flores_test_0126",
+        "source": "Hepsi birden, kazanın olduğu yerden geriye doğru koştular.",
+        "pivot_english": "They all ran back from where the accident had happened.",
+        "hypothesis": "გჟთფკთ ჟვ გყპნა ჲრ კყევრჲ ჟვ ჟლსწდა ჟრანა.",
+        "decoded_cyrillic": "всички се върна от където се слуяга стана."
+      },
+      {
+        "item_id": "flores_test_0134",
+        "source": "22.00-23.00 MDT saatleri arasında, avludaki mahkumlar tarafından yangın çıkarıldı.",
+        "pivot_english": "Between 10:00-11:00 pm MDT, a fire was started by the inmates in the yard.",
+        "hypothesis": "გპვმვ 10: 00-11: 00 გპვმვ, ოჲჟლვენთრვ ჟა ოჲჟლვენთ ოჲჟლვენთ.",
+        "decoded_cyrillic": "време 10: 00-11: 00 време, последните са последни последни."
+      },
+      {
+        "item_id": "flores_test_0149",
+        "source": "Kötü hava koşulları ve zorlu arazi koşulları, kaza alanının aranmasını etkiliyor.",
+        "pivot_english": "Efforts to search for the crash site are being met by bad weather and harsh terrain.",
+        "hypothesis": "ოჲჟლვენთრვ ნა ეყპზთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ჟა ოჲჟლვენთ ნა ჱლჲქთრვ ჟრანალთ თ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ ნა ჟრანალთრვ",
+        "decoded_cyrillic": "последните на държите на станалите на станалите са последни на злошите станали и на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите на станалите"
+      },
+      {
+        "item_id": "flores_test_0178",
+        "source": "Springboks için, 5 maçlık bir mağlubiyet serisi sona erdi.",
+        "pivot_english": "For the Springboks, it ended a five-match losing streak.",
+        "hypothesis": "ჱა ჟპპრნგბჲკჟ, რჲა ვ კაპთლ 5 მატჩთრვ, კჲთრჲ ჟა თჱდლვეალთ.",
+        "decoded_cyrillic": "за срртнвбокс, тоа е карил 5 мафьите, които са изгледали."
+      },
+      {
+        "item_id": "flores_test_0192",
+        "source": "Neticelerin gelmesinin ardından Gingrich, Santorum'a övgüsünü sundu fakat adına Iowa'da Gingrich aleyhine olumsuz kampanya reklamları yayınlanan Romney'e sert laflar etti.",
+        "pivot_english": "After the results came in, Gingrich lauded Santorum, but had tough words for Romney, on whose behalf negative campaign advertisements were aired in Iowa against Gingrich.",
+        "hypothesis": "ოჲჟლვე ნაოპაგთლთრვ, გთნდპთჩ პაეთ ჟანტჲპმ, ნჲ თმაქვ ჟრპაჳჲგთ ჱა რჲმნთ, ჲრ კჲწრჲ ჟა ნაოპაგთლთ ნეგატივჟნთ კამპანდთჟკთ პაბჲრთ გჲ აჲვწ ჱა გთნდპთჩ.",
+        "decoded_cyrillic": "послед направилите, вингриь ради санформ, но имаше страхови за томни, от която са направили ндвафйесни камрангиски работи во аоея за вингриь."
+      },
+      {
+        "item_id": "flores_test_0198",
+        "source": "Polise göre, fotoğrafçıya çarpan aracın şoförünün cezai kovuşturma ile yüzyüze gelme ihtimali düşük.",
+        "pivot_english": "According to police, the driver of the vehicle that hit the photographer is unlikely to face criminal charges.",
+        "hypothesis": "ოჲლთუთწრა კაჱა, ფვ ნვ ვ გვპჲწრნჲ, ფვ ვეთნ კჲლა, კჲთრჲ ჟრანთ ჟჲ ფოტოგაპთრარა, ღვ ბყევ ოჲეჲბჲპვნ.",
+        "decoded_cyrillic": "полицията каза, че не е вероятно, че един кола, които стани со чпфпваритата, ще бъде подоборен."
+      },
+      {
+        "item_id": "flores_test_0221",
+        "source": "Bu haftanın başlarında, bir polis helikopteri kazası üç kişiyi öldürdü ve üçünü daha yaraladı.",
+        "pivot_english": "Earlier this week, a police helicopter crash killed three people and wounded three more.",
+        "hypothesis": "ოჲ-ეჲბპვ ჲგჲ£ ჟვემთუა, ოჲლთუთწკარა ჳვლთკოპთპრა ჟა სბთლთ რპთ ჳჲპა თ ნაოპაგალთ რპთ ეპსდთ.",
+        "decoded_cyrillic": "по-добре ово£ седмица, полицияката хеликприрта са убили три хора и направали три други."
+      },
+      {
+        "item_id": "flores_test_0245",
+        "source": "Bununla birlikte, mekiğe hiçbir zarar vermedikleri düşünülmektedir.",
+        "pivot_english": "However, they are not thought to have caused any damage to the shuttle.",
+        "hypothesis": "ნჲ ნვ მთჟლთმ ევკა ჟა ნაოპაგალთ ნვკჲ£ა ჱაპაეთ ნა ჟაკთლარა.",
+        "decoded_cyrillic": "но не мислим дека са направали неко£а заради на сакилата."
+      },
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you realize it or not, but most of the goods from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ეალთ დჲ ჱნამვ თლთ ნვ, ნჲ ოჲგვფვ ჲრ გვლთრვ ჲრ სნთრალ-ამვპთკარა ეჲიეარ გ ჲგჲ£ა კპა£ა ჟგჲბჲჟნჲ.",
+        "decoded_cyrillic": "не знам дали го знаме или не, но повече от велите от унитал-америката дойдат в ово£а кра£а свобосно."
+      },
+      {
+        "item_id": "flores_test_0263",
+        "source": "İnsanlara tek söylediğim şey şu: \"bize bizim size davrandığımız gibi davranın\".",
+        "pivot_english": "All I say to people is you treat us the way we treat you.",
+        "hypothesis": "გჟთფკჲ, კჲვრჲ კაზამ ჳჲპა, ვ ეა ნთ ოპაგარვქ კაკრჲ ნთ რვ ოპაგარვმვ.",
+        "decoded_cyrillic": "всичко, което кажам хора, е да ни праватеш както ни те праватеме."
+      },
+      {
+        "item_id": "flores_test_0269",
+        "source": "Hayatını kaybedenler 25 yaşındaki Nicholas Alden ve 21 yaşındaki Zachary Cuddeback. Aracı Cuddeback kullanıyordu.",
+        "pivot_english": "The fatalities were Nicholas Alden, 25, and Zachary Cuddeback, 21. Cuddeback had been the driver.",
+        "hypothesis": "ჟგვრალთრვ ჟა 25 დჲეთნთჲრ ნთკჲლაჟ ალდენ თ 21 დჲეთნთჲრ ზაკთპთ კსეეაპკ. კსეაპკ ბვქვ კჲლაჟ.",
+        "decoded_cyrillic": "светалите са 25 годиниот николас алгдн и 21 годиниот жакири куддарк. кударк беше колас."
+      },
+      {
+        "item_id": "flores_test_0287",
+        "source": "Gözaltında iddianame ve duruşmayı bekliyor ancak, resmi  yaygın olarak yayımlandığı için görgü tanıklarının sunacağı kanıtların güvenilirliği zedelenebilir.",
+        "pivot_english": "She is in custody pending indictment and trial, but any eyewitness evidence may be tainted because her image has been widely published.",
+        "hypothesis": "რწ ვ გ გპვმვნარა ეჲჟვრთნარა ჟრანალთკა თ ჟრანალთკა, ნჲ გპვმვნარა ჟრანალთკა მჲზვ ეა ვ ნაოპაგთლნა, ჱაღჲრჲ ჟრანალთკა ვ ვჟვრთნარა გ ჟრანალთკა.",
+        "decoded_cyrillic": "тя е в времената досетината станалика и станалика, но времената станалика може да е направилна, защото станалика е есетината в станалика."
+      },
+      {
+        "item_id": "flores_test_0311",
+        "source": "Çok sayıda rehine kurtarılırken şimdiye kadar en az altı kişinin hayatını kaybettiği de doğrulandı.",
+        "pivot_english": "Several hostages have been rescued and least six have been confirmed dead so far.",
+        "hypothesis": "ოჲჟლვენთრვ ჳაპვჟკთ ჟა თჱჟლვეგანთ, თ ოჲ-ნაკალჲ ეჟრა ჟა ოჲჟლვენთ ოჲჟლვენთ.",
+        "decoded_cyrillic": "последните харески са изследвани, и по-накало дста са последни последни."
+      },
+      {
+        "item_id": "flores_test_0319",
+        "source": "Güreşçi arkadaşları da Luna'ya saygılarını sundular.",
+        "pivot_english": "Fellow wrestlers also paid tribute to Luna.",
+        "hypothesis": "ჟგარვლთრვ ნა პაბჲრთრვლთ თჳ პაბჲრთრალთ ლუნა.",
+        "decoded_cyrillic": "свателите на работители их работитали лцна."
+      },
+      {
+        "item_id": "flores_test_0383",
+        "source": "Kesin bilmiyoruz ama belki çatal bir dile sahipti. Tükettiği besinler arasında kaplumbağalar, büyük balıklar ve diğer mosasaurlar vardı ve belki de kendi türünden canlıları da yiyordu.",
+        "pivot_english": "We don't know for sure, but it may have had a forked tongue. Its diet included turtles, large fish, other mosasaurs, and it may even have been a cannibal.",
+        "hypothesis": "ნვ ჱნავმ მწჟრჲ, ნჲ მჲზვ ეა ვ ბთლ ჟლვეა ჟლვეა, კვნა ვ ჟლვეა ჟლვეა, დიდი თევზები, სხვა მჟაჟაჟაუთ, თ მჲზვ ეა ვ ბთლ კნთბალთფ.",
+        "decoded_cyrillic": "не знаем място, но може да е бил следа следа, кена е следа следа, гйгй идеждбй, уხеа мсасасаци, и може да е бил книбалич."
+      },
+      {
+        "item_id": "flores_test_0461",
+        "source": "Aslında varlığı bilinse dahi bulmak hiç kolay değildir. Mağaranın içinde tamamen bir yalıtılmışlık söz konusudur.",
+        "pivot_english": "In fact, it is not easy to find at all even if one knew it existed. Once inside the cave, it is a total isolation.",
+        "hypothesis": "გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ. გჟთფკჲ ვ გჟთფკჲ.",
+        "decoded_cyrillic": "всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко. всичко е всичко."
+      },
+      {
+        "item_id": "flores_test_0473",
+        "source": "İnsan topluluğu Kral ve Kraliçe'yi arabanın pencerelerini açmaya mecbur bıraktı.",
+        "pivot_english": "The mob of people forced the King And Queen to have their carriage windows wide open.",
+        "hypothesis": "ჳჲპარა ნა კპაŠვ თ კპაŠვ სჟვპრა კპაŠვ თ კპაŠვ ეა ოპვჟრთგარ ჟა კპაŠვრვ ნა კპაŠვ.",
+        "decoded_cyrillic": "хората на краŠе и краŠе усерта краŠе и краŠе да престиват са краŠете на краŠе."
+      },
+      {
+        "item_id": "flores_test_0478",
+        "source": "Tapınakçıları anlamak için tarikatın yaratılmasına neden olan şartları da anlamak gerekir.",
+        "pivot_english": "To understand the Templars one must understand the context that prompted the creation of the order.",
+        "hypothesis": "ეა პაჱბვპვმ ტამპლთრვ, რპწბგა ეა პაჱბვპთმ კჲნტექსტ, კჲირჲ ვ ოჲეჲბჲზვნ ჱა ნაოპაგთრვრჲ.",
+        "decoded_cyrillic": "да разберем фамрлите, трябва да разберим конфдшуф, който е подобожен за направитето."
+      },
+      {
+        "item_id": "flores_test_0653",
+        "source": "Kabuk daha ince olduğundan yan tarafta daha çok maria olabilir. Lav için yer yüzüne çıkmak daha kolaydı.",
+        "pivot_english": "There may be more maria on the near side because the crust is thinner. It was easier for lava to rise up to the surface.",
+        "hypothesis": "მჲზვ ეა თმა ოჲგვვ მარიჲგთ ნა ჟლვევნარა ჟრპანა, ჱაღჲრჲ კპაŠა ვ ოჲ-პვლვნარა.",
+        "decoded_cyrillic": "може да има повее матйови на следената страна, защото краŠа е по-релената."
+      },
+      {
+        "item_id": "flores_test_0693",
+        "source": "Daha güneyde Niagara Şelaleri yer alır ve kuzey, Muskoka ve ötesinin el değmemiş doğal güzelliğine ev sahipliği yapar.",
+        "pivot_english": "Farther south is Niagara Falls and the north is home to the untapped natural beauty of the Muskoka and beyond.",
+        "hypothesis": "ოჲეჲბპვ ნა სამეჲბპჲრჲ ჟა ნაიაგარა ფჲლჟთ, ა ნა ჟვგვპრარა ვ ეჲმა ნა ნვოპვჱნარა ოპთფთნარა ლჲქთკა ნა მსჟკჲკა თ ჲღვ ოჲეჲბპვ.",
+        "decoded_cyrillic": "подобре на уамдоброто са найавата чолси, а на севертата е дома на непрезната причината лошика на мускока и още подобре."
+      },
+      {
+        "item_id": "flores_test_0794",
+        "source": "Harekete yakın olmayı arzu ediyorsanız, müziğe yakın bir kamp alanı kapmak için önceden gitmeniz lazım.",
+        "pivot_english": "If you want to be close to the action you're going to have to get in early to get a camping site close to the music.",
+        "hypothesis": "აკჲ თჟკაქ ეა ბთევქ ეჲბპვ ეჲ ჟრპარა, ღვ რპწბგა ეა ეჲიევქ ნაპრალჲ, ჱა ეა ნაოპაგთქ კაპთნგ ეჲბპვ ეჲ მჟთკარა.",
+        "decoded_cyrillic": "ако искаш да бидеш добре до страта, ще трябва да дойдеш нартало, за да направиш каринв добре до мсиката."
+      },
+      {
+        "item_id": "flores_test_0804",
+        "source": "Kar fırtınalarında kara saplanıp kalmanıza yetecek kadar kar çok kısa sürede yağabilir.",
+        "pivot_english": "During blizzards, enough snow to get you stuck can fall in very little time.",
+        "hypothesis": "ჟლვე ქთბჲგთ, ეჲჟრარყფვნ თოვლ, ჱა ეა ჟვ ჟრპთქ, მჲზვ ეა ოჲჟლვეგა გ მალკჲ გპვმვ.",
+        "decoded_cyrillic": "след шибови, достатъчен ипел, за да се стриш, може да последва в малко време."
+      },
+      {
+        "item_id": "flores_test_0883",
+        "source": "Yurtdışında cinsiyet değiştirme operasyonu planlayan gezginler dönüş yolunda geçerli evrakların yanlarında olduğundan emin olmalıdırlar.",
+        "pivot_english": "Voyagers planning sex reassignment surgery abroad must ensure they're carrying valid documents for the return trip.",
+        "hypothesis": "ტჲეაპთრვ, კჲთრჲ ჟა პაეგანთ ოპვჟრრაუთწ ნა ჟვკჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟჲპჟ",
+        "decoded_cyrillic": "фодарите, които са радвани престтация на сексорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорсорс"
+      },
+      {
+        "item_id": "flores_test_0898",
+        "source": "Piramit ses ve ışık gösterisi, çocuklar için bölgedeki en ilginç şeylerden biridir.",
+        "pivot_english": "The pyramid sound and light show is one of the most interesting things in the area for kids.",
+        "hypothesis": "ჟლსფა£ა ნა ჟლსფა£ა ნა პა£რამ£ა £ვ ვენა ჲრ ნა£ეჲბპთრვ ჱაპაჟნჲჟრგთ ნა ეალვარა ჱა ევრვ.",
+        "decoded_cyrillic": "случа£а на случа£а на ра£там£а £е една от на£добрите зарасностви на далеата за дете."
+      },
+      {
+        "item_id": "flores_test_0900",
+        "source": "Genellikle turistlerin ve satıcıların sesini her zaman duyarsınız. Sesin ve ışığın hikayesi bir hikaye kitabı gibidir.",
+        "pivot_english": "Usually you always here the sound of tourists and vendors. The story of the sound and light is just like a story book.",
+        "hypothesis": "ჲბთფნჲ გჟთფკჲ რსკ, ჟლსქა ნა ტსრუთთრვ თ ჟლსქთრვ ნა ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქთრვ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ, ჟლსქრთ.",
+        "decoded_cyrillic": "обично всичко тук, слуша на футциите и слушите на слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушите, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти, слушти."
+      },
+      {
+        "item_id": "flores_test_1003",
+        "source": "Anakaraya olan uzaklıktan dolayı memeliler yolculuğa çıkamadılar, bu da dev kaplumbağayı Galapagos'ta otlayan ana hayvan haline getirdi.",
+        "pivot_english": "Due to the long distance from the continent mammals were unable to make the journey making the giant tortoise the primary grazing animal in the Galapagos.",
+        "hypothesis": "ჱაპაეთ ეჲლნჲრჲ დისტანჟა ჲრ კაპთნანტარა, ჟმვნარვლთრვ ნვ მჲზვჳა ეა ნაოპაგარ ნაპვედრა, ჱარჲგა ქრჲ დჲლვმთრვ კალთფკთ ჟა ნაოპაგჲგთრვ.",
+        "decoded_cyrillic": "заради долното гйуфанса от каринанфата, сменателите не можеха да направат наредгта, затова што големите калички са направовите."
+      }
+    ]
+  },
+  "nllb3.3b-pivot-aze_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb3.3b-pivot-control_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 39,
+    "rate": 0.038537549407114624,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 36,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0006",
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "pivot_english": "He said he made a WiFi-enabled doorbell.",
+        "hypothesis": "რჲი კაჱა, ფვ ნაოპაგთ ვენჲ-ფაი კარჲგვ.",
+        "decoded_cyrillic": "той каза, че направи едно-чай катове."
+      },
+      {
+        "item_id": "flores_test_0040",
+        "source": "Korsanlar tarafından soyuldu, Tibet'te kuduz bir köpek tarafından saldırıya uğradı, Nepal'de evlilikten kaçtı ve Hindistan'da tutuklandı.",
+        "pivot_english": "Robbed by pirates, attacked by a rabid dog in Tibet, eloped in Nepal and arrested in India.",
+        "hypothesis": "პაეაპარატთ ჟა დჲ ჲეპლზთლთ, ნაოპაგალთ ჟა ბჲლნთ პსგვრვ გ თთბეთ, თჱბწდა გ ნეპალ თ აპვჟრვნ გ ინდთწ.",
+        "decoded_cyrillic": "радаратафи са го одрлжили, направали са болни рувете в иибди, избяга в ндрал и арестен в йнгия."
+      },
+      {
+        "item_id": "flores_test_0081",
+        "source": "Ulusal Kasırga Merkezi (NHC), Jerry'nin bu noktada kara için herhangi bir tehdit teşkil etmediğini söylüyor.",
+        "pivot_english": "The National Hurricane Center (NHC) says Jerry poses no threat to land at this point.",
+        "hypothesis": "ნვჟვნარა ჳაპვჟკანჟკთწ ჟრჲპ (NHC) კაჱაგა, ფვ ჟვპთ ნვ ოჲჱნსგა ნთკაკყგ ჲოაჟანთწ ჱა ლანდრა გ რჲჱთ პაჟა.",
+        "decoded_cyrillic": "несената харесканския стор (NHC) казава, че сери не познува никакъв опасания за лангта в този раса."
+      },
+      {
+        "item_id": "flores_test_0084",
+        "source": "Su 100 fit genişlikteki bir kesitten setin üzerine dökülüyor.",
+        "pivot_english": "Water pouring over the set from a 100-foot-wide cut.",
+        "hypothesis": "ვ ჟვ გყპნვ გჲეა ჲე ჟრანთრვ ჲრ კპა£ა ნა 100 ფვრვ.",
+        "decoded_cyrillic": "е се върне вода од станите от кра£а на 100 чете."
+      },
+      {
+        "item_id": "flores_test_0086",
+        "source": "O [Wales] bize en başından beri yalan söyledi. Önce bu, yasal nedenlerden kaynaklanıyormuş gibi davrandı, sonra da görsellerin silinmesine kadar bizi dinliyormuş gibi yaptı.",
+        "pivot_english": "He's been lying to us from the beginning, pretending it was for legal reasons and then pretending to listen to us until the footage was erased.",
+        "hypothesis": "რჲი ნთ ლყზგა ჲრ ნაფთნარა, ოპვზთჟგაქვ, ფვ ვ ჱა ლეგალნთ ოპთფთნა თ ჟვდა ჟვ ოპვზთჟგაქვ, ფვ ნთ ფსგა, ეჲკარჲ ჟრანალარა ნვ ვ თჱმწპნა.",
+        "decoded_cyrillic": "той ни лъжва от начината, прежисваше, че е за лдвални причина и сега се прежисваше, че ни чува, докато станалата не е измярна."
+      },
+      {
+        "item_id": "flores_test_0103",
+        "source": "Bilim insanları, çarpışmanın çok büyük bir patlamaya neden olduğunu söylüyorlar.",
+        "pivot_english": "Scientists say the impact caused a huge explosion.",
+        "hypothesis": "ჱნამნთრვ კაზაარ, ფვ ჟრპანა ჟა ნაოპაგთლა დჲლვმთნა თჱდლვეა.",
+        "decoded_cyrillic": "знамните кажаат, че страна са направила големина изгледа."
+      },
+      {
+        "item_id": "flores_test_0104",
+        "source": "Hala kazanın ne kadar büyük olduğunu ve Dünyanın nasıl etkileneceğini tespit etmeye çalışıyorlar.",
+        "pivot_english": "They're still trying to determine the extent of the accident and how it will affect Earth.",
+        "hypothesis": "ჲღვ ჟვ ჲოთრგაარ ეა პაჱკაჱარ ჟრპაჳა ნა ჟრპაჳა თ კაკჲ ღვ ნაოპაგწ ნა ჱვმვრვ.",
+        "decoded_cyrillic": "още се опитваат да разказат страха на страха и како ще направя на земете."
+      },
+      {
+        "item_id": "flores_test_0126",
+        "source": "Hepsi birden, kazanın olduğu yerden geriye doğru koştular.",
+        "pivot_english": "All of a sudden, they ran back from the accident.",
+        "hypothesis": "თჱდლვეაჳა ჟვ ჲე ჟრანვ.",
+        "decoded_cyrillic": "изгледаха се од стане."
+      },
+      {
+        "item_id": "flores_test_0178",
+        "source": "Springboks için, 5 maçlık bir mağlubiyet serisi sona erdi.",
+        "pivot_english": "For the Springboks, a five-game losing streak has come to an end.",
+        "hypothesis": "ჱა სპპრნგბჲკჟ, ჟლვეა ოჲჟლვეა ნა 5 ჟლვეა.",
+        "decoded_cyrillic": "за урртнвбокс, следа последа на 5 следа."
+      },
+      {
+        "item_id": "flores_test_0192",
+        "source": "Neticelerin gelmesinin ardından Gingrich, Santorum'a övgüsünü sundu fakat adına Iowa'da Gingrich aleyhine olumsuz kampanya reklamları yayınlanan Romney'e sert laflar etti.",
+        "pivot_english": "After the results came in, Gingrich offered Santorum his praise, but slammed Romney for running negative campaign ads against Gingrich in Iowa.",
+        "hypothesis": "კჲდარჲ ეჲიეარ ნაოპაგთლთრვ, გთნდპთჩ ოჲკანთ ჟანტჲპმ, ნჲ ნაოპაგთლ რჲმნეი ჱა ნეგთვმნთრვ კამპანთრვ ნა კამპანთწ ნა გთნდპთჩ გ იჲვ.",
+        "decoded_cyrillic": "когато дойдат направилите, вингриь покани санформ, но направил томндй за ндвиемните камраните на камрания на вингриь в йое."
+      },
+      {
+        "item_id": "flores_test_0218",
+        "source": "İlk belirlemelere göre, uçak Urumçi'ye acil iniş talebinin reddedilmesinden sonra yeniden Afganistan'a yönlendi.",
+        "pivot_english": "According to preliminary determinations, the plane headed back to Afghanistan after the emergency landing request to Urumqi was rejected.",
+        "hypothesis": "ჱაპაეთ პაბჲრთრვლნთრვ დსკუთვნა, ეთპლვნარა ჟვ გყპნა გ ავფგანთწნა ჟლვე თმვნარა ჱა ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვევნჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლვეჲ ჟლ",
+        "decoded_cyrillic": "заради работителните гукциена, дирлената се върна в аечванияна след имената за следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следено следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо следо сл"
+      },
+      {
+        "item_id": "flores_test_0253",
+        "source": "Valilik binasının dışında bir bomba patladı.",
+        "pivot_english": "A bomb went off outside the governor's mansion.",
+        "hypothesis": "ბჲმბა ვ თჱდლვეალჲ ჲე გვლთჟკთწრა.",
+        "decoded_cyrillic": "бомба е изгледало од велискията."
+      },
+      {
+        "item_id": "flores_test_0254",
+        "source": "Hükumet binalarının çevresinde üç bomba daha iki saat içerisinde patladı.",
+        "pivot_english": "Three more bombs exploded around government buildings in two hours.",
+        "hypothesis": "ოჲჟლვენთრვ 3 ბჲმბთ ჟა თჱფეთქლთ ჲჟრანალთრვ პაბჲრთრვ გ 2 ფაჟა.",
+        "decoded_cyrillic": "последните 3 бомби са изчдишли останалите работите в 2 часа."
+      },
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you're aware, but most of the goods from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ეალთ ჟთ ჱნამ, ნჲ ოჲგვფვ ჲრ გვლთრვ ჲრ სნთრალ-ამვპთკარა ეჲიეარ გ ჲგჲ£ა კპა£ა ბვჱ ეჲიჟრთ.",
+        "decoded_cyrillic": "не знам дали си знам, но повече от велите от унитал-америката дойдат в ово£а кра£а без дойсти."
+      },
+      {
+        "item_id": "flores_test_0262",
+        "source": "Bu bana mantıklı gelmedi. Kesinlikle adil olmadığını düşünüyorum.",
+        "pivot_english": "That doesn't make any sense to me. I think it's totally unfair.",
+        "hypothesis": "მთჟლწ, ფვ ვ რჲლკჲგა ნვწპნჲ.",
+        "decoded_cyrillic": "мисля, че е толкова неярно."
+      },
+      {
+        "item_id": "flores_test_0263",
+        "source": "İnsanlara tek söylediğim şey şu: \"bize bizim size davrandığımız gibi davranın\".",
+        "pivot_english": "All I say to people is, \"treat us the way we treat you\".",
+        "hypothesis": "გჟთფკჲ, კჲვრჲ კაჱგამ ნა ჳჲპარა ვ, \"გაპყრვრვ ნთ, კაკრჲ ჟვ ოპაგწმვ ჟ რვბვ\".",
+        "decoded_cyrillic": "всичко, което казвам на хората е, \"варътете ни, както се правяме с тебе\"."
+      },
+      {
+        "item_id": "flores_test_0269",
+        "source": "Hayatını kaybedenler 25 yaşındaki Nicholas Alden ve 21 yaşındaki Zachary Cuddeback. Aracı Cuddeback kullanıyordu.",
+        "pivot_english": "The fatalities were 25-year-old Nicholas Alden and 21-year-old Zachary Cuddeback, who were driving the vehicle.",
+        "hypothesis": "ჟგვრალთრვ ჟა 25 დჲეთნთჲრ ნაიკჲლაჟ ჲლდენ თ 21 დჲეთნთჲრ ზაკაპთ კვლდბაკ, კჲირჲვ ვ გჲჱგალთრვ.",
+        "decoded_cyrillic": "светалите са 25 годиниот найколас олгдн и 21 годиниот жакари келгбак, койтое е возвалите."
+      },
+      {
+        "item_id": "flores_test_0279",
+        "source": "Sanıkların isimlerinin Baba Kanjar, Bhutha Kanjar, Rampro Kanjar, Gaza Kanjar ve Vishnu Kanjar olduğu belirtildi.",
+        "pivot_english": "The names of the accused are Baba Kanjar, Bhutha Kanjar, Rampro Kanjar, Gaza Kanjar and Vishnu Kanjar.",
+        "hypothesis": "გჱვმვნთრვ ჟვ ბაბა ქანჟარ, ბჰუტა ქანჟარ, რამპჲ ქანჟარ, ჟაჟა ქანჟარ თ გთჟნუ ქანჟარ.",
+        "decoded_cyrillic": "вземените се баба шансат, бჰцфа шансат, тамро шансат, саса шансат и виснц шансат."
+      },
+      {
+        "item_id": "flores_test_0281",
+        "source": "Araba çarptığında evde üç kişi vardı, ancak hiçbiri zarar görmedi.",
+        "pivot_english": "There were three people in the house when the car hit, but none of them were hurt.",
+        "hypothesis": "კჲდარჲ კჲლარა ჟრაგა, გ კყღარა ბვქვ რპთ ჳჲპა, ნჲ ნთკჲდაქ ნვ ჟა ოჲდლვენალთ.",
+        "decoded_cyrillic": "когато колата става, в къщата беше три хора, но никогаш не са погледнали."
+      },
+      {
+        "item_id": "flores_test_0287",
+        "source": "Gözaltında iddianame ve duruşmayı bekliyor ancak, resmi  yaygın olarak yayımlandığı için görgü tanıklarının sunacağı kanıtların güvenilirliği zedelenebilir.",
+        "pivot_english": "He's in custody awaiting arraignment and trial, but since the photo has been widely circulated, the credibility of the evidence presented by eyewitnesses could be compromised.",
+        "hypothesis": "რჲი ვ გ გპყკ, გჟვ ჲოთრგაგაგა თ ჟლსფაგა, ნჲ ჱაღჲრჲ ჟლსფაგა ვ გჟთფკჲ,",
+        "decoded_cyrillic": "той е в врък, все опитвавава и случава, но защото случава е всичко,"
+      },
+      {
+        "item_id": "flores_test_0311",
+        "source": "Çok sayıda rehine kurtarılırken şimdiye kadar en az altı kişinin hayatını kaybettiği de doğrulandı.",
+        "pivot_english": "At least six people have been confirmed dead in the rescue of numerous hostages so far.",
+        "hypothesis": "ოჲ-ნაკალვნჲ ევლვ ჳჲპარა ჟა ოჲჟვმვნჲ მყპრგალთ ეჲჟვდა, გ პვჟვჟრთნვრჲ ნა მნჲდჲჟრგვნთრვ ჳჲეანთ.",
+        "decoded_cyrillic": "по-накалено деле хората са посемено мъртвали досега, в ресестинето на многоствените ходани."
+      },
+      {
+        "item_id": "flores_test_0319",
+        "source": "Güreşçi arkadaşları da Luna'ya saygılarını sundular.",
+        "pivot_english": "His fellow wrestlers also paid their respects to Luna.",
+        "hypothesis": "ნვდჲგარა ჟჲბჲდთკარა ჟჲბჲდთკარა ჟა ნაოპაგალთ რვლვჟრთ ნა ლუნა.",
+        "decoded_cyrillic": "неговата собогиката собогиката са направали телести на лцна."
+      },
+      {
+        "item_id": "flores_test_0327",
+        "source": "Yarışmalarda yasaklı olduklarından acısını dindirmesi için ihtiyacı olan ilaçları alamadı.",
+        "pivot_english": "He couldn't get the medication he needed to ease his pain because it was forbidden in the competitions.",
+        "hypothesis": "ნვ მჲზვქვ ეა ეჲბთვ მწჟრთნარა, კჲწრჲ რპწბგაქვ, ჱა ეა დჲ ოჲმჲდნა, ჱაღჲრჲ რჲა ბვქვ ჱაოჲჱნარჲ გ რპვბვნთრვ.",
+        "decoded_cyrillic": "не можеше да добие мястината, която трябваше, за да го помогна, защото тоа беше запознато в требените."
+      },
+      {
+        "item_id": "flores_test_0439",
+        "source": "Her yeri saran gücü, kraldan avam tabakaya kadar herkesi etkiledi.",
+        "pivot_english": "Its pervasive power has affected everyone from the king to the commoner.",
+        "hypothesis": "ნვდჲგარა გჟთფკთმჲპნჲჟრ ნაოპაგთ ნა გჟთფკთ, ჲრ კპაŠა თდპარა.",
+        "decoded_cyrillic": "неговата всичкиморност направи на всички, от краŠа играта."
+      },
+      {
+        "item_id": "flores_test_0473",
+        "source": "İnsan topluluğu Kral ve Kraliçe'yi arabanın pencerelerini açmaya mecbur bıraktı.",
+        "pivot_english": "The human crowd forced the King and Queen to open the car windows.",
+        "hypothesis": "ჳჲპარა ნა კპაŠა თ კპაŠა ჟჲბჲზთ ეა ჲრგჲპსგარ კპაŠთრვ ნა კჲლარა.",
+        "decoded_cyrillic": "хората на краŠа и краŠа собожи да отворуват краŠите на колата."
+      },
+      {
+        "item_id": "flores_test_0478",
+        "source": "Tapınakçıları anlamak için tarikatın yaratılmasına neden olan şartları da anlamak gerekir.",
+        "pivot_english": "To understand the Templars, one must also understand the circumstances that led to the creation of the sect.",
+        "hypothesis": "ჱა ეა პაჱბვპვმ ტამპლთრვ, რპწბგა ეა პაჱბვპვმ თ ჟგვრვრთრვ, კჲთრჲ ლჲქთჳა ნა ნაოპაგთრ ნა ჟვკრთარა.",
+        "decoded_cyrillic": "за да разберем фамрлите, трябва да разберем и свететите, които лошиха на направит на сектиата."
+      },
+      {
+        "item_id": "flores_test_0652",
+        "source": "Maria'nın altında daha ince, dağlık bölgelerde daha kalındır.",
+        "pivot_english": "It's thinner underneath the Maria, thicker in the highlands.",
+        "hypothesis": "ოჲდლვენჲ ვ ოჲე მაპა, თ ოჲდლვენჲ გ დლაგარა.",
+        "decoded_cyrillic": "погледно е под мара, и погледно в главата."
+      },
+      {
+        "item_id": "flores_test_0729",
+        "source": "Hong Kong'un en iyi manzarasını görmek için adayı terk edin ve karşıdaki Kowloon kıyısına gidin.",
+        "pivot_english": "For the best view of Hong Kong, leave the island and go to the coast of Kowloon.",
+        "hypothesis": "ჱარჲა თჟკაქ ნაეჲბპთჲრ გთეჲზ ნა ჳჲნკჲნგ, ჲჟრაგთ ჲჟრპჲგჲრჲ თ ჲეთ ნა ნაეჲჟრპჲგჲრჲ ნა კჲვლჲნ.",
+        "decoded_cyrillic": "затоа искаш надобриот видож на хонконв, остави островото и оди на надостровото на коелон."
+      },
+      {
+        "item_id": "flores_test_0755",
+        "source": "FIC West mağazasının karşısındaki Stanley'de bulunan adaların tek bankasında döviz bozdura bilirsiniz.",
+        "pivot_english": "You know, the only bank in the islands that's located in Stanley, across from the FIC West store, has a currency exchange.",
+        "hypothesis": "ჱნავქ ლთ, ფვ ვეთნარა ბანკა ნა კაპთრვ, კჲწრჲ ვ ლვჟვნ გ ჟტანლთ, ოპვე ჟჲბწრა ნა ფთკ-ვჟეთ, თმა ოპჲმვნთვ ნა კაპთრვ.",
+        "decoded_cyrillic": "знаеш ли, че едината банка на карите, която е лесен в сфанли, пред собята на чик-есди, има промение на карите."
+      },
+      {
+        "item_id": "flores_test_0779",
+        "source": "İçilebilecek epey Fransız şarabı olmasına rağmen Yeni Zelanda ve Avustralya şarapları daha iyi gidebilir.",
+        "pivot_english": "Although there's plenty of French wine to drink, New Zealand and Australian wines might do better.",
+        "hypothesis": "აკჲრჲ თმა მნჲდჲ ფრანვჟკთ ღჳნ ჱა სბთვ, ნჲგთრვ ჟელანდთჟკთ თ ოსტრალთჟკთ ღჳნვ მჲზვ ეა ჟა ოჲ-ეჲბპვ.",
+        "decoded_cyrillic": "акото има много чтанески щхн за убие, новите сдлангиски и пуфталиски щхне може да са по-добре."
+      },
+      {
+        "item_id": "flores_test_0794",
+        "source": "Harekete yakın olmayı arzu ediyorsanız, müziğe yakın bir kamp alanı kapmak için önceden gitmeniz lazım.",
+        "pivot_english": "If you wish to be close to the action, you must go in advance to secure a campsite close to the music.",
+        "hypothesis": "აკჲ თჟკაქ ეა ჟთ ეჲბპვ ეჲ ჟრანალთრვ, რპწბგა ეა ჲრთევქ ნაოპაგთლ ჱა ეა ჟთ ჱაკყმპგაქ კამპთგ ეჲბპვ ეჲ მჟთკარა.",
+        "decoded_cyrillic": "ако искаш да си добре до станалите, трябва да отидеш направил за да си закъмрваш камрив добре до мсиката."
+      },
+      {
+        "item_id": "flores_test_0831",
+        "source": "Gariptir, burada cep telefonu sinyalleri rotanın diğer kısımlarından, mesela Pennyslvania Wilds'dan, daha güçlüdür.",
+        "pivot_english": "Strangely, cell phone signals here are stronger than other parts of the route, like the Pennsylvania Wilds.",
+        "hypothesis": "ჟრპანნჲ, ჟგვნალთრვ ნა მვლთფჲნთრვ რსკ ჟა ოჲ-ეჲბპთ ჲრ ეპსდთრვ ეპსდთრვ ნა რსკარა, კაკჲ პსნვლვჟანთწრა.",
+        "decoded_cyrillic": "странно, свеналите на меличоните тук са по-добри от другите другите на туката, како рунелесанията."
+      },
+      {
+        "item_id": "flores_test_0898",
+        "source": "Piramit ses ve ışık gösterisi, çocuklar için bölgedeki en ilginç şeylerden biridir.",
+        "pivot_english": "The pyramid sound and light show is one of the most interesting things for kids in the area.",
+        "hypothesis": "ჟლსფა£ა ნა ჟლსფა£ა ნა პა£რამ£ა £ვ ვენჲ ჲრ ნა£ვჟრთფვნარა ჟლსფა£ა ნა ევუა ჲე ჲჟრანალარა.",
+        "decoded_cyrillic": "случа£а на случа£а на ра£там£а £е едно от на£естичената случа£а на деца од останалата."
+      },
+      {
+        "item_id": "flores_test_0899",
+        "source": "Piramitleri karanlıkta görebilir ve gösteri başlamadan önce onları sessizce izleyebilirsiniz.",
+        "pivot_english": "You can see the pyramids in the dark and watch them silently before the show starts.",
+        "hypothesis": "მჲზვქ ეა გთეთქ პაირამდთრვ გ ბჲლნარა თ ეა დლვეაქ გჟთფკჲ ოპვეთ ეა ჟვ ჟოჲრთნვ ჟჲუარა.",
+        "decoded_cyrillic": "можеш да видиш райтамгите в болната и да гледаш всичко преди да се спотине соцата."
+      },
+      {
+        "item_id": "flores_test_0918",
+        "source": "Takımadalarda ve göllerde bir yat olmazsa olmazınız değildir.",
+        "pivot_english": "It's not like you can't have a yacht on the islands and lakes.",
+        "hypothesis": "ნვ ვ, ფვ ნვ მჲზვქ ეა თმაქ იაუთწ ნა ჲჟრპჲგთრვ თ ლვკთრვ.",
+        "decoded_cyrillic": "не е, че не можеш да имаш йация на островите и леките."
+      },
+      {
+        "item_id": "flores_test_0923",
+        "source": "Bu, geceleri gemiye dönüp uyuyarak tarihi şehri birkaç tam gün gezebileceğiniz manasını taşır.",
+        "pivot_english": "That means you can go back to the ship at night and sleep and explore the historic city for several full days.",
+        "hypothesis": "რჲგა ჱნაფთ, ფვ მჲზვქ ეა ჟვ გყპნვქ ნა კაპთრვ ნა ღაეთარა თ ეა სბთვქ თ ეა ოპჲრთგთქ თმჲპთკნჲრჲ კპაეა ჱა ოჲგვფვ ნვკჲლკჲ ევნვ.",
+        "decoded_cyrillic": "това значи, че можеш да се върнеш на карите на щадиата и да убиеш и да противиш иморикното крада за повече неколко дене."
+      },
+      {
+        "item_id": "flores_test_0954",
+        "source": "Yapıları kazıyarak ya da duvar yazısı yazarak onlara saygısızlık etmeyin.",
+        "pivot_english": "Don't disrespect them by scratching buildings or writing graffiti.",
+        "hypothesis": "ნვ დლვეა£თ თმ ჟჲ ჟრპაკა£ვ ნაგარვლთ თლთ ნაოთქა£ვ გპვფთთთ.",
+        "decoded_cyrillic": "не гледа£и им со страка£е наватели или напиша£е вречиии."
+      },
+      {
+        "item_id": "flores_test_0961",
+        "source": "Parislilerin sert dış görünüşleri, bazı temel incelikleri gösterdiğinizde hızlıca yok olacaktır.",
+        "pivot_english": "The harsh exterior of the Parisians will quickly disappear once you've demonstrated some basic subtlety.",
+        "hypothesis": "ვ თჱლვჱვ გპართრვ პაპთჟკთ, კჲდარჲ ოჲკაზთქ ნვკჲ£ა ოჲეჲბნჲჟრ.",
+        "decoded_cyrillic": "е излезе вратите рариски, когато покажиш неко£а подобност."
+      },
+      {
+        "item_id": "flores_test_0969",
+        "source": "Bu da girişteki yığından ödünç alınabilir ama bu kıyafetler her bir kullanıcıdan sonra yıkanmaz, dolayısıyla bu etekleri giymekten çekinebilirsiniz. Tek beden her erkeğe uyar!",
+        "pivot_english": "This can be borrowed from the stack in the lobby, but these clothes don't wash after each user, so you can feel free to wear these skirts, one size fits all!",
+        "hypothesis": "რჲგა მჲზვ ეა ჟვ ოჲჱჲლზთ ჲრ ლჲბვჟარა, ნჲ ჲგა პაბჲრა ნვ ჟვ სბწგა ჟლვე გჟთფკთ, ჱარჲა მჲზვქ ეა ჟვ ჟლვეაქ ეა ნჲჟთქ ჲგა პაბჲრა, ვენა მვზეს ვ ჱა გჟთფკთ!",
+        "decoded_cyrillic": "това може да се позолжи от лобесата, но ова работа не се убява след всички, затоа можеш да се следаш да носиш ова работа, една между е за всички!"
+      }
+    ]
+  },
   "nllb3.3b-pivot-noarchaic_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 0,
@@ -10101,6 +10641,15 @@
       }
     ]
   },
+  "nllb3.3b-pivot-rus_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
   "nllb3.3b-pivot_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 39,
@@ -10384,6 +10933,24 @@
       }
     ]
   },
+  "nllb600m-direct-beam1_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb600m-direct-beam8_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
   "nllb600m-direct_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 0,
@@ -10393,7 +10960,42 @@
     "references_decoded_bulgarian": 0,
     "examples": []
   },
+  "nllb600m-farabi-lora-pivot_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 1,
+    "rate": 0.0009881422924901185,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0653",
+        "source": "Kabuk daha ince olduğundan yan tarafta daha çok maria olabilir. Lav için yer yüzüne çıkmak daha kolaydı.",
+        "pivot_english": "Because the shell is thinner, there may be more maria on the side.",
+        "hypothesis": "ჱაღჲრჲ ქარხანაა უფრო თბილი, შეიძლება იყოს უფრო მეტი მარია გვერდზე.",
+        "decoded_cyrillic": "защото шатხанаа цчтп ибйлй, ыдйюлдба йъпу цчтп мдфй матйа ведтгжд."
+      }
+    ]
+  },
   "nllb600m-farabi-lora_tr-ka_test_20261211": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb600m-fullft-direct_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
+  "nllb600m-fullft-pivot_tr-ka_test_20261213": {
     "n": 1012,
     "pseudo_georgian_count": 0,
     "rate": 0.0,
@@ -10448,6 +11050,194 @@
     "decoded_bulgarian_count": 0,
     "references_decoded_bulgarian": 0,
     "examples": []
+  },
+  "nllb600m-pivot-beam1_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 19,
+    "rate": 0.018774703557312252,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 14,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0006",
+        "source": "WiFi ile çalışan bir kapı zili yaptığını söyledi.",
+        "pivot_english": "He said he made a doorbell that worked with WiFi.",
+        "hypothesis": "კაჱა, ფვ ნაოპაგთ ჟჲბჲნკა, კჲი ოპვრთგა ჟ Wi-Fi.",
+        "decoded_cyrillic": "каза, че направи собонка, кой претива с Wi-Fi."
+      },
+      {
+        "item_id": "flores_test_0086",
+        "source": "O [Wales] bize en başından beri yalan söyledi. Önce bu, yasal nedenlerden kaynaklanıyormuş gibi davrandı, sonra da görsellerin silinmesine kadar bizi dinliyormuş gibi yaptı.",
+        "pivot_english": "He lied to us from the beginning, pretending to be legal, then pretending to listen to us until the visuals were erased.",
+        "hypothesis": "ჲბჲჟნა გვ სჟჲპნა, ჟრჲგჲ ეა ჟვ ჟსპვჟნა, თდრა ჟსპვჟნა ეა გვ სმჲპგა, ეჲკა ნვ ჟსპვჟნა ვჟრჲპ.",
+        "decoded_cyrillic": "обосна ве усорна, стово да се суресна, игта суресна да ве уморва, дока не суресна естор."
+      },
+      {
+        "item_id": "flores_test_0144",
+        "source": "Bu bir veda olmayacak. Bu bir bölümün kapanışı ve bir yenisinin açılışıdır.",
+        "pivot_english": "This isn't going to be a goodbye, it's the closing of one chapter and the opening of another.",
+        "hypothesis": "ნვ ღვ ჟვ ჲბევევ, ჲბევ ჟრფა ნა ნა ნაოპაგთლ თ ნა ნაოპაგთლ.",
+        "decoded_cyrillic": "не ще се обдеде, обде стча на на направил и на направил."
+      },
+      {
+        "item_id": "flores_test_0152",
+        "source": "Oyunlar gündüz saat 10:00'da başladı, hava harikaydı ve erken saatlerde hafifçe çiseleyen yağmurun dışında gün 7's ragbi için harikulade bir gündü.",
+        "pivot_english": "The games started at 10:00 in the daytime, the weather was great, and it was a great day for 7's rugby, except for the light rain in the early hours.",
+        "hypothesis": "ჟჲბჲბჲგა ჟა ევნთ ჟა 10:00 თ ჟაჟთ, ჟაჟთ ჟაჟთ, ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ ჟაჟთ.",
+        "decoded_cyrillic": "собобова са дени са 10:00 и саси, саси саси, саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси саси."
+      },
+      {
+        "item_id": "flores_test_0157",
+        "source": "Salı günü kesilmesi planlanıyordu ama olağanüstü hal mahkemesi kararıyla kurtarıldı.",
+        "pivot_english": "It was scheduled to be cut Tuesday, but the emergency court order was overturned.",
+        "hypothesis": "ჟრანჲ ეყნა ნაოპაგთლ ჟრანჲ ჟრანჲ ჟრანჲ ჟრანჲ, ნჲ ჟრანჲ ჟრანჲ ჟრანჲ ჟრანჲ ჟრანჲ ჟრანჲ.",
+        "decoded_cyrillic": "стано дъна направил стано стано стано стано, но стано стано стано стано стано стано."
+      },
+      {
+        "item_id": "flores_test_0178",
+        "source": "Springboks için, 5 maçlık bir mağlubiyet serisi sona erdi.",
+        "pivot_english": "For the Springboks, a five-game losing streak is over.",
+        "hypothesis": "ჟრპნგბჲკრვ, ოჲჟლვეა ოჲჟლვეა ჲრ 5 ჟაჟა.",
+        "decoded_cyrillic": "стрнвбокте, последа последа от 5 саса."
+      },
+      {
+        "item_id": "flores_test_0253",
+        "source": "Valilik binasının dışında bir bomba patladı.",
+        "pivot_english": "A bomb went off outside the governor's mansion.",
+        "hypothesis": "ბჲმბა ჟაჟნა ნა გვვჟრთნარა ნა ნაპაგვრა.",
+        "decoded_cyrillic": "бомба сасна на веестината на наравета."
+      },
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you're aware, but most of the products from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნავქ ეა ჱნავქ, ნჲ ჟრამჲრჲ ნაოპაგთლწნთრვ ჲრ ჟვრალამჲრკა ეჲკაჳა ეჲ ჱმვჟრარა ნაჟრთვნ.",
+        "decoded_cyrillic": "не знаеш да знаеш, но стамото направиляните от сеталамотка докаха до зместата настиен."
+      },
+      {
+        "item_id": "flores_test_0262",
+        "source": "Bu bana mantıklı gelmedi. Kesinlikle adil olmadığını düşünüyorum.",
+        "pivot_english": "I don't think that makes sense, I don't think it's fair at all.",
+        "hypothesis": "ნვ მთჟლწ, ფვ ნვ ვ ეჲბპვ.",
+        "decoded_cyrillic": "не мисля, че не е добре."
+      },
+      {
+        "item_id": "flores_test_0263",
+        "source": "İnsanlara tek söylediğim şey şu: \"bize bizim size davrandığımız gibi davranın\".",
+        "pivot_english": "All I tell people is, \"Do to us as we do to you\".",
+        "hypothesis": "მთჟლწ ვ გჟვ, \"გაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ ნაქრჲ\".",
+        "decoded_cyrillic": "мисля е все, \"вашто нашто нашто нашто нашто нашто нашто нашто нашто нашто\"."
+      },
+      {
+        "item_id": "flores_test_0319",
+        "source": "Güreşçi arkadaşları da Luna'ya saygılarını sundular.",
+        "pivot_english": "His wrestling buddies paid tribute to Luna.",
+        "hypothesis": "რჲი ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა ჟრპვლა.",
+        "decoded_cyrillic": "той стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела стрела."
+      },
+      {
+        "item_id": "flores_test_0337",
+        "source": "Ekstra sefer konulmayacak, yer üstü trenler Wembley'de durmayacak, yüzeyde otomobiller ile park et ve bin tesisleri kullanılmayacak.",
+        "pivot_english": "No extra travel, no overhead trains stopping at Wembley, no parking on the surface with cars and no use of thousands of facilities.",
+        "hypothesis": "ნვ ჟსპვნვნვნ ჟჲ გპვმვ, ნვ ჟსპვნვნვნ ჟჲ ვემბლთ, ნვ ჟსპვნვნვნ ჟ ჟ ჟსპვნვნვნვნ ჟ ჟ ჟ ჟ ჟსპვნვნვნვნ ჟ ჟ ჟ ჟსპვნვნვნვნ ჟ ჟ ჟსპვნვნვნვნ ჟსპვნვნვნ ჟსპვნვნვნ ჟსპვნვნვნ ჟსპვნვნვნ ჟსპვნვნვნ ჟსპვნვნვნ ჟსპვნვნვნ ჟსპვნვნ.",
+        "decoded_cyrillic": "не сурененен со време, не сурененен со едмбли, не сурененен с с суренененен с с с с суренененен с с с суренененен с с суренененен сурененен сурененен сурененен сурененен сурененен сурененен сурененен суренен."
+      },
+      {
+        "item_id": "flores_test_0399",
+        "source": "Ancak onun bu keşfine rağmen Eskimo kabileleri o sırada zaten orada yaşamaktaydı.",
+        "pivot_english": "But despite his discovery, the Eskimos were already living there.",
+        "hypothesis": "ნჲ, ჟლსქნაჳა ჲრ ნაოპაგთლწ, ეჟკიმჲგთრვ ჟსქვნ თმამ.",
+        "decoded_cyrillic": "но, слушнаха от направиля, дскймовите сушен имам."
+      },
+      {
+        "item_id": "flores_test_0652",
+        "source": "Maria'nın altında daha ince, dağlık bölgelerde daha kalındır.",
+        "pivot_english": "It's thinner underneath Maria, thicker in the mountains.",
+        "hypothesis": "ოჲჟლვეა ჟ ჟ ჟლვეა მარია, ოჲჟლვეა ჟლვეა მთა.",
+        "decoded_cyrillic": "последа с с следа матйа, последа следа миа."
+      },
+      {
+        "item_id": "flores_test_0653",
+        "source": "Kabuk daha ince olduğundan yan tarafta daha çok maria olabilir. Lav için yer yüzüne çıkmak daha kolaydı.",
+        "pivot_english": "Because the shell is thinner, there could be more maria on the side, so it was easier to get to the ground for lav.",
+        "hypothesis": "ჱაღჲრჲ ნაპაგჲრჲ ჟა ოჲჟლვეა, მჲზვ ეა თმა ოჲგვფვ მარია ნა ნა ნაპაგჲ, რწ ეპსდთ ეა ჟვ გყპნაქ ნა ლვ.",
+        "decoded_cyrillic": "защото наравото са последа, може да има повече матйа на на нараво, тя други да се върнаш на ле."
+      },
+      {
+        "item_id": "flores_test_0755",
+        "source": "FIC West mağazasının karşısındaki Stanley'de bulunan adaların tek bankasında döviz bozdura bilirsiniz.",
+        "pivot_english": "You know, the only bank on the islands in Stanley, across from the FIC West store, is a currency swap.",
+        "hypothesis": "ჱნავქ, ფვ ვენთლთჟკთ ვ ბანკა ნა სთანლთ, ოპვრთ ჲრ ფსკ ვჟრთნ, ვ ვ ვჟრთნარა გპვმვ.",
+        "decoded_cyrillic": "знаеш, че еднилиски е банка на уианли, прети от чук естин, е е естината време."
+      },
+      {
+        "item_id": "flores_test_0831",
+        "source": "Gariptir, burada cep telefonu sinyalleri rotanın diğer kısımlarından, mesela Pennyslvania Wilds'dan, daha güçlüdür.",
+        "pivot_english": "It's weird, the cell phone signals here are stronger than other parts of the route, like the Pennyslvania Wilds.",
+        "hypothesis": "ნვკა, ჟგნალჲრჲ ჲრ მვნვნვნვნვნვნ ჟა ოჲგვრთრთმ ჲრ ჟრვნვნვნვნვნვნვნვნვნვნვნვნვნვნ, კაკჲ პენსლვანჲა.",
+        "decoded_cyrillic": "нека, свналото от менененененен са поветитим от стенененененененененененененен, како рднулеаноа."
+      },
+      {
+        "item_id": "flores_test_0918",
+        "source": "Takımadalarda ve göllerde bir yat olmazsa olmazınız değildir.",
+        "pivot_english": "You can't do it without a boat on the teams and lakes.",
+        "hypothesis": "ნვ მჲზვქ ეა დჲ ოპაგთქ ჟლვეკა ნა ნა ნაოპაგჲპარა ნა ნა ნაოპაგჲპარა.",
+        "decoded_cyrillic": "не можеш да го правиш следка на на направората на на направората."
+      },
+      {
+        "item_id": "flores_test_0999",
+        "source": "Gün doğumunu görmek için açıklık bir alanda Paskalya gecesini uyumadan geçirme geleneği var.",
+        "pivot_english": "It's a tradition to spend Easter night sleepless in a clear area to see the sunrise.",
+        "hypothesis": "თრჲდიჲ ეა ჟლსპვქთ ნვღჲთ ჟჲღჲლწნთწ ნა ჟჲლწნთწ ჟჲლწნთწ ჟჲლწნთწ.",
+        "decoded_cyrillic": "итогйо да слуреши нещои сощоляния на соляния соляния соляния."
+      }
+    ]
+  },
+  "nllb600m-pivot-beam8_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 5,
+    "rate": 0.004940711462450593,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 4,
+    "references_decoded_bulgarian": 0,
+    "examples": [
+      {
+        "item_id": "flores_test_0260",
+        "source": "Farkında mısın bilmiyorum ama Orta Amerika'dan gelen ürünlerin çoğu bu ülkeye gümrüksüz geldi.",
+        "pivot_english": "I don't know if you're aware, but most of the products from Central America came into this country duty-free.",
+        "hypothesis": "ნვ ჱნამ ეა ჱნავქ ლთ, ნჲ ოჲბლვმა ნაოპაგთლწკა ჲრ ცენტრალ-ამერჲკა ვ ვ ვ ჟვ გყპნა ჲე ნაპაგთლწკა.",
+        "decoded_cyrillic": "не знам да знаеш ли, но поблема направиляка от эднфтал-амдтока е е е се върна од наравиляка."
+      },
+      {
+        "item_id": "flores_test_0263",
+        "source": "İnsanlara tek söylediğim şey şu: \"bize bizim size davrandığımız gibi davranın\".",
+        "pivot_english": "All I tell people is, \"Do unto us as we do unto you\".",
+        "hypothesis": "თჟკამ ეა დჲ ნაოპაგთმ, ეა დჲ ნაოპაგთმ, კჲდარჲ დჲ ნაოპაგთმ ჟ რვბ.",
+        "decoded_cyrillic": "искам да го направим, да го направим, когато го направим с теб."
+      },
+      {
+        "item_id": "flores_test_0653",
+        "source": "Kabuk daha ince olduğundan yan tarafta daha çok maria olabilir. Lav için yer yüzüne çıkmak daha kolaydı.",
+        "pivot_english": "Because the shell is thinner, there might be more maria on the side.",
+        "hypothesis": "ჱაღჲრჲ ქაჟა ვ ოჲჟლვე, მჲზვ ეა თმა ოჲჟლვე მარია ნა ნა ნაჟლვე.",
+        "decoded_cyrillic": "защото шаса е послед, може да има послед матйа на на наслед."
+      },
+      {
+        "item_id": "flores_test_0755",
+        "source": "FIC West mağazasının karşısındaki Stanley'de bulunan adaların tek bankasında döviz bozdura bilirsiniz.",
+        "pivot_english": "You know, there's only one bank on the islands in Stanley, across from the FIC West store.",
+        "hypothesis": "ჱნავქ, თმა ჟამჲ ერთ ბანკს კუნთლართა სტანლი-ზე, ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-ს ფსკ-სფსკ-სფსკ-სფსკ-სფსკ-სფსკ-სფსკ-სფსკ-სფსკ-სფსკ-ს.",
+        "decoded_cyrillic": "знаеш, има само дти банку кцнилатиа уфанлй-жд, чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-у чук-учук-учук-учук-учук-учук-учук-учук-учук-учук-у."
+      },
+      {
+        "item_id": "flores_test_0918",
+        "source": "Takımadalarda ve göllerde bir yat olmazsa olmazınız değildir.",
+        "pivot_english": "You can't if you don't have a yacht on teams and lakes.",
+        "hypothesis": "ნვ მჲზვქ, კჲდარჲ ნვ თმაქ იახტ ჟ ჟ ჟლვე ჟლვე და ჟლვე.",
+        "decoded_cyrillic": "не можеш, когато не имаш йаხф с с след след га след."
+      }
+    ]
   },
   "nllb600m-pivot-noarchaic_tr-ka_test_20261211": {
     "n": 1012,

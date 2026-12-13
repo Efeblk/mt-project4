@@ -89,29 +89,41 @@ def corpus(hyps, refs):
             "chrf_pp": sacrebleu.corpus_chrf(hyps, [refs], word_order=2).score}
 
 
+def _sentence_stats(hyps, refs, metric: str):
+    """Per-sentence sufficient statistics, so each resample is a sum instead of a full re-score."""
+    from sacrebleu.metrics import BLEU, CHRF
+
+    if metric == "bleu":
+        sc = BLEU(tokenize="flores200")
+        th = [sc._preprocess_segment(h) for h in hyps]
+        infos = [sc._extract_reference_info([sc._preprocess_segment(r)]) for r in refs]
+    else:
+        sc = CHRF(word_order=2)
+        th = list(hyps)
+        infos = [sc._extract_reference_info([r]) for r in refs]
+    return sc, [sc._compute_segment_statistics(h, ri) for h, ri in zip(th, infos)]
+
+
 def clustered_bootstrap(h_a, h_b, refs, clusters, metric: str, n: int = 2000):
     """Paired bootstrap over articles (FLORES sentences from one article are not independent)."""
-    import sacrebleu
+    import numpy as np
 
+    sc, st_a = _sentence_stats(h_a, refs, metric)
+    _, st_b = _sentence_stats(h_b, refs, metric)
     groups = defaultdict(list)
     for i, c in enumerate(clusters):
         groups[c].append(i)
     keys = list(groups)
-    rng = random.Random(SEED)
-
-    def score(hs, idx):
-        hh, rr = [hs[i] for i in idx], [refs[i] for i in idx]
-        if metric == "bleu":
-            return sacrebleu.corpus_bleu(hh, [rr], tokenize="flores200").score
-        return sacrebleu.corpus_chrf(hh, [rr], word_order=2).score
-
-    deltas = []
-    for _ in range(n):
-        idx = [i for k in (rng.choice(keys) for _ in keys) for i in groups[k]]
-        deltas.append(score(h_a, idx) - score(h_b, idx))
-    deltas.sort()
-    full = score(h_a, range(len(refs))) - score(h_b, range(len(refs)))
-    lo, hi = deltas[int(0.025 * n)], deltas[int(0.975 * n) - 1]
+    ca = np.array([np.sum([st_a[i] for i in groups[k]], axis=0) for k in keys], dtype=np.float64)
+    cb = np.array([np.sum([st_b[i] for i in groups[k]], axis=0) for k in keys], dtype=np.float64)
+    score = lambda agg: float(sc._compute_score_from_stats(agg.tolist()).score)
+    rng = np.random.default_rng(SEED)
+    deltas = np.empty(n)
+    for b in range(n):
+        draw = rng.integers(0, len(keys), size=len(keys))
+        deltas[b] = score(ca[draw].sum(axis=0)) - score(cb[draw].sum(axis=0))
+    full = score(ca.sum(axis=0)) - score(cb.sum(axis=0))
+    lo, hi = float(np.percentile(deltas, 2.5)), float(np.percentile(deltas, 97.5))
     return {"delta": full, "ci95": [lo, hi], "significant": lo > 0 or hi < 0, "resamples": n,
             "clusters": len(keys)}
 
@@ -160,7 +172,7 @@ def audit(hyps, srcs, refs, all_refs, mids=None):
             "flagged": flags}
 
 
-def run_direction(nllb, flores, src, tgt, n, clusters):
+def run_direction(nllb, flores, src, tgt, n, clusters, resamples=2000):
     S, T, E = load_flores(flores, src), load_flores(flores, tgt), load_flores(flores, "eng_Latn")
     srcs, refs, eng, cl = S[:n], T[:n], E[:n], clusters[:n]
     t0 = time.time()
@@ -172,8 +184,8 @@ def run_direction(nllb, flores, src, tgt, n, clusters):
         "direction": f"{src}->{tgt}", "n": n, "elapsed_s": round(time.time() - t0, 1),
         "corpus": {"direct": corpus(direct, refs), "pivot": corpus(pivot, refs),
                    "oracle_pivot": corpus(oracle, refs), "pivot_pass1_vs_human_english": corpus(p1, eng)},
-        "direct_minus_pivot": {m: clustered_bootstrap(direct, pivot, refs, cl, m) for m in ("bleu", "chrf_pp")},
-        "oracle_minus_pivot": {m: clustered_bootstrap(oracle, pivot, refs, cl, m) for m in ("bleu", "chrf_pp")},
+        "direct_minus_pivot": {m: clustered_bootstrap(direct, pivot, refs, cl, m, resamples) for m in ("bleu", "chrf_pp")},
+        "oracle_minus_pivot": {m: clustered_bootstrap(oracle, pivot, refs, cl, m, resamples) for m in ("bleu", "chrf_pp")},
         "audit": {"direct": audit(direct, srcs, refs, T), "pivot": audit(pivot, srcs, refs, T, p1),
                   "oracle_pivot": audit(oracle, eng, refs, T, eng)},
     }
@@ -200,11 +212,13 @@ def to_markdown(reports) -> str:
             L.append(f"- {name.replace('_', ' ')}: BLEU {b['delta']:+.2f} [{b['ci95'][0]:+.2f}, {b['ci95'][1]:+.2f}]"
                      f"{' *' if b['significant'] else ''}")
         L.append("")
-        fl = [f for k in ("direct", "pivot") for f in r["audit"][k]["flagged"]][:8]
+        fl = [(k, f) for k in ("direct", "pivot") for f in r["audit"][k]["flagged"]]
+        fl = sorted(fl, key=lambda kf: (not kf[1]["unseen_chars"], kf[1]["script_share"]))[:10]
         if fl:
-            L += ["Items to read by hand:", "", "| item | script share | unseen | copy | leak | output |", "|---|---|---|---|---|---|"]
-            for f in fl:
-                L.append(f"| {f['i']} | {f['script_share']} | {f['unseen_chars']} | {f['source_copy']} | "
+            L += ["Items to read by hand (unseen characters first):", "",
+                  "| route | item | script share | unseen | copy | leak | output |", "|---|---|---|---|---|---|---|"]
+            for k, f in fl:
+                L.append(f"| {k} | {f['i']} | {f['script_share']} | {f['unseen_chars']} | {f['source_copy']} | "
                          f"{f['english_leak']} | {f['hypothesis'][:90].replace('|', '/')} |")
             L.append("")
     return "\n".join(L)
@@ -218,6 +232,7 @@ def main():
     ap.add_argument("--n", type=int, default=200)
     ap.add_argument("--out", type=Path, default=Path("route_test_out"))
     ap.add_argument("--batch-size", type=int, default=16)
+    ap.add_argument("--resamples", type=int, default=2000)
     a = ap.parse_args()
 
     random.seed(SEED)
@@ -225,7 +240,7 @@ def main():
     clusters = load_clusters(a.flores_dir)
     reports, outs = [], {}
     for s, t in ((a.src, a.tgt), (a.tgt, a.src)):
-        rep, o = run_direction(nllb, a.flores_dir, s, t, a.n, clusters)
+        rep, o = run_direction(nllb, a.flores_dir, s, t, a.n, clusters, a.resamples)
         reports.append(rep)
         outs[rep["direction"]] = o
     import sacrebleu, torch, transformers

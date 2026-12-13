@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-12-12T21:46:04.630860+00:00",
+  "pair_id": "tr_ka",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "backbone_kind": "nllb",
+  "mode": "full_finetune",
+  "lora": null,
+  "trainable_params": 615073792,
+  "total_params": 615073792,
+  "trainable_pct": 100.0,
+  "hyperparams": {
+    "epochs": 2.0,
+    "learning_rate": 5e-05,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "seed": 20261209
+  },
+  "n_train_examples": 28290,
+  "n_dev_examples": 1192,
+  "train_metrics": {
+    "train_runtime": 724.2994,
+    "train_samples_per_second": 78.117,
+    "train_steps_per_second": 2.444,
+    "total_flos": 5400847931080704.0,
+    "train_loss": 0.9762647607232218,
+    "epoch": 2.0
+  },
+  "eval_metrics": {
+    "eval_loss": 1.559241533279419,
+    "eval_runtime": 3.1941,
+    "eval_samples_per_second": 373.192,
+    "eval_steps_per_second": 23.481,
+    "epoch": 2.0
+  },
+  "adapter_dir": "checkpoints\\nllb600m_fullft_tr_ka\\best_model",
+  "note": "Training was interrupted at step 664 (background job time limit) and resumed from checkpoint-600 with the same seed and data; train_metrics cover the resumed part only. Model saved in bf16 to gitignored checkpoints/nllb600m_fullft_tr_ka/best_model.",
+  "optimizer": "adafactor",
+  "gradient_checkpointing": true,
+  "master_weights": "fp32 with bf16 autocast"
+}

@@ -1,0 +1,134 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-fullft-pivot",
+  "system_b_id": "nllb600m-pivot",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 19.499469828804234,
+    "bleu_bp": 0.9503411080115669,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.45559985457714,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 19.83764305679348,
+    "bleu_bp": 0.8903314636721475,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.77006876786147,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 2,
+    "any_flag_count": 2,
+    "any_flag_rate": 0.001976284584980237,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0032",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 6.5042,
+        "source": "მიუხედავად იმისა, რომ ეს უფრო ახალგაზრდა დინოზავრის კუდია, მკვლევარების აზრით, ბუმბული უფრო ზრდასრულისაა ვიდრე წიწილის.",
+        "hypothesis": "Bu, daha genç bir dinozorun kuyrukluğudur, ancak araştırmacılar bu balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta balta"
+      },
+      {
+        "item_id": "flores_test_0452",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 8.8542,
+        "source": "ამ დროს, ტახტისთვის მებრძოლ ბევრ დიდგვაროვანს შორის მძვინვარე საომარი მოქმედებები მიმდინარეობდა.",
+        "hypothesis": "Bu sırada, çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük-çok büyük"
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 0.9999888345503674,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0352",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 0.2195,
+        "source": "ასევე ძველ ეგვიპტეში, სპარსეთსა და ჩინეთში არსებობდა საპირფარეშოები. რომაულ ცივილიზაციაში საპირფარეშოები ზოგჯერ საზოგადოებრივი აბანოების ნაწილს წარმოადგენდა, რითაც მამაკაცები და ქალები ერთად სარგებლობდნენ.",
+        "hypothesis": "Eski Mısır, Pers ve Çin'de de banyolar vardı."
+      }
+    ]
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 19.499469828804234,
+      "ci_low": 18.6168941794314,
+      "ci_high": 20.372781586570063
+    },
+    "system_b": {
+      "point": 19.83764305679348,
+      "ci_low": 18.875625024214077,
+      "ci_high": 20.822620439311986
+    },
+    "delta_a_minus_b": {
+      "point": -0.33817322798924465,
+      "ci_low": -0.9314449430783923,
+      "ci_high": 0.2389879136761656,
+      "p_a_gt_b": 0.1338,
+      "p_b_gt_a": 0.8662
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 40.45559985457714,
+      "ci_low": 39.689282191853266,
+      "ci_high": 41.20000579977008
+    },
+    "system_b": {
+      "point": 40.77006876786147,
+      "ci_low": 39.973656506342,
+      "ci_high": 41.57928715134941
+    },
+    "delta_a_minus_b": {
+      "point": -0.3144689132843297,
+      "ci_low": -0.8145522776726687,
+      "ci_high": 0.1763500448205068,
+      "p_a_gt_b": 0.1105,
+      "p_b_gt_a": 0.8895
+    }
+  }
+}

@@ -37,5 +37,14 @@ numbers can legitimately produce unseen characters.
 
 ## Our own result (Turkish ↔ Georgian, n = 200)
 
-See `runs/cross_group_test_tr-ka_n200_20261213/report.md`. The full-size study (N = 1,012) is in
-`docs/results.md`.
+See `runs/cross_group_test_tr-ka_n200_20261213/report.md` (about 2.5 minutes per direction on an RTX 4070 SUPER).
+The full-size study (N = 1,012) is in `docs/results.md`.
+
+| Direction | Direct BLEU | Pivot BLEU | Direct − pivot | Oracle − pivot | What the checks found |
+|---|---|---|---|---|---|
+| tr→ka | 25.18 | 27.12 | −1.93 [−3.66, −0.42] | +4.69 [+3.41, +6.09] | 3 pivot outputs with ჱ ჲ: Bulgarian in Georgian letters (items 6, 109, 178); Cyrillic «бит» inside a direct output (item 43) |
+| ka→tr | 19.50 | 21.19 | −1.69 [−2.94, −0.36] | +12.74 [+10.82, +14.74] | Direct item 23 writes Georgian «მოსმენ» and Chinese «星城» ("City of Stars") inside Turkish; «û» in *mahkûm* is a false alarm (valid Turkish, absent from the references) |
+
+At n = 200 the pivot wins BLEU in both directions, as on the full set. The oracle gap is much larger for ka→tr than
+for tr→ka, so pass 1 (Georgian→English) is the weak step. Read the oracle gain as an upper bound: FLORES was
+written in English first, so the human English is the original behind both references.

@@ -161,7 +161,11 @@ def train_farabi_lora(
         data_collator=DataCollatorForSeq2Seq(tokenizer, model=model),
     )
 
-    train_result = trainer.train()
+    # Resume after an interrupted run (e.g. a killed background job) from the newest checkpoint.
+    from transformers.trainer_utils import get_last_checkpoint
+
+    last_ckpt = get_last_checkpoint(str(out_path / "trainer_state")) if (out_path / "trainer_state").is_dir() else None
+    train_result = trainer.train(resume_from_checkpoint=last_ckpt)
     eval_metrics = trainer.evaluate()
 
     adapter_dir = out_path / ("best_model" if full_finetune else "best_adapter")

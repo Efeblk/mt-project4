@@ -23,9 +23,11 @@ PAIRS = [
     ("nllb600m-fullft-direct", "nllb600m-farabi-lora", "nllb600m_fullft_vs_lora"),
     ("nllb600m-fullft-direct", "nllb600m-pivot", "nllb600m_fullft_vs_pivot"),
 ]
+PAIRS.append(("nllb3.3b-pivot-control", "nllb3.3b-pivot", "nllb3.3b_pivot_control_vs_pivot"))
 for m in ("nllb600m", "nllb3.3b"):
+    base = f"{m}-pivot-control" if m == "nllb3.3b" else f"{m}-pivot"  # 3.3B ablations: same-GPU control
     for v in ("pivot-rus", "pivot-aze", "oracle-pivot"):
-        PAIRS.append((f"{m}-{v}", f"{m}-pivot", f"{m}_{v.replace('-', '_')}_vs_pivot"))
+        PAIRS.append((f"{m}-{v}", base, f"{m}_{v.replace('-', '_')}_vs_pivot"))
 
 RUNNER = """
 import sys
@@ -51,7 +53,7 @@ def main() -> None:
             out = R / f"comet_{name}_{d}_test_20261213.json"
             if not (pa and pb) or out.exists() or (R / f"comet_{name}_{d}_test_20261211.json").exists():
                 continue
-            r = subprocess.run([str(PY), "-c", RUNNER, str(pa), str(pb), str(out)], capture_output=True, text=True)
+            r = subprocess.run([str(PY), "-c", RUNNER, str(pa), str(pb), str(out)], capture_output=True, text=True, encoding="utf-8", errors="replace")
             print(("OK " if r.returncode == 0 else "FAILED ") + out.name,
                   (r.stdout.strip().splitlines() or [""])[-1] if r.returncode == 0 else r.stderr[-1500:], flush=True)
 
