@@ -1,0 +1,19 @@
+{
+  "name": "Stray TR-KA",
+  "headFontFace": "Cambria",
+  "bodyFontFace": "Calibri",
+  "colors": {
+    "dk1": "1A1F2B",
+    "lt1": "FFFFFF",
+    "dk2": "3A465C",
+    "lt2": "EEF1F5",
+    "accent1": "C8102E",
+    "accent2": "12808C",
+    "accent3": "8A94A6",
+    "accent4": "E9A23B",
+    "accent5": "5B6B85",
+    "accent6": "C9D1DC",
+    "hlink": "12808C",
+    "folHlink": "5B6B85"
+  }
+}
