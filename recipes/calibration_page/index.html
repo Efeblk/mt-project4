@@ -89,7 +89,7 @@ textarea{width:100%;min-height:72px;resize:vertical}
       <div class="cand" id="cA"><p class="lab">Candidate A</p><p id="a"></p><p class="flag" id="fA" hidden></p><div class="bt" id="btA" hidden><p class="lab">Literal Turkish back-translation (machine)</p><p id="btAt"></p></div></div>
       <div class="cand" id="cB"><p class="lab">Candidate B</p><p id="b"></p><p class="flag" id="fB" hidden></p><div class="bt" id="btB" hidden><p class="lab">Literal Turkish back-translation (machine)</p><p id="btBt"></p></div></div>
     </div>
-    <p class="lab">Which translation keeps the meaning of the source better?</p>
+    <p class="lab" id="q">Which translation keeps the meaning of the source better?</p>
     <div class="dec" id="dec" role="group" aria-label="Decision">
       <button class="k" data-v="A">A</button><button class="k" data-v="B">B</button>
       <button class="k" data-v="tie">Tie</button><button class="k" data-v="review">Unsure</button>
@@ -125,7 +125,7 @@ const DATA = {"tr-ka": [{"id": "flores_test_0008", "src": "2017'nin sonlarına d
 const KEY = "p4cal-v1";
 const MODES = {
   "tr-ka": {src: "Turkish source", note: "Read the Turkish source. Under each Georgian candidate is a literal machine back-translation into Turkish that keeps the candidate's mistakes; [brackets] mark words it could not read. Judge which candidate says what the source says. If you read Georgian, judge the Georgian text itself. A red flag means the candidate uses letters that modern Georgian does not use.", reveal: true},
-  "ka-tr": {src: "Georgian source", note: "If you cannot read Georgian: open the Turkish reference first (it is a professional translation of the same sentence) and judge which Turkish candidate says the same thing. Your labels are recorded as reference-assisted.", reveal: true}
+  "ka-tr": {src: "What the sentence means: professional Turkish translation", note: "No Georgian needed. The sentence at the top is a professional Turkish translation of the original Georgian sentence. A and B are two machine translations of the same Georgian sentence into Turkish. Pick the one that says the same thing as the sentence at the top: same people, same facts, same numbers, nothing added or lost. Wording can differ.", reveal: false, q: "Which candidate says the same thing as the sentence at the top?"}
 };
 let st = {dir: "tr-ka", idx: {"tr-ka": 0, "ka-tr": 0}, rev: "", labels: {}};
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.labels) st = Object.assign(st, s); } catch (e) {}
@@ -143,7 +143,10 @@ function render() {
   const it = cur(), lab = st.labels[lkey(st.dir, it.id)] || {};
   const ka = st.dir === "tr-ka";
   $("srcLab").textContent = MODES[st.dir].src + " · " + (st.idx[st.dir] + 1) + " of " + items().length;
-  $("src").textContent = it.src; $("src").className = "src" + (ka ? "" : " ka");
+  // ka-tr: the Georgian source is hidden; the professional Turkish reference stands in for it.
+  $("src").textContent = ka ? it.src : it.ref; $("src").className = "src";
+  $("q").textContent = MODES[st.dir].q || "Which translation keeps the meaning of the source better?";
+  $("refBox").hidden = !MODES[st.dir].reveal;
   $("a").textContent = it.a; $("b").textContent = it.b;
   $("a").className = $("b").className = ka ? "ka" : "";
   for (const s of ["A", "B"]) {
@@ -175,15 +178,24 @@ async function save(field, val) {
   st.labels[k] = lab; persist(); render();
   if (!db) return;
   const rev = st.rev.trim();
-  if (!rev) { setSync("Add your name to sync labels", false); return; }
-  try {
-    await db.doc("labels/" + k + "__" + slug(rev)).set({
-      direction: st.dir, item_id: it.id, reviewer: rev, decision: lab.d || "", reference_decision: lab.r || "",
-      evidence: lab.e || "", mode: st.dir === "ka-tr" ? "reference-assisted" : "backtranslation-assisted",
-      revealed_reference: !!(lab.r || lab.shown), saved_at: Date.now()
-    });
-    setSync("Saved to shared sheet", true);
-  } catch (e) { setSync("Not synced: saved in this browser", false); }
+  try { await push(k, lab); setSync("Saved to shared sheet", true); }
+  catch (e) { setSync("Not synced: saved in this browser", false); }
+}
+
+// Every label syncs, with or without a name (earlier only named reviewers synced).
+async function push(k, lab) {
+  const [direction, item_id] = k.split("__");
+  const rev = (st.rev || "").trim() || "anonymous";
+  await db.doc("labels/" + k + "__" + slug(rev)).set({
+    direction, item_id, reviewer: rev, decision: lab.d || "", reference_decision: lab.r || "",
+    evidence: lab.e || "", mode: direction === "ka-tr" ? "reference-only (Georgian source hidden)" : "backtranslation-assisted",
+    revealed_reference: direction === "ka-tr" ? true : !!(lab.r || lab.shown), saved_at: Date.now()
+  });
+}
+async function pushAll() {
+  const ks = Object.keys(st.labels).filter(k => st.labels[k].d);
+  for (const k of ks) await push(k, st.labels[k]);
+  return ks.length;
 }
 
 function go(i) { const n = items().length; st.idx[st.dir] = Math.max(0, Math.min(n - 1, i)); persist(); render(); window.scrollTo({top: 0}); }
@@ -201,7 +213,7 @@ document.addEventListener("click", ev => {
 });
 $("ev").addEventListener("change", () => save("e", $("ev").value));
 $("rev").value = st.rev;
-$("rev").addEventListener("change", () => { st.rev = $("rev").value; persist(); });
+$("rev").addEventListener("change", async () => { st.rev = $("rev").value; persist(); if (db) { try { await pushAll(); } catch (e) {} } });
 document.addEventListener("keydown", ev => {
   if (ev.target.closest("input,textarea") || ev.metaKey || ev.ctrlKey || ev.altKey) return;
   const m = {a: "A", b: "B", t: "tie", u: "review"}[ev.key.toLowerCase()];
@@ -224,7 +236,10 @@ render();
   try {
     if (!window.claude || !window.claude.use) return;
     db = await window.claude.use("db");
-    if (db) setSync(st.rev ? "Shared sheet connected" : "Add your name to sync labels", !!st.rev);
+    if (db) {
+      const n = await pushAll();
+      setSync(n ? "Synced " + n + " saved labels to the shared sheet" : "Shared sheet connected", true);
+    }
   } catch (e) { db = null; }
 })();
 }

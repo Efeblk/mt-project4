@@ -67,7 +67,7 @@ def main(path: str) -> None:
                 reference_decision=ref,
                 reference_conflict=bool(ref and ref != src),
                 evidence=lab.get("evidence", ""),
-                notes=f"mode={lab.get('mode', 'reference-assisted' if direction == 'ka-tr' else 'backtranslation-assisted')}",
+                notes=f"mode={lab.get('mode', 'reference-only (Georgian source hidden)' if direction == 'ka-tr' else 'backtranslation-assisted')}",
             ))
         if not recs:
             print(direction, "no labels yet")
