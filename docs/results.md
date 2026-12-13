@@ -66,6 +66,7 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | nllb600m-direct-beam8 | 0/1012 | 0/1012 | not run | not run |
 | nllb600m-farabi-lora | 0/1012 | 0/1012 | 0/16 | 0/16 |
 | nllb600m-farabi-lora-pivot | 1/1012 | 0/1012 | not run | not run |
+| nllb600m-farabi-lora-scriptfilter | 0/1012 | 0/1012 | not run | not run |
 | nllb600m-fullft-direct | 0/1012 | 0/1012 | not run | not run |
 | nllb600m-fullft-pivot | 0/1012 | 0/1012 | not run | not run |
 | nllb600m-oracle-pivot | 4/1012 | 4/1012 | not run | not run |
@@ -114,6 +115,10 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | nllb600m_fullft_vs_lora | tr-ka | 0.7928 [0.7836, 0.8014] | 0.7971 [0.7884, 0.8054] | -0.0044 [-0.0096, +0.0007] |
 | nllb600m_fullft_vs_pivot | ka-tr | 0.7809 [0.7727, 0.7890] | 0.7980 [0.7902, 0.8058] | -0.0171 [-0.0217, -0.0126] * |
 | nllb600m_fullft_vs_pivot | tr-ka | 0.7928 [0.7836, 0.8014] | 0.8031 [0.7948, 0.8112] | -0.0103 [-0.0172, -0.0035] * |
+| nllb600m_lora_scriptfilter_vs_direct | ka-tr | 0.7921 [0.7834, 0.8006] | 0.7892 [0.7809, 0.7972] | +0.0030 [-0.0005, +0.0065] |
+| nllb600m_lora_scriptfilter_vs_direct | tr-ka | 0.8022 [0.7934, 0.8106] | 0.7970 [0.7882, 0.8055] | +0.0052 [+0.0006, +0.0098] * |
+| nllb600m_lora_scriptfilter_vs_lora | ka-tr | 0.7921 [0.7834, 0.8006] | 0.7932 [0.7851, 0.8012] | -0.0010 [-0.0038, +0.0017] |
+| nllb600m_lora_scriptfilter_vs_lora | tr-ka | 0.8022 [0.7934, 0.8106] | 0.7971 [0.7884, 0.8054] | +0.0050 [+0.0016, +0.0085] * |
 | nllb600m_oracle_pivot_vs_pivot | ka-tr | 0.8419 [0.8351, 0.8485] | 0.7980 [0.7902, 0.8058] | +0.0439 [+0.0391, +0.0486] * |
 | nllb600m_oracle_pivot_vs_pivot | tr-ka | 0.8213 [0.8130, 0.8294] | 0.8031 [0.7948, 0.8112] | +0.0183 [+0.0126, +0.0238] * |
 | nllb600m_pivot_aze_vs_pivot | ka-tr | 0.7716 [0.7627, 0.7805] | 0.7980 [0.7902, 0.8058] | -0.0264 [-0.0316, -0.0214] * |
@@ -175,7 +180,7 @@ Council verdict rates (95% clustered bootstrap CIs):
 
 Reviewer: the project author, a native Turkish speaker with no Georgian. No Georgian reader was available, so the announced "bilingual reviewer" is replaced per direction (a declared change): **tr→ka** is *back-translation-assisted* (the reviewer reads the Turkish source and a literal Turkish back-translation of each blind Georgian candidate, made by gemini-3.5-flash with an instruction to keep errors, plus a flag for non-modern Georgian letters); **ka→tr** is *reference-only* (the Georgian source is hidden; the reviewer compares the two Turkish candidates with the professional FLORES Turkish reference, so this calibrates the judge's meaning judgment, not its reading of Georgian). Neither direction is independent bilingual calibration.
 
-Sample: the 40 items per direction are the first 40 IDs of the 200-item judge sample. FLORES devtest is ordered by source, so all 40 are Wikinews (32 articles); Wikibooks and Wikivoyage are not covered. Blinding: labels were given on the blind A/B page, and the hidden key was opened only for the import (SHA-256 verified, so the key was not changed). The SHA-256 does not prove blindness: the judge round files committed before the labels were given contain each item's A/B mapping, so the mapping was recoverable from the repository; the reviewer did not consult them, but the repository cannot show that. Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ.
+Sample: the 40 items per direction are the first 40 IDs of the 200-item judge sample. FLORES devtest is ordered by source, so all 40 are Wikinews (32 articles); Wikibooks and Wikivoyage are not covered. Blinding: labels were given on the blind A/B page, and the hidden key was opened only for the import (SHA-256 verified, so the key was not changed). The SHA-256 does not prove blindness: the judge round files committed before the labels were given contain each item's A/B mapping, so the mapping was recoverable from the repository; the reviewer did not consult them, but the repository cannot show that. The two directions also share one key: the A/B side is drawn per item ID with the same seed, so the two HIDDEN files are byte-identical (same SHA-256) and every item shows the direct output on the same side in both directions. The tr→ka key was opened for the tr→ka import before the ka→tr labels were given, so the ka→tr labels were not given under a key nobody had opened (the reviewer was not shown it). A rerun should salt the seed with the direction. Caveat: the tr→ka back-translator is from the same model family as the main judge, which can inflate that κ.
 
 4-class κ counts `review` as a label and is the primary number. Decisive-only κ keeps the items where both the reviewer and the judge chose direct, pivot or tie; that subset is selected by both raters' willingness to decide, so it says nothing about the items the judge abstained on. Brackets: 95% article-clustered bootstrap CIs (10,000 resamples); resamples where κ is undefined are dropped (count in the last column).
 
@@ -288,6 +293,17 @@ Same training data (license-clean OPUS tr↔ka, 14,145 pairs = 28,290 directiona
 |---|---|---|---|---|---|
 | tr-ka | 24.69 [23.79, 25.56] | +0.12 [-0.37, +0.61] | -0.46 [-0.91, -0.02] * | -1.23 [-1.85, -0.64] * | -0.0042 [-0.0100, +0.0016] |
 | ka-tr | 18.27 [17.41, 19.14] | -0.41 [-0.95, +0.13] | -0.71 [-1.22, -0.21] * | -1.56 [-2.29, -0.84] * | -0.0083 [-0.0128, -0.0038] * |
+
+### Script-filtered adapter data
+
+A later audit found that 14% of the adapter training pairs have no Georgian letters on the Georgian side and another 23% are under half Georgian (KDE4 UI strings, some with Russian; `data/CLEANING.md` §4). Same LoRA recipe (r 16 q/v, 2 epochs, lr 2e-4), retrained only on pairs that pass the scoring-config script rule (Georgian side >= 65% Georgian letters, Turkish side >= 65% Latin, no Georgian or Cyrillic): 14,884 train / 774 dev directional examples (original: 28,290 / 1,192). The filter was fixed before this adapter was decoded on devtest; dev loss is on the filtered dev split and is not comparable with the original adapter's.
+
+| Direction | Filtered-LoRA BLEU | Δ BLEU vs original LoRA | Δ chrF++ vs original LoRA | Δ COMET vs original LoRA | Δ BLEU vs base direct | Δ COMET vs base direct |
+|---|---|---|---|---|---|---|
+| tr-ka | 25.53 [24.65, 26.38] | +0.38 [+0.04, +0.72] * | +0.38 [+0.08, +0.69] * | +0.0050 [+0.0016, +0.0085] * | +0.96 [+0.53, +1.40] * | +0.0052 [+0.0006, +0.0098] * |
+| ka-tr | 18.93 [18.08, 19.84] | -0.05 [-0.36, +0.26] | -0.03 [-0.32, +0.25] | -0.0010 [-0.0038, +0.0017] | +0.25 [-0.21, +0.71] | +0.0030 [-0.0005, +0.0065] |
+
+Reading: dropping the noisy pairs (half the data) helps the direction whose target side was noisy. tr→ka gains +0.38 BLEU, +0.38 chrF++ and +0.005 COMET over the original adapter, all with CIs above 0, and the filtered adapter is now +0.96 BLEU over base NLLB-600M direct (original adapter: +0.58). ka→tr does not move (there the noisy Georgian side is the input, not the output the model learns to write). No output was flagged as pseudo-Georgian. This is an exploratory comparison made after the first adapter had been scored on devtest; the filter rule was taken unchanged from `configs/scoring.yaml` and nothing was tuned on devtest, but the earlier adapter stays the reported Bonus #2 system and this row is a data-quality ablation.
 
 Forgetting check: the tuned models run the *English pivot* route too. Pass 1 (X→English) is scored against the human FLORES English; the pivot BLEU is the final target.
 

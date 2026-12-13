@@ -1,0 +1,109 @@
+{
+  "pair_id": "tr_ka",
+  "direction": "ka-tr",
+  "system_a_id": "nllb600m-farabi-lora-scriptfilter",
+  "system_b_id": "nllb600m-farabi-lora",
+  "corpus_a": {
+    "n": 1012,
+    "bleu": 18.93434097498726,
+    "bleu_bp": 0.9453022437598623,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.61367893511652,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "corpus_b": {
+    "n": 1012,
+    "bleu": 18.98585990097648,
+    "bleu_bp": 0.9421217552416384,
+    "bleu_signature": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.6.0",
+    "chrf_pp": 40.64593481453722,
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+    "sacrebleu_version": "2.6.0"
+  },
+  "audit_a": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 1,
+    "any_flag_count": 1,
+    "any_flag_rate": 0.0009881422924901185,
+    "flagged_examples": [
+      {
+        "item_id": "flores_test_0853",
+        "flags": [
+          "length_anomaly"
+        ],
+        "target_script_ratio": 1.0,
+        "source_script_ratio": 0.0,
+        "source_copy_jaccard": 0.0,
+        "length_ratio": 5.4696,
+        "source": "სათხილამურო ბექპეკინგი: ამ აქტივობას სათხილამურო ტურიზმი, თხილამურებით გასეირნება ან თხილამურებით ლაშქრობა ეწოდება.",
+        "hypothesis": "Dalgaçlık: Bu etkinliğe dalgaçlık turizmi, dalgaçlık veya dalgaçlık denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denizi denilir."
+      }
+    ]
+  },
+  "audit_b": {
+    "n": 1012,
+    "same_script_pair": false,
+    "mean_target_script_ratio": 1.0,
+    "empty_count": 0,
+    "low_target_script_count": 0,
+    "high_source_script_count": 0,
+    "source_copy_count": 0,
+    "length_anomaly_count": 0,
+    "any_flag_count": 0,
+    "any_flag_rate": 0.0,
+    "flagged_examples": []
+  },
+  "paired_bootstrap_bleu": {
+    "metric": "bleu",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 18.93434097498726,
+      "ci_low": 18.07548034991121,
+      "ci_high": 19.835135708143085
+    },
+    "system_b": {
+      "point": 18.98585990097648,
+      "ci_low": 18.11547804265336,
+      "ci_high": 19.88946067090453
+    },
+    "delta_a_minus_b": {
+      "point": -0.05151892598921748,
+      "ci_low": -0.3615768029969821,
+      "ci_high": 0.25943311950791664,
+      "p_a_gt_b": 0.3719,
+      "p_b_gt_a": 0.6281
+    }
+  },
+  "paired_bootstrap_chrf_pp": {
+    "metric": "chrf_pp",
+    "n_items": 1012,
+    "n_clusters": 281,
+    "num_resamples": 10000,
+    "system_a": {
+      "point": 40.61367893511652,
+      "ci_low": 39.890912954913325,
+      "ci_high": 41.35254885625858
+    },
+    "system_b": {
+      "point": 40.64593481453722,
+      "ci_low": 39.91572845706127,
+      "ci_high": 41.390831732222324
+    },
+    "delta_a_minus_b": {
+      "point": -0.03225587942070263,
+      "ci_low": -0.31969652182342945,
+      "ci_high": 0.2463491865836033,
+      "p_a_gt_b": 0.4155,
+      "p_b_gt_a": 0.5845
+    }
+  }
+}

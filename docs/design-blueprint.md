@@ -1,5 +1,7 @@
 # Project 4 — Technical Design Blueprint (`mtbench`)
 
+> **Superseded planning document (written before the main runs).** Several plans here changed: the direct route is NLLB-600M (MADLAD-3B became a scale-up system), the open judges are Qwen3-32B / Gemma-3-27B / Phi-4 (not Qwen3-14B), the LoRA rank is 16, the subtitle slice has 16 scenes, and no FLORES-dev calibration was run. What was actually done is in [`README.md`](../README.md) and [`docs/results.md`](results.md).
+
 **Group:** `stray` (İsmet Efe Balık — solo)  
 **Course:** NLP Final Project 4 (Machine Translation), İstinye Üniversitesi  
 **Status:** Design locked (2026-12-09); **pending class Google Sheet unlock & registration** + **bilingual reviewer confirmation**.

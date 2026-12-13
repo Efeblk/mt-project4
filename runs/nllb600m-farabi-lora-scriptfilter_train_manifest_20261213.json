@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "2026-12-13T18:11:48.624268+00:00",
+  "pair_id": "tr_ka",
+  "model_id": "facebook/nllb-200-distilled-600M",
+  "backbone_kind": "nllb",
+  "mode": "lora",
+  "lora": {
+    "r": 16,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 2359296,
+    "total_params": 617433088
+  },
+  "trainable_params": 2359296,
+  "total_params": 617433088,
+  "trainable_pct": 0.3821,
+  "hyperparams": {
+    "epochs": 2.0,
+    "learning_rate": 0.0002,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "seed": 20261209
+  },
+  "n_train_examples": 14884,
+  "n_dev_examples": 774,
+  "train_metrics": {
+    "train_runtime": 294.1824,
+    "train_samples_per_second": 101.189,
+    "train_steps_per_second": 3.168,
+    "total_flos": 3554610602704896.0,
+    "train_loss": 2.151490365998428,
+    "epoch": 2.0
+  },
+  "eval_metrics": {
+    "eval_loss": 2.0638339519500732,
+    "eval_runtime": 2.5845,
+    "eval_samples_per_second": 299.482,
+    "eval_steps_per_second": 18.959,
+    "epoch": 2.0
+  },
+  "adapter_dir": "checkpoints\\nllb600m_farabi_lora_scriptfilter_tr_ka\\best_adapter"
+}

@@ -10977,6 +10977,15 @@
       }
     ]
   },
+  "nllb600m-farabi-lora-scriptfilter_tr-ka_test_20261213": {
+    "n": 1012,
+    "pseudo_georgian_count": 0,
+    "rate": 0.0,
+    "references_flagged": 0,
+    "decoded_bulgarian_count": 0,
+    "references_decoded_bulgarian": 0,
+    "examples": []
+  },
   "nllb600m-farabi-lora_tr-ka_test_20261211": {
     "n": 1012,
     "pseudo_georgian_count": 0,

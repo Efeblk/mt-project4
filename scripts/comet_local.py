@@ -23,7 +23,9 @@ PAIRS = [
     ("nllb600m-fullft-direct", "nllb600m-farabi-lora", "nllb600m_fullft_vs_lora"),
     ("nllb600m-fullft-direct", "nllb600m-pivot", "nllb600m_fullft_vs_pivot"),
 ]
-PAIRS.append(("nllb3.3b-pivot-control", "nllb3.3b-pivot", "nllb3.3b_pivot_control_vs_pivot"))
+PAIRS += [("nllb600m-farabi-lora-scriptfilter", "nllb600m-farabi-lora", "nllb600m_lora_scriptfilter_vs_lora"),
+          ("nllb600m-farabi-lora-scriptfilter", "nllb600m-direct", "nllb600m_lora_scriptfilter_vs_direct")]
+PAIRS.append(("nllb3.3b-pivot-control","nllb3.3b-pivot", "nllb3.3b_pivot_control_vs_pivot"))
 for m in ("nllb600m", "nllb3.3b"):
     base = f"{m}-pivot-control" if m == "nllb3.3b" else f"{m}-pivot"  # 3.3B ablations: same-GPU control
     for v in ("pivot-rus", "pivot-aze", "oracle-pivot"):

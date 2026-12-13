@@ -1,5 +1,7 @@
 # Project 4 — Reproducible Partner Test Plan (Slide 19)
 
+> **Superseded planning document (written before the main runs).** The runnable cross-group test (bonus 8) is [`cross_group_test/`](../cross_group_test/README.md); what was actually run is in [`README.md`](../README.md) and [`docs/results.md`](results.md). Sizes, models and bonus numbers below are the original plan.
+
 *Designed to be handed to another group so they can independently execute and reproduce our core test on their own machine or API setup (Bonus #6).*
 
 | Slide 19 Prompt | Concrete Specification |

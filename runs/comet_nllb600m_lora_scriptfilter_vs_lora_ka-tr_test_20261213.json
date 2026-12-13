@@ -1,0 +1,23 @@
+{
+  "model": "Unbabel/wmt22-comet-da",
+  "n_items": 1012,
+  "n_clusters": 281,
+  "system_a_id": "nllb600m-farabi-lora-scriptfilter",
+  "system_b_id": "nllb600m-farabi-lora",
+  "system_a": {
+    "point": 0.7921404413613877,
+    "ci_low": 0.7833785190549013,
+    "ci_high": 0.8005810136559487
+  },
+  "system_b": {
+    "point": 0.7931748356802661,
+    "ci_low": 0.7850559349095192,
+    "ci_high": 0.8011922157858276
+  },
+  "delta_a_minus_b": {
+    "point": -0.0010343943188784177,
+    "ci_low": -0.003803711422099687,
+    "ci_high": 0.0017387172948845266,
+    "p_a_gt_b": 0.2326
+  }
+}

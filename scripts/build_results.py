@@ -11,6 +11,13 @@ from pathlib import Path
 RUNS = Path("runs")
 OUT = Path("docs/results.md")
 DIRS = ["tr-ka", "ka-tr"]
+SCRIPTFILTER_READING = ("Reading: dropping the noisy pairs (half the data) helps the direction whose target side was "
+    "noisy. tr→ka gains +0.38 BLEU, +0.38 chrF++ and +0.005 COMET over the original adapter, all with CIs above 0, and "
+    "the filtered adapter is now +0.96 BLEU over base NLLB-600M direct (original adapter: +0.58). ka→tr does not move "
+    "(there the noisy Georgian side is the input, not the output the model learns to write). No output was flagged as pseudo-Georgian. This is "
+    "an exploratory comparison made after the first adapter had been scored on devtest; the filter rule was taken "
+    "unchanged from `configs/scoring.yaml` and nothing was tuned on devtest, but the earlier adapter stays the reported "
+    "Bonus #2 system and this row is a data-quality ablation.")
 FAMILIES = [("nllb600m", "NLLB-200-distilled-600M (official baseline)"),
             ("nllb3.3b", "NLLB-200-3.3B (scale-up)"),
             ("madlad3b", "MADLAD-400-3B-MT (T5 target tags)")]
@@ -199,7 +206,11 @@ def main() -> None:
                   "Blinding: labels were given on the blind A/B page, and the hidden key was opened only for the import "
                   "(SHA-256 verified, so the key was not changed). The SHA-256 does not prove blindness: the judge round files "
                   "committed before the labels were given contain each item's A/B mapping, so the mapping was recoverable from "
-                  "the repository; the reviewer did not consult them, but the repository cannot show that. Caveat: the tr→ka "
+                  "the repository; the reviewer did not consult them, but the repository cannot show that. The two directions also "
+                  "share one key: the A/B side is drawn per item ID with the same seed, so the two HIDDEN files are byte-identical "
+                  "(same SHA-256) and every item shows the direct output on the same side in both directions. The tr→ka key was "
+                  "opened for the tr→ka import before the ka→tr labels were given, so the ka→tr labels were not given under a "
+                  "key nobody had opened (the reviewer was not shown it). A rerun should salt the seed with the direction. Caveat: the tr→ka "
                   "back-translator is from the same model family as the main judge, which can inflate that κ.", "",
                   "4-class κ counts `review` as a label and is the primary number. Decisive-only κ keeps the items where "
                   "both the reviewer and the judge chose direct, pivot or tie; that subset is selected by both raters' "
@@ -372,6 +383,26 @@ def section_9() -> list[str]:
             L.append(f"| {d} | {ci(a['paired_bootstrap_bleu']['system_a'])} | {delta(a['paired_bootstrap_bleu'])} | "
                      f"{delta(b['paired_bootstrap_bleu']) if b else '–'} | {delta(c['paired_bootstrap_bleu']) if c else '–'} | "
                      f"{comet_delta('nllb600m_fullft_vs_direct', d)} |")
+    sf = [(d, sc("nllb600m_lora_scriptfilter_vs_lora", d), sc("nllb600m_lora_scriptfilter_vs_direct", d)) for d in DIRS]
+    if any(r[1] for r in sf):
+        mf = load(RUNS / "nllb600m-farabi-lora-scriptfilter_train_manifest_20261213.json") or {}
+
+        L += ["", "### Script-filtered adapter data", "",
+              "A later audit found that 14% of the adapter training pairs have no Georgian letters on the Georgian side and "
+              "another 23% are under half Georgian (KDE4 UI strings, some with Russian; `data/CLEANING.md` §4). Same LoRA recipe "
+              "(r 16 q/v, 2 epochs, lr 2e-4), retrained only on pairs that pass the scoring-config script rule (Georgian side "
+              ">= 65% Georgian letters, Turkish side >= 65% Latin, no Georgian or Cyrillic): "
+              f"{mf.get('n_train_examples', 0):,} train / {mf.get('n_dev_examples', 0):,} dev directional examples "
+              "(original: 28,290 / 1,192). The filter was fixed before this adapter was decoded on devtest; dev loss is "
+              "on the filtered dev split and is not comparable with the original adapter's.", "",
+              "| Direction | Filtered-LoRA BLEU | Δ BLEU vs original LoRA | Δ chrF++ vs original LoRA | Δ COMET vs original LoRA | Δ BLEU vs base direct | Δ COMET vs base direct |",
+              "|---|---|---|---|---|---|---|"]
+        for d, a, b in sf:
+            if a:
+                L.append(f"| {d} | {ci(a['paired_bootstrap_bleu']['system_a'])} | {delta(a['paired_bootstrap_bleu'])} | "
+                         f"{delta(a['paired_bootstrap_chrf_pp'])} | {comet_delta('nllb600m_lora_scriptfilter_vs_lora', d)} | "
+                         f"{delta(b['paired_bootstrap_bleu']) if b else '–'} | {comet_delta('nllb600m_lora_scriptfilter_vs_direct', d)} |")
+        L += ["", SCRIPTFILTER_READING] if SCRIPTFILTER_READING else []
     iq = (load(RUNS / "ablations_summary_20261213.json") or {}).get("intermediate_quality", {})
     L += ["", "Forgetting check: the tuned models run the *English pivot* route too. Pass 1 (X→English) is scored against "
           "the human FLORES English; the pivot BLEU is the final target.", "",
