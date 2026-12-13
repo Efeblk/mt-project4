@@ -554,6 +554,10 @@ def consolidate_judge_rounds(
             final_vote: CanonicalLabel = "review"
         elif veto_on_reference_conflict and r3_status == "material_conflict":
             final_vote = "review"
+        elif veto_on_reference_conflict and r3_status is None:
+            # Round 3 missing, errored or unparsable: the reference check never happened, so the
+            # vote is not confirmed and goes to human review (Slide 15: flag what you cannot check).
+            final_vote = "review"
         else:
             final_vote = r1.canonical_label
 

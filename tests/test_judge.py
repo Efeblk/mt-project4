@@ -146,3 +146,28 @@ def test_concurrent_rounds_unblind_correctly_and_resume(tmp_path: Path, monkeypa
     again = run_three_round_judge(direct, pivot, src, tgt, spec, AlwaysGood(), out)
     assert len(again) == 90
     assert len(out.read_text(encoding="utf-8").strip().splitlines()) == 90
+
+
+class FakeReferenceFailsJudge(FakeConsistentJudge):
+    """Consistent in rounds 1-2, but round 3 always fails."""
+
+    def judge_reference(
+        self, src_name: str, tgt_name: str, source: str, reference: str, cand_a: str, cand_b: str
+    ) -> dict:
+        raise RuntimeError("reference round failed")
+
+
+def test_vote_without_a_reference_round_goes_to_review(tmp_path: Path) -> None:
+    pair = load_pair_config("configs/pair_tr_ka.yaml")
+    src_lang, tgt_lang = pair.resolve_direction("tr-ka")
+    direct = [PredictionRecord(item_id="i1", cluster_id="c1", direction="tr-ka", route="direct", system_id="d",
+                               source="s", reference="r", hypothesis="longer direct translation")]
+    pivot = [PredictionRecord(item_id="i1", cluster_id="c1", direction="tr-ka", route="pivot", system_id="p",
+                              source="s", reference="r", hypothesis="short")]
+    spec = JudgeSpec(id="judge-r3-fails", family="f", backend="gemini", model="m")
+    rounds = run_three_round_judge(direct, pivot, src_lang, tgt_lang, spec, FakeReferenceFailsJudge(), tmp_path / "r.jsonl")
+    cons = consolidate_judge_rounds(rounds)
+    assert len(cons) == 1
+    assert cons[0].swap_consistent is True
+    assert cons[0].r3_reference_status is None
+    assert cons[0].final_vote == "review"

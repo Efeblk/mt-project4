@@ -120,12 +120,12 @@ Second column per slice: outputs that decode (by alphabet position) to text domi
 | tr-ka | gemini-3.8-flash | 200 | 0.725 | 0.835 | 0.539 | 51 / 64 / 6 / 79 / 0 | -0.065 [-0.164, 0.036] |
 | tr-ka | qwen3-32b | 200 | 0.187 | 0.530 | 0.675 | 47 / 52 / 4 / 97 / 0 | -0.025 [-0.123, 0.072] |
 | tr-ka | gemma3-27b | 200 | 0.093 | 0.535 | 0.691 | 46 / 55 / 2 / 97 / 0 | -0.045 [-0.141, 0.054] |
-| tr-ka | phi4 | 149 | 0.050 | 0.430 | 0.749 | 22 / 25 / 3 / 99 / 51 | -0.020 [-0.111, 0.068] |
+| tr-ka | phi4 | 149 | 0.050 | 0.430 | 0.749 | 20 / 19 / 2 / 108 / 51 | 0.007 [-0.077, 0.090] |
 | tr-ka | jev-1.14 | 200 | 0.598 | 0.730 | 0.463 | 21 / 22 / 0 / 157 / 0 | -0.005 [-0.069, 0.062] |
 | ka-tr | gemini-3.8-flash | 200 | 0.708 | 0.820 | 0.545 | 35 / 49 / 8 / 108 / 0 | -0.070 [-0.160, 0.020] |
-| ka-tr | qwen3-32b | 200 | -0.106 | 0.405 | 0.773 | 36 / 41 / 3 / 120 / 0 | -0.025 [-0.109, 0.060] |
+| ka-tr | qwen3-32b | 200 | -0.106 | 0.405 | 0.773 | 36 / 40 / 3 / 121 / 0 | -0.020 [-0.104, 0.065] |
 | ka-tr | gemma3-27b | 200 | 0.080 | 0.535 | 0.703 | 45 / 58 / 1 / 96 / 0 | -0.065 [-0.165, 0.036] |
-| ka-tr | phi4 | 175 | 0.188 | 0.526 | 0.553 | 27 / 31 / 3 / 114 / 25 | -0.023 [-0.110, 0.060] |
+| ka-tr | phi4 | 175 | 0.188 | 0.526 | 0.553 | 27 / 29 / 3 / 116 / 25 | -0.011 [-0.095, 0.070] |
 | ka-tr | jev-1.14 | 200 | 0.538 | 0.710 | 0.474 | 12 / 20 / 1 / 167 / 0 | -0.040 [-0.095, 0.014] |
 
 Pairwise Cohen's κ between judges (final votes, items both judges voted on):
@@ -134,30 +134,30 @@ Pairwise Cohen's κ between judges (final votes, items both judges voted on):
 |---|---|---|---|---|
 | tr-ka | gemini-3.8-flash vs qwen3-32b | 0.150 | 0.43 | 200 |
 | tr-ka | gemini-3.8-flash vs gemma3-27b | 0.259 | 0.51 | 200 |
-| tr-ka | gemini-3.8-flash vs phi4 | 0.050 | 0.38 | 149 |
+| tr-ka | gemini-3.8-flash vs phi4 | 0.028 | 0.38 | 149 |
 | tr-ka | gemini-3.8-flash vs jev-1.14 | 0.220 | 0.51 | 200 |
 | tr-ka | qwen3-32b vs gemma3-27b | 0.343 | 0.58 | 200 |
-| tr-ka | qwen3-32b vs phi4 | 0.112 | 0.46 | 149 |
+| tr-ka | qwen3-32b vs phi4 | 0.100 | 0.47 | 149 |
 | tr-ka | qwen3-32b vs jev-1.14 | 0.108 | 0.49 | 200 |
-| tr-ka | gemma3-27b vs phi4 | 0.149 | 0.49 | 149 |
+| tr-ka | gemma3-27b vs phi4 | 0.069 | 0.46 | 149 |
 | tr-ka | gemma3-27b vs jev-1.14 | 0.133 | 0.51 | 200 |
-| tr-ka | phi4 vs jev-1.14 | 0.049 | 0.58 | 149 |
-| ka-tr | gemini-3.8-flash vs qwen3-32b | 0.242 | 0.55 | 200 |
+| tr-ka | phi4 vs jev-1.14 | 0.067 | 0.62 | 149 |
+| ka-tr | gemini-3.8-flash vs qwen3-32b | 0.249 | 0.56 | 200 |
 | ka-tr | gemini-3.8-flash vs gemma3-27b | 0.183 | 0.48 | 200 |
-| ka-tr | gemini-3.8-flash vs phi4 | 0.263 | 0.57 | 175 |
+| ka-tr | gemini-3.8-flash vs phi4 | 0.259 | 0.57 | 175 |
 | ka-tr | gemini-3.8-flash vs jev-1.14 | 0.231 | 0.60 | 200 |
-| ka-tr | qwen3-32b vs gemma3-27b | 0.281 | 0.56 | 200 |
-| ka-tr | qwen3-32b vs phi4 | 0.117 | 0.51 | 175 |
-| ka-tr | qwen3-32b vs jev-1.14 | 0.230 | 0.64 | 200 |
-| ka-tr | gemma3-27b vs phi4 | 0.190 | 0.51 | 175 |
+| ka-tr | qwen3-32b vs gemma3-27b | 0.272 | 0.56 | 200 |
+| ka-tr | qwen3-32b vs phi4 | 0.131 | 0.53 | 175 |
+| ka-tr | qwen3-32b vs jev-1.14 | 0.235 | 0.65 | 200 |
+| ka-tr | gemma3-27b vs phi4 | 0.206 | 0.52 | 175 |
 | ka-tr | gemma3-27b vs jev-1.14 | 0.102 | 0.50 | 200 |
-| ka-tr | phi4 vs jev-1.14 | 0.154 | 0.63 | 175 |
+| ka-tr | phi4 vs jev-1.14 | 0.164 | 0.65 | 175 |
 
 Council verdict rates (95% clustered bootstrap CIs):
 
 | Direction | Council | Direct | Pivot | Tie | Review | Net direct − pivot |
 |---|---|---|---|---|---|---|
-| tr-ka | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.105 [0.065, 0.149] | 0.140 [0.091, 0.192] | 0.005 [0.000, 0.016] | 0.750 [0.687, 0.809] | -0.035 [-0.107, 0.036] |
+| tr-ka | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.100 [0.062, 0.143] | 0.135 [0.087, 0.186] | 0.000 [0.000, 0.000] | 0.765 [0.703, 0.823] | -0.035 [-0.106, 0.035] |
 | ka-tr | gemini-3.8-flash, qwen3-32b, gemma3-27b, phi4 | 0.100 [0.060, 0.144] | 0.120 [0.076, 0.167] | 0.005 [0.000, 0.015] | 0.775 [0.716, 0.832] | -0.020 [-0.085, 0.044] |
 
 ### Human calibration
@@ -166,11 +166,11 @@ Reviewer: the project author, a native Turkish speaker with no Georgian. No Geor
 
 | Direction | Judge | κ (4-class) | Agreement | n | κ decisive-only | Agreement | n |
 |---|---|---|---|---|---|---|---|
-| tr-ka | council | 0.184 | 0.300 | 40 | 0.843 | 0.909 | 11 |
+| tr-ka | council | 0.158 | 0.275 | 40 | 0.800 | 0.900 | 10 |
 | tr-ka | gemini-3.8-flash | 0.246 | 0.425 | 40 | 0.477 | 0.696 | 23 |
 | tr-ka | qwen3-32b | 0.131 | 0.350 | 40 | 0.351 | 0.591 | 22 |
 | tr-ka | gemma3-27b | 0.258 | 0.425 | 40 | 0.480 | 0.682 | 22 |
-| tr-ka | phi4 | 0.196 | 0.344 | 32 | 0.469 | 0.692 | 13 |
+| tr-ka | phi4 | 0.107 | 0.250 | 32 | 0.231 | 0.600 | 10 |
 | tr-ka | jev-1.14 | 0.042 | 0.150 | 40 | 0.517 | 0.714 | 7 |
 | ka-tr | council | 0.091 | 0.175 | 40 | 0.778 | 0.875 | 8 |
 | ka-tr | gemini-3.8-flash | 0.196 | 0.350 | 40 | 0.669 | 0.824 | 17 |
