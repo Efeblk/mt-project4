@@ -549,11 +549,10 @@ def build() -> None:
 
     set_notes(
         s1,
-        "[0:00–0:22 · 22s]\n"
-        "Turkey and Georgia are neighbours with daily cross-border trade, medical tourism, and community media — "
-        "yet OPUS has only 1.37 million Turkish–Georgian pairs versus 276 million for Turkish–English, 200 times less.\n"
-        "So we test one controlled question in both directions on 1,012 frozen FLORES sentences with NLLB-200 at beam 4: "
-        "translate directly in one pass, or pivot through English in two?"
+        "[0:00–0:20 · ~44w]\n"
+        "Turkey and Georgia are neighbours with daily border trade and medical tourism, "
+        "yet OPUS has only 1.37 million Turkish–Georgian pairs versus 276 million for Turkish–English.\n"
+        "On 1,012 frozen FLORES sentences with NLLB-200 at beam 4: translate directly, or pivot through English?"
     )
 
     # =================================================================
@@ -624,14 +623,11 @@ def build() -> None:
 
     set_notes(
         s2,
-        "[0:22–0:52 · 30s]\n"
-        "Here is our main discovery. On the English pivot, NLLB sometimes writes Bulgarian — "
-        "mapping each Cyrillic letter to the Georgian letter at the same alphabet position. "
-        "Look at step 3: every character is Georgian-block, so a standard Unicode script check misses it completely. "
-        "Only archaic letters ჱ and ჲ give it away, and reading them back by position gives Bulgarian.\n"
-        "It hits 7 sentences at 600M, 39 at 3.3B, and half our subtitle scenes — zero on Direct. "
-        "Feeding human English still triggers 34, and banning archaic tokens still leaves 22 Bulgarian outputs in modern letters. "
-        "The bug is inside NLLB's English-to-Georgian step itself."
+        "[0:20–0:50 · ~66w]\n"
+        "Our main finding: NLLB's English pivot sometimes writes Bulgarian by mapping Cyrillic letters onto Georgian letters by alphabet position. "
+        "Unicode script checks pass it; archaic ჱ and ჲ expose it.\n"
+        "It hits 7 sentences at 600M, 39 at 3.3B, and 8 of 16 subtitle scenes — zero on Direct. "
+        "Human English still triggers 34, and banning archaic tokens leaves 22 hidden Bulgarian outputs. The bug lives in English-to-Georgian."
     )
 
     # =================================================================
@@ -691,12 +687,11 @@ def build() -> None:
 
     set_notes(
         s3,
-        "[0:52–1:18 · 26s]\n"
-        "On corpus BLEU with 95% article-clustered confidence intervals, the winning route depends on model size and direction. "
-        "At 600M, English pivot wins both directions. At 3.3B, Turkish-to-Georgian flips to Direct by a significant plus 2.32 BLEU swing, and COMET agrees. "
-        "Georgian-to-Turkish still favors the pivot at both sizes.\n"
-        "For Bonus 2, a tiny FARABI LoRA adapter — just 0.38 percent of weights — outperforms full fine-tuning, which forgets English. "
-        "After auditing and filtering 14 percent noisy KDE4 pairs, LoRA reaches plus 0.96 BLEU, and on 3.3B it closes the ka-to-tr gap completely."
+        "[0:50–1:15 · ~58w]\n"
+        "With 95% article-clustered bootstrap CIs, the winner depends on scale and direction. "
+        "At 600M, pivot wins both ways; at 3.3B, Turkish-to-Georgian flips to Direct by plus 2.32 BLEU, and COMET agrees. "
+        "Georgian-to-Turkish favors pivot at both sizes.\n"
+        "For Bonus 2, our 0.38 percent FARABI LoRA beats full fine-tuning, reaching plus 0.96 BLEU after filtering noisy KDE4 pairs."
     )
 
     # =================================================================
@@ -756,12 +751,10 @@ def build() -> None:
 
     set_notes(
         s4,
-        "[1:18–1:44 · 26s]\n"
-        "Going beyond BLEU with our 3-round protocol: open-weight judges collapse on Georgian with 55 to 77 percent first-position bias and near-zero swap kappa. "
-        "Only Gemini 3.8 Flash and Jev stay consistent — Jev abstains around 80 percent of items to review, while Gemini's small 54 percent position preference is filtered by the swap round.\n"
-        "Crucially, no judge finds a significant 600M winner where BLEU did. "
-        "Since I read no Georgian, we declare our calibration change openly: 40 blind back-translated and reference-only labels give 4-class kappa 0.25 and 0.20 due to judge abstentions, rising to 0.48 and 0.67 when both decide. "
-        "On subtitles, Direct preserves 12 versus 5 key facts under Gemini, mostly by avoiding the Bulgarian failure."
+        "[1:15–1:42 · ~65w]\n"
+        "In our 3-round judge protocol, open-weight judges fail Georgian with 55 to 77 percent position bias. "
+        "Only Gemini and Jev survive the swap; Jev abstains 80 percent to review, and no judge finds a significant 600M winner.\n"
+        "Since I read no Georgian, we declare our calibration change: 40 blind back-translated and reference-only labels give 4-class kappa 0.25 and 0.20, and 0.48 and 0.67 when both decide."
     )
 
     # =================================================================
@@ -850,11 +843,10 @@ def build() -> None:
 
     set_notes(
         s5,
-        "[1:44–2:00 · 16s]\n"
-        "Three takeaways: verify the actual output language, not just the Unicode block; "
-        "route choice flips with model size and direction, and a tiny script-filtered LoRA beats full fine-tuning; "
-        "and treat BLEU as the floor while auditing your judges and disclosing caveats openly.\n"
-        "All seven bonus tracks, raw runs, and error tables are public on GitHub. Thank you!"
+        "[1:42–1:58 · ~38w]\n"
+        "Three takeaways: verify the output language, not just Unicode blocks; "
+        "route choice flips with scale and direction; and treat BLEU as the floor while auditing judges and disclosing caveats.\n"
+        "All seven bonuses and error tables are public on GitHub. Thank you."
     )
 
     prs.save(str(OUT_PPTX))
