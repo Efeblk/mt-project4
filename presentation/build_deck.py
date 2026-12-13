@@ -710,8 +710,8 @@ def build() -> None:
         bar_c.fill.fore_color.rgb = rgb(accent)
         bar_c.line.fill.background()
 
-        add_text(s4, 7.58, yc + 0.12, 2.35, 0.45, big, size=23, bold=True, color=accent, font=FONT_HEAD)
-        add_text(s4, 9.80, yc + 0.19, 2.80, 0.35, subhead, size=11.2, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
+        add_text(s4, 7.58, yc + 0.12, 2.65, 0.45, big, size=21.5, bold=True, color=accent, font=FONT_HEAD)
+        add_text(s4, 10.05, yc + 0.19, 2.55, 0.35, subhead, size=11.0, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
         add_text(s4, 7.58, yc + 0.68, 5.02, 0.92, desc, size=11.8, color=C_TEXT_MUTED)
         yc += 1.86
 
