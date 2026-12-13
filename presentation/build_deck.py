@@ -482,21 +482,25 @@ def build() -> None:
     route_node(5.75, 4.98, "KA", C_DARK_CARD)
     add_text(s1, 1.65, 5.84, 4.05, 0.34, "English pivot · 2 passes (English saved)", size=13, bold=True, color="#FDA4AF", align=PP_ALIGN.CENTER)
 
-    # Right scarcity chart
-    s1.shapes.add_picture(str(ch1), Inches(7.2), Inches(2.48), width=Inches(5.55))
-    add_text(
+    # Right scarcity chart (wave 1)
+    pic1 = s1.shapes.add_picture(str(ch1), Inches(7.2), Inches(2.48), width=Inches(5.55))
+    pic1.name = "wave_1_chart1"
+    cap1 = add_text(
         s1, 7.25, 5.62, 5.4, 0.40,
         "tr–ka has ~202× fewer raw OPUS pairs than tr–en (1.37M vs 276.5M)",
         size=12, italic=True, color=C_TEXT_SUB, align=PP_ALIGN.CENTER,
     )
+    cap1.name = "wave_1_cap1"
 
-    # Concise bottom setup bar (large & readable from back row)
-    add_box(s1, 0.7, 6.42, 11.95, 0.62, C_DARK_CARD, border_hex=C_DARK_BORDER, radius=0.14)
-    add_text(
+    # Concise bottom setup bar (wave 2)
+    bbar1 = add_box(s1, 0.7, 6.42, 11.95, 0.62, C_DARK_CARD, border_hex=C_DARK_BORDER, radius=0.14)
+    bbar1.name = "wave_2_bar1"
+    btxt1 = add_text(
         s1, 0.9, 6.53, 11.55, 0.38,
         "NLLB-600M official baseline (+ 3.3B, LoRA, MADLAD-3B)  ·  FLORES-200 devtest 1,012 × 2 dirs  ·  beam 4  ·  frozen first",
         size=13, bold=True, color=C_TEXT_LIGHT, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE,
     )
+    btxt1.name = "wave_2_bartxt1"
 
     set_notes(
         s1,
@@ -520,10 +524,13 @@ def build() -> None:
     add_text(s2, 0.8, 2.45, 5.7, 0.25, "2  PASS 1 → ENGLISH (CORRECT)", size=10.0, bold=True, color=C_TEXT_MUTED)
     add_text(s2, 0.8, 2.72, 5.7, 0.44, "He said he made a doorbell that worked with WiFi.", size=14.0, color=C_TEXT)
 
-    # Step 3 hero card (larger Georgian font + archaic tell callout)
-    add_box(s2, 0.6, 3.38, 6.1, 1.45, C_BAD_BG, border_hex=C_BAD_BORDER, radius=0.08)
-    add_text(s2, 0.8, 3.47, 5.7, 0.26, "3  PASS 2 → “GEORGIAN” (NLLB-600M PIVOT)  ·  DIRECT WRITES REAL GEORGIAN", size=10.0, bold=True, color=C_RED)
+    # Step 3 hero card (wave 1)
+    s2_b3 = add_box(s2, 0.6, 3.38, 6.1, 1.45, C_BAD_BG, border_hex=C_BAD_BORDER, radius=0.08)
+    s2_b3.name = "wave_1_s2_step3_box"
+    s2_l3 = add_text(s2, 0.8, 3.47, 5.7, 0.26, "3  PASS 2 → “GEORGIAN” (NLLB-600M PIVOT)  ·  DIRECT WRITES REAL GEORGIAN", size=10.0, bold=True, color=C_RED)
+    s2_l3.name = "wave_1_s2_step3_lbl"
     tb_geo = s2.shapes.add_textbox(Inches(0.8), Inches(3.78), Inches(5.7), Inches(0.65))
+    tb_geo.name = "wave_1_s2_step3_geo"
     tf_geo = tb_geo.text_frame
     tf_geo.word_wrap = True
     p_geo = tf_geo.paragraphs[0]
@@ -539,34 +546,43 @@ def build() -> None:
             r.font.bold = True
         else:
             r.font.color.rgb = rgb(C_TEXT)
-    add_text(
+    s2_c3 = add_text(
         s2, 0.8, 4.46, 5.7, 0.30,
         "Red ჱ ჲ = archaic letters modern Georgian dropped (script-ratio check still passes!).",
         size=10.5, italic=True, color=C_RED,
     )
+    s2_c3.name = "wave_1_s2_step3_cap"
 
-    # Step 4 decode card
-    add_box(s2, 0.6, 4.96, 6.1, 1.05, C_BAD_BG, border_hex=C_BAD_BORDER, radius=0.08)
-    add_text(s2, 0.8, 5.04, 5.7, 0.25, "4  READ BACK BY ALPHABET POSITION → BULGARIAN FRAGMENTS", size=10.0, bold=True, color=C_RED)
-    add_text(
+    # Step 4 decode card (wave 2)
+    s2_b4 = add_box(s2, 0.6, 4.96, 6.1, 1.05, C_BAD_BG, border_hex=C_BAD_BORDER, radius=0.08)
+    s2_b4.name = "wave_2_s2_step4_box"
+    s2_l4 = add_text(s2, 0.8, 5.04, 5.7, 0.25, "4  READ BACK BY ALPHABET POSITION → BULGARIAN FRAGMENTS", size=10.0, bold=True, color=C_RED)
+    s2_l4.name = "wave_2_s2_step4_lbl"
+    s2_t4 = add_text(
         s2, 0.8, 5.32, 5.7, 0.62,
         "каза, че направи … с Wi-Fi\nBulgarian: “said that he made … with Wi-Fi”",
         size=13.5, bold=True, color=C_TEXT,
     )
+    s2_t4.name = "wave_2_s2_step4_txt"
 
-    # Compact Subtitle proof strip moved here from Slide 4 (right where it belongs!)
-    add_box(s2, 0.6, 6.14, 6.1, 0.72, C_GOOD_BG, border_hex="#99F6E4", radius=0.08)
-    add_text(
+    # Compact Subtitle proof strip (wave 3)
+    s2_sb = add_box(s2, 0.6, 6.14, 6.1, 0.72, C_GOOD_BG, border_hex="#99F6E4", radius=0.08)
+    s2_sb.name = "wave_3_s2_sub_box"
+    s2_st = add_text(
         s2, 0.8, 6.22, 5.7, 0.56,
         "Subtitle slice (16 AI scenes, verified natural): 600M Direct keeps key fact 12 vs 5 (Gemini, p = 0.016; Jev n.s.) — driven by 8/16 archaic pivot failures vs 0/16 Direct.",
         size=11.0, bold=True, color=C_TEXT,
     )
+    s2_st.name = "wave_3_s2_sub_txt"
 
-    # Right: Consistent decoded-Bulgarian chart + sharp takeaway box
-    s2.shapes.add_picture(str(ch2), Inches(6.95), Inches(1.36), width=Inches(5.80))
+    # Right: Consistent decoded-Bulgarian chart (wave 2) + sharp takeaway box (wave 3)
+    pic2 = s2.shapes.add_picture(str(ch2), Inches(6.95), Inches(1.36), width=Inches(5.80))
+    pic2.name = "wave_2_chart2"
 
-    add_box(s2, 7.0, 5.20, 5.73, 1.66, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
+    s2_rb = add_box(s2, 7.0, 5.20, 5.73, 1.66, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
+    s2_rb.name = "wave_3_s2_rbox"
     tb2 = s2.shapes.add_textbox(Inches(7.18), Inches(5.30), Inches(5.40), Inches(1.46))
+    tb2.name = "wave_3_s2_rtxt"
     tf2 = tb2.text_frame
     tf2.word_wrap = True
     bullets = [
@@ -602,20 +618,24 @@ def build() -> None:
     s3 = prs.slides.add_slide(blank)
     add_header_and_footer(s3, "Route winner flips with scale; LoRA beats full fine-tuning", 3, kicker="Finding 2 · SacreBLEU (flores200), COMET & Bonus #2 adaptation")
 
-    # Left: BLEU-gap chart (bars colored consistently by model!)
-    s3.shapes.add_picture(str(ch3), Inches(0.55), Inches(1.38), width=Inches(6.55))
+    # Left: BLEU-gap chart (wave 1)
+    pic3 = s3.shapes.add_picture(str(ch3), Inches(0.55), Inches(1.38), width=Inches(6.55))
+    pic3.name = "wave_1_chart3"
 
-    # Official 600M floor + MADLAD failure strip
-    add_box(s3, 0.62, 5.95, 6.42, 0.90, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
-    add_text(s3, 0.78, 6.01, 6.15, 0.24, "600M FLOOR (DIRECT / PIVOT) & EXPLORATORY BACKBONE CHECK", size=9.5, bold=True, color=C_TEXT_MUTED)
-    add_text(
+    # Official 600M floor + MADLAD failure strip (wave 1)
+    s3_fb = add_box(s3, 0.62, 5.95, 6.42, 0.90, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
+    s3_fb.name = "wave_1_s3_fbox"
+    s3_fl = add_text(s3, 0.78, 6.01, 6.15, 0.24, "600M FLOOR (DIRECT / PIVOT) & EXPLORATORY BACKBONE CHECK", size=9.5, bold=True, color=C_TEXT_MUTED)
+    s3_fl.name = "wave_1_s3_flbl"
+    s3_ft = add_text(
         s3, 0.78, 6.26, 6.15, 0.54,
         "tr→ka: 24.57 / 25.92 BLEU (chrF++ 40.6 / 41.7) · ka→tr: 18.69 / 19.84 (40.0 / 40.8)\n"
         "3.3B tr→ka COMET: 0.839 vs 0.799 (+0.040*). MADLAD-3B collapses (4.3 / 2.9 BLEU; 673 BG).",
         size=10.8, color=C_TEXT,
     )
+    s3_ft.name = "wave_1_s3_ftxt"
 
-    # Right: 3 airy, super-scannable cards (2 crisp lines each!)
+    # Right: 3 airy, super-scannable cards (waves 2, 3, 4)
     cards_s3 = [
         (
             "+2.32 swing",
@@ -640,16 +660,21 @@ def build() -> None:
         ),
     ]
     yc = 1.40
-    for big, subhead, desc, accent, bg in cards_s3:
-        add_box(s3, 7.35, yc, 5.38, 1.70, bg, border_hex="#E2E8F0", radius=0.08)
+    for ci, (big, subhead, desc, accent, bg) in enumerate(cards_s3, start=2):
+        cb = add_box(s3, 7.35, yc, 5.38, 1.70, bg, border_hex="#E2E8F0", radius=0.08)
+        cb.name = f"wave_{ci}_s3_cbox"
         bar_c = s3.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(7.35), Inches(yc), Inches(0.10), Inches(1.70))
         bar_c.fill.solid()
         bar_c.fill.fore_color.rgb = rgb(accent)
         bar_c.line.fill.background()
+        bar_c.name = f"wave_{ci}_s3_cbar"
 
-        add_text(s3, 7.58, yc + 0.12, 2.35, 0.45, big, size=23, bold=True, color=accent, font=FONT_HEAD)
-        add_text(s3, 9.85, yc + 0.19, 2.75, 0.35, subhead, size=11.5, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
-        add_text(s3, 7.58, yc + 0.68, 5.02, 0.92, desc, size=12.0, color=C_TEXT_MUTED)
+        t1 = add_text(s3, 7.58, yc + 0.12, 2.35, 0.45, big, size=23, bold=True, color=accent, font=FONT_HEAD)
+        t1.name = f"wave_{ci}_s3_cbig"
+        t2 = add_text(s3, 9.85, yc + 0.19, 2.75, 0.35, subhead, size=11.5, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
+        t2.name = f"wave_{ci}_s3_csub"
+        t3 = add_text(s3, 7.58, yc + 0.68, 5.02, 0.92, desc, size=12.0, color=C_TEXT_MUTED)
+        t3.name = f"wave_{ci}_s3_cdesc"
         yc += 1.86
 
     set_notes(
@@ -666,19 +691,23 @@ def build() -> None:
     s4 = prs.slides.add_slide(blank)
     add_header_and_footer(s4, "Auditing the judges: Gemini & Jev beat open models", 4, kicker="Finding 3 · 3-round Judge Council, Jev & honest calibration")
 
-    # Left: Swap consistency chart (no arbitrary 0.60 cutoff!)
-    s4.shapes.add_picture(str(ch4), Inches(0.55), Inches(1.38), width=Inches(6.55))
+    # Left: Swap consistency chart (wave 1)
+    pic4 = s4.shapes.add_picture(str(ch4), Inches(0.55), Inches(1.38), width=Inches(6.55))
+    pic4.name = "wave_1_chart4"
 
-    # Protocol strip under chart
-    add_box(s4, 0.62, 5.95, 6.42, 0.90, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
-    add_text(s4, 0.78, 6.01, 6.15, 0.24, "3-ROUND PROTOCOL (SLIDE 15) & INTER-JUDGE DIVERSITY (BONUS #4)", size=9.5, bold=True, color=C_TEXT_MUTED)
-    add_text(
+    # Protocol strip under chart (wave 1)
+    s4_fb = add_box(s4, 0.62, 5.95, 6.42, 0.90, C_LIGHT_CARD, border_hex="#E2E8F0", radius=0.08)
+    s4_fb.name = "wave_1_s4_fbox"
+    s4_fl = add_text(s4, 0.78, 6.01, 6.15, 0.24, "3-ROUND PROTOCOL (SLIDE 15) & INTER-JUDGE DIVERSITY (BONUS #4)", size=9.5, bold=True, color=C_TEXT_MUTED)
+    s4_fl.name = "wave_1_s4_flbl"
+    s4_ft = add_text(
         s4, 0.78, 6.26, 6.15, 0.54,
         "Blind → fresh A/B swap → reference check. Open judges pick position 1 55–77% of the time (κ −0.11 to 0.19). Pairwise κ is low (Gemini–Qwen 0.15 / 0.25); Gemini's 54% bias is filtered by swap.",
         size=10.6, color=C_TEXT,
     )
+    s4_ft.name = "wave_1_s4_ftxt"
 
-    # Right: 3 airy, super-scannable cards (2 crisp lines each!)
+    # Right: 3 airy, super-scannable cards (waves 2, 3, 4)
     cards_s4 = [
         (
             "No sig. winner",
@@ -703,16 +732,21 @@ def build() -> None:
         ),
     ]
     yc = 1.40
-    for big, subhead, desc, accent, bg in cards_s4:
-        add_box(s4, 7.35, yc, 5.38, 1.70, bg, border_hex="#E2E8F0", radius=0.08)
+    for ci, (big, subhead, desc, accent, bg) in enumerate(cards_s4, start=2):
+        cb = add_box(s4, 7.35, yc, 5.38, 1.70, bg, border_hex="#E2E8F0", radius=0.08)
+        cb.name = f"wave_{ci}_s4_cbox"
         bar_c = s4.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(7.35), Inches(yc), Inches(0.10), Inches(1.70))
         bar_c.fill.solid()
         bar_c.fill.fore_color.rgb = rgb(accent)
         bar_c.line.fill.background()
+        bar_c.name = f"wave_{ci}_s4_cbar"
 
-        add_text(s4, 7.58, yc + 0.12, 2.65, 0.45, big, size=21.5, bold=True, color=accent, font=FONT_HEAD)
-        add_text(s4, 10.05, yc + 0.19, 2.55, 0.35, subhead, size=11.0, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
-        add_text(s4, 7.58, yc + 0.68, 5.02, 0.92, desc, size=11.8, color=C_TEXT_MUTED)
+        t1 = add_text(s4, 7.58, yc + 0.12, 2.65, 0.45, big, size=21.5, bold=True, color=accent, font=FONT_HEAD)
+        t1.name = f"wave_{ci}_s4_cbig"
+        t2 = add_text(s4, 10.05, yc + 0.19, 2.55, 0.35, subhead, size=11.0, bold=True, color=C_TEXT, align=PP_ALIGN.RIGHT)
+        t2.name = f"wave_{ci}_s4_csub"
+        t3 = add_text(s4, 7.58, yc + 0.68, 5.02, 0.92, desc, size=11.8, color=C_TEXT_MUTED)
+        t3.name = f"wave_{ci}_s4_cdesc"
         yc += 1.86
 
     set_notes(
@@ -742,8 +776,9 @@ def build() -> None:
         ("3", C_AMBER, "BLEU is the floor — audit the judges too", "Open judges collapse on swap consistency; Gemini & Jev see no significant 600M winner where BLEU does."),
     ]
     yt = 1.78
-    for num, col, head, body in takeaways:
+    for wi, (num, col, head, body) in enumerate(takeaways, start=1):
         ov = s5.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.7), Inches(yt + 0.08), Inches(0.60), Inches(0.60))
+        ov.name = f"wave_{wi}_s5_ov"
         ov.fill.solid()
         ov.fill.fore_color.rgb = rgb(col)
         ov.line.fill.background()
@@ -758,8 +793,10 @@ def build() -> None:
         r.font.bold = True
         r.font.color.rgb = rgb("#FFFFFF")
 
-        add_text(s5, 1.48, yt, 6.75, 0.34, head, size=16.5, bold=True, color="#FFFFFF")
-        add_text(s5, 1.48, yt + 0.36, 6.75, 0.62, body, size=12.5, color=C_TEXT_SUB)
+        th = add_text(s5, 1.48, yt, 6.75, 0.34, head, size=16.5, bold=True, color="#FFFFFF")
+        th.name = f"wave_{wi}_s5_head"
+        tb = add_text(s5, 1.48, yt + 0.36, 6.75, 0.62, body, size=12.5, color=C_TEXT_SUB)
+        tb.name = f"wave_{wi}_s5_body"
         yt += 1.12
 
     # Honest Caveats box (bottom-left)
